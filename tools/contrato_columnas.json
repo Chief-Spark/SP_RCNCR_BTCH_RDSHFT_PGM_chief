@@ -1,0 +1,5288 @@
+{
+ "esencial": {
+  "codigo": "PP500001",
+  "excel": "Reconocer_Esencial.xlsx",
+  "hojas": {
+   "con_datos": [
+    {
+     "celda": "A",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Tipo id",
+     "origen": "BASIC.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "B",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Numero id",
+     "origen": "BASIC.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "C",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer apellido",
+     "origen": "BASIC.PRIMER_APELLIDO"
+    },
+    {
+     "celda": "D",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo apellido",
+     "origen": "BASIC.SEGUNDO_APELLIDO"
+    },
+    {
+     "celda": "E",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer nombre",
+     "origen": "BASIC.PRIMER_NOMBRE"
+    },
+    {
+     "celda": "F",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo nombre",
+     "origen": "BASIC.SEGUNDO_NOMBRE"
+    },
+    {
+     "celda": "G",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Nombre completo",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "H",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Fecha expedicion",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Ciudad expedicion",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Departamento expedicion",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "K",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Genero",
+     "origen": "BASIC.GENERO"
+    },
+    {
+     "celda": "L",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Rango edad",
+     "origen": "BASIC.RANGO_EDAD"
+    },
+    {
+     "celda": "M",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "CIIU",
+     "origen": "BASIC.CIIU"
+    },
+    {
+     "celda": "N",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Actividad economica",
+     "origen": "BASIC.ACTIVIDAD_ECONOMICA"
+    },
+    {
+     "celda": "O",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 1",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "P",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 1",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "Q",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "R",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "S",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "T",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 1",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "U",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 1",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "V",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "W",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 2",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "X",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 2",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "Y",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "Z",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AA",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AB",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 2",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AC",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 2",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AD",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AE",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 3",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AF",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 3",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AG",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AH",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AI",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 3",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AJ",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 3",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AK",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 3",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AL",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 3",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AM",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 1",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AN",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 1",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AO",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AP",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AQ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AR",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 1",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AS",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 1",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "AT",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 1",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "AU",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 1",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AV",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AW",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 2",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AX",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 2",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AY",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AZ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BA",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BB",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 2",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "BC",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 2",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "BD",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 2",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "BE",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 2",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BF",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BG",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 3",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "BH",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 3",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "BI",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BJ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BK",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 3",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BL",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 3",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "BM",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 3",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "BN",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 3",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "BO",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 3",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BP",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 3",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BQ",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BR",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha repordato desde",
+     "origen": "UBIAG.UBICACION_REPORTDESDE"
+    },
+    {
+     "celda": "BS",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha ultimo reporte",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BT",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "nro de suscriptores",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BU",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Cantidad de veces reportado",
+     "origen": "UBIAG.UBICACION_NUMREPORTES"
+    },
+    {
+     "celda": "BV",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BW",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha repordato desde",
+     "origen": "UBIAG.UBICACION_REPORTDESDE"
+    },
+    {
+     "celda": "BX",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha ultimo reporte",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BY",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "nro de suscriptores",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BZ",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Cantidad de veces reportado",
+     "origen": "UBIAG.UBICACION_NUMREPORTES"
+    },
+    {
+     "celda": "CA",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 3",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "CB",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha repordato desde",
+     "origen": "UBIAG.UBICACION_REPORTDESDE"
+    },
+    {
+     "celda": "CC",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha ultimo reporte",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "CD",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "nro de suscriptores",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "CE",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Cantidad de veces reportado",
+     "origen": "UBIAG.UBICACION_NUMREPORTES"
+    },
+    {
+     "celda": "CF",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 4",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "CG",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha repordato desde",
+     "origen": "UBIAG.UBICACION_REPORTDESDE"
+    },
+    {
+     "celda": "CH",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha ultimo reporte",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "CI",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "nro de suscriptores",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "CJ",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Cantidad de veces reportado",
+     "origen": "UBIAG.UBICACION_NUMREPORTES"
+    },
+    {
+     "celda": "CK",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 5",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "CL",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha repordato desde",
+     "origen": "UBIAG.UBICACION_REPORTDESDE"
+    },
+    {
+     "celda": "CM",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha ultimo reporte",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "CN",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "nro de suscriptores",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "CO",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Cantidad de veces reportado",
+     "origen": "UBIAG.UBICACION_NUMREPORTES"
+    },
+    {
+     "celda": "CP",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Celular 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "CQ",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha repordato desde",
+     "origen": "UBIAG.UBICACION_REPORTDESDE"
+    },
+    {
+     "celda": "CR",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha ultimo reporte",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "CS",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "nro de suscriptores",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "CT",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Cantidad de veces reportado",
+     "origen": "UBIAG.UBICACION_NUMREPORTES"
+    },
+    {
+     "celda": "CU",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Celular 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "CV",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha repordato desde",
+     "origen": "UBIAG.UBICACION_REPORTDESDE"
+    },
+    {
+     "celda": "CW",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha ultimo reporte",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "CX",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "nro de suscriptores",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "CY",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Cantidad de veces reportado",
+     "origen": "UBIAG.UBICACION_NUMREPORTES"
+    },
+    {
+     "celda": "CZ",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Celular 3",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "DA",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha repordato desde",
+     "origen": "UBIAG.UBICACION_REPORTDESDE"
+    },
+    {
+     "celda": "DB",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha ultimo reporte",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "DC",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "nro de suscriptores",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "DD",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Cantidad de veces reportado",
+     "origen": "UBIAG.UBICACION_NUMREPORTES"
+    },
+    {
+     "celda": "DE",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Celular 4",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "DF",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha repordato desde",
+     "origen": "UBIAG.UBICACION_REPORTDESDE"
+    },
+    {
+     "celda": "DG",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha ultimo reporte",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "DH",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "nro de suscriptores",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "DI",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Cantidad de veces reportado",
+     "origen": "UBIAG.UBICACION_NUMREPORTES"
+    },
+    {
+     "celda": "DJ",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Celular 5",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "DK",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha repordato desde",
+     "origen": "UBIAG.UBICACION_REPORTDESDE"
+    },
+    {
+     "celda": "DL",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha ultimo reporte",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "DM",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "nro de suscriptores",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "DN",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Cantidad de veces reportado",
+     "origen": "UBIAG.UBICACION_NUMREPORTES"
+    }
+   ],
+   "sin_datos": [
+    {
+     "celda": "A",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Tipo id",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "B",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Numero id",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "C",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer apellido",
+     "origen": "BASIC.PRIMER_APELLIDO"
+    },
+    {
+     "celda": "D",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo apellido",
+     "origen": "BASIC.SEGUNDO_APELLIDO"
+    },
+    {
+     "celda": "E",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer nombre",
+     "origen": "BASIC.PRIMER_NOMBRE"
+    },
+    {
+     "celda": "F",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo nombre",
+     "origen": "BASIC.SEGUNDO_NOMBRE"
+    },
+    {
+     "celda": "G",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Nombre completo",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "H",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Fecha expedicion",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Ciudad expedicion",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Departamento expedicion",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "K",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Genero",
+     "origen": "BASIC.GENERO"
+    },
+    {
+     "celda": "L",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Rango edad",
+     "origen": "BASIC.RANGO_EDAD"
+    },
+    {
+     "celda": "M",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "CIIU",
+     "origen": "BASIC.CIIU"
+    },
+    {
+     "celda": "N",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Actividad economica",
+     "origen": "BASIC.ACTIVIDAD_ECONOMICA"
+    }
+   ],
+   "inconsistencias": [
+    {
+     "celda": "A",
+     "grupo": "",
+     "nombre": "TIPO_ID",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "B",
+     "grupo": "",
+     "nombre": "NUMERO_ID",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "C",
+     "grupo": "",
+     "nombre": "NOMBRE_COMPLETO",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "D",
+     "grupo": "",
+     "nombre": "NOMBRE_ENTIDAD",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "E",
+     "grupo": "",
+     "nombre": "FECHA_EXPEDICION",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "F",
+     "grupo": "",
+     "nombre": "CIUDAD_EXPEDICION",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "G",
+     "grupo": "",
+     "nombre": "DEPARTAMENTO_EXPEDICION",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "H",
+     "grupo": "",
+     "nombre": "ESTADO",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "I",
+     "grupo": "",
+     "nombre": "CAUSAL",
+     "origen": "\"Por definir\""
+    }
+   ]
+  }
+ },
+ "ampliado": {
+  "codigo": "PP500002",
+  "excel": "Reconocer_Ampliado.xlsx",
+  "hojas": {
+   "con_datos": [
+    {
+     "celda": "A",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Tipo id",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "B",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Numero id",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "C",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer apellido",
+     "origen": "BASIC.PRIMER_APELLIDO"
+    },
+    {
+     "celda": "D",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo apellido",
+     "origen": "BASIC.SEGUNDO_APELLIDO"
+    },
+    {
+     "celda": "E",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer nombre",
+     "origen": "BASIC.PRIMER_NOMBRE"
+    },
+    {
+     "celda": "F",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo nombre",
+     "origen": "BASIC.SEGUNDO_NOMBRE"
+    },
+    {
+     "celda": "G",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Nombre completo",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "H",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Fecha expedicion",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Ciudad expedicion",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Departamento expedicion",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "K",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Genero",
+     "origen": "BASIC.GENERO"
+    },
+    {
+     "celda": "L",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Rango edad",
+     "origen": "BASIC.RANGO_EDAD"
+    },
+    {
+     "celda": "M",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "CIIU",
+     "origen": "BASIC.CIIU"
+    },
+    {
+     "celda": "N",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Actividad economica",
+     "origen": "BASIC.ACTIVIDAD_ECONOMICA"
+    },
+    {
+     "celda": "O",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 1",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "P",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 1",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "Q",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "R",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "S",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "T",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 1",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "U",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 1",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "V",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "W",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 2",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "X",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 2",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "Y",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "Z",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AA",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AB",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 2",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AC",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 2",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AD",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AE",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 3",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AF",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 3",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AG",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AH",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AI",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 3",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AJ",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 3",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AK",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 3",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AL",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 3",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AM",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 4",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AN",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 4",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AO",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 4",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AP",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 4",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AQ",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 4",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AR",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 4",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AS",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 4",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AT",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 4",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AU",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 5",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AV",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 5",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AW",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 5",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AX",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 5",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AY",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 5",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AZ",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 5",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "BA",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 5",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BB",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 5",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BC",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 6",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "BD",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 6",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "BE",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 6",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BF",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 6",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BG",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 6",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BH",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 6",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "BI",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 6",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BJ",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 6",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BK",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 7",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "BL",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 7",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "BM",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 7",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BN",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 7",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BO",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 7",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BP",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 7",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "BQ",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 7",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BR",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 7",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BS",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 8",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "BT",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 8",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "BU",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 8",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BV",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 8",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BW",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 8",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BX",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 8",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "BY",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 8",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BZ",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 8",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "CA",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 9",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "CB",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 9",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "CC",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 9",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "CD",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 9",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "CE",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 9",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "CF",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 9",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "CG",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 9",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "CH",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 9",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "CI",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono10",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "CJ",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono10",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "CK",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono10",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "CL",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono10",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "CM",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono10",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "CN",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono10",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "CO",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono10",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "CP",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono10",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "CQ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 1",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "CR",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 1",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "CS",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "CT",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "CU",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "CV",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 1",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "CW",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 1",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "CX",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 1",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "CY",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 1",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "CZ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "DA",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 2",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "DB",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 2",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "DC",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "DD",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "DE",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "DF",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 2",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "DG",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 2",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "DH",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 2",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "DI",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 2",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "DJ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "DK",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 3",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "DL",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 3",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "DM",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "DN",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "DO",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 3",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "DP",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 3",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "DQ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 3",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "DR",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 3",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "DS",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 3",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "DT",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 3",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "DU",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 4",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "DV",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 4",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "DW",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 4",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "DX",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 4",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "DY",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 4",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "DZ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 4",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "EA",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 4",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "EB",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 4",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "EC",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 4",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "ED",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 4",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "EE",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 5",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "EF",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 5",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "EG",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 5",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "EH",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 5",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "EI",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 5",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "EJ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 5",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "EK",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 5",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "EL",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 5",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "EM",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 5",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "EN",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 5",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "EO",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 6",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "EP",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 6",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "EQ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 6",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "ER",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 6",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "ES",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 6",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "ET",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 6",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "EU",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 6",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "EV",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 6",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "EW",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 6",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "EX",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 6",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "EY",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 7",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "EZ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 7",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "FA",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 7",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "FB",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 7",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "FC",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 7",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "FD",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 7",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "FE",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 7",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "FF",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 7",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "FG",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 7",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "FH",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 7",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "FI",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 8",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "FJ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 8",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "FK",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 8",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "FL",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 8",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "FM",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 8",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "FN",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 8",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "FO",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 8",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "FP",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 8",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "FQ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 8",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "FR",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 8",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "FS",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 9",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "FT",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 9",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "FU",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 9",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "FV",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 9",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "FW",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 9",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "FX",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 9",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "FY",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 9",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "FZ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 9",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "GA",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 9",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "GB",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 9",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "GC",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion10",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "GD",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion10",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "GE",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion10",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "GF",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion10",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "GG",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 10",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "GH",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion10",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "GI",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 10",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "GJ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion10",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "GK",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion10",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "GL",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion10",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "GM",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "GN",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Numero 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "GO",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "GP",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Numero 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    }
+   ],
+   "sin_datos": [
+    {
+     "celda": "A",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Tipo id",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "B",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Numero id",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "C",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer apellido",
+     "origen": "BASIC.PRIMER_APELLIDO"
+    },
+    {
+     "celda": "D",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo apellido",
+     "origen": "BASIC.SEGUNDO_APELLIDO"
+    },
+    {
+     "celda": "E",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer nombre",
+     "origen": "BASIC.PRIMER_NOMBRE"
+    },
+    {
+     "celda": "F",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo nombre",
+     "origen": "BASIC.SEGUNDO_NOMBRE"
+    },
+    {
+     "celda": "G",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Nombre completo",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "H",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Fecha expedicion",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Ciudad expedicion",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Departamento expedicion",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "K",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Genero",
+     "origen": "BASIC.GENERO"
+    },
+    {
+     "celda": "L",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Rango edad",
+     "origen": "BASIC.RANGO_EDAD"
+    },
+    {
+     "celda": "M",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "CIIU",
+     "origen": "BASIC.CIIU"
+    },
+    {
+     "celda": "N",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Actividad economica",
+     "origen": "BASIC.ACTIVIDAD_ECONOMICA"
+    }
+   ],
+   "inconsistencias": [
+    {
+     "celda": "A",
+     "grupo": "",
+     "nombre": "ID_SOLICITUD",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "B",
+     "grupo": "",
+     "nombre": "ID_PLANTILLA",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "C",
+     "grupo": "",
+     "nombre": "TIPO_ID",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "D",
+     "grupo": "",
+     "nombre": "NUMERO_ID",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "E",
+     "grupo": "",
+     "nombre": "NOMBRE_COMPLETO",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "F",
+     "grupo": "",
+     "nombre": "NOMBRE_ENTIDAD",
+     "origen": "??"
+    },
+    {
+     "celda": "G",
+     "grupo": "",
+     "nombre": "FECHA_EXPEDICION",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "H",
+     "grupo": "",
+     "nombre": "CIUDAD_EXPEDICION",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "",
+     "nombre": "DEPARTAMENTO_EXPEDICION",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "",
+     "nombre": "ESTADO",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "K",
+     "grupo": "",
+     "nombre": "CAUSAL",
+     "origen": "\"Por definir\""
+    }
+   ]
+  }
+ },
+ "avanzado": {
+  "codigo": "PP500003",
+  "excel": "Reconocer_Avanzado.xlsx",
+  "hojas": {
+   "con_datos": [
+    {
+     "celda": "A",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Tipo id",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "B",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Numero id",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "C",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer apellido",
+     "origen": "BASIC.PRIMER_APELLIDO"
+    },
+    {
+     "celda": "D",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo apellido",
+     "origen": "BASIC.SEGUNDO_APELLIDO"
+    },
+    {
+     "celda": "E",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer nombre",
+     "origen": "BASIC.PRIMER_NOMBRE"
+    },
+    {
+     "celda": "F",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo nombre",
+     "origen": "BASIC.SEGUNDO_NOMBRE"
+    },
+    {
+     "celda": "G",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Nombre completo",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "H",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Fecha expedicion",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Ciudad expedicion",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Departamento expedicion",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "K",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Genero",
+     "origen": "BASIC.GENERO"
+    },
+    {
+     "celda": "L",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Rango edad",
+     "origen": "BASIC.RANGO_EDAD"
+    },
+    {
+     "celda": "M",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "CIIU",
+     "origen": "BASIC.CIIU"
+    },
+    {
+     "celda": "N",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Actividad economica",
+     "origen": "BASIC.ACTIVIDAD_ECONOMICA"
+    },
+    {
+     "celda": "O",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "P",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 1",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "Q",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 1",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "R",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 1",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "S",
+     "grupo": "DIRECCIONES",
+     "nombre": "Localidad Direccion 1",
+     "origen": "UBICA.LOCALIDAD"
+    },
+    {
+     "celda": "T",
+     "grupo": "DIRECCIONES",
+     "nombre": "Barrio Direccion 1",
+     "origen": "UBICA.BARRIO"
+    },
+    {
+     "celda": "U",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 1",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "V",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 1",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "W",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "X",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "Y",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 1",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "Z",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AA",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fuente Direccion 1",
+     "origen": "UBIAG.FUENTE"
+    },
+    {
+     "celda": "AB",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AC",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 2",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "AD",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 2",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AE",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 2",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "AF",
+     "grupo": "DIRECCIONES",
+     "nombre": "Localidad Direccion 2",
+     "origen": "UBICA.LOCALIDAD"
+    },
+    {
+     "celda": "AG",
+     "grupo": "DIRECCIONES",
+     "nombre": "Barrio Direccion 2",
+     "origen": "UBICA.BARRIO"
+    },
+    {
+     "celda": "AH",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 2",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AI",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 2",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AJ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AK",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AL",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 2",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AM",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AN",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fuente Direccion 2",
+     "origen": "UBIAG.FUENTE"
+    },
+    {
+     "celda": "AO",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 3",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AP",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 3",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "AQ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 3",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AR",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 3",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "AS",
+     "grupo": "DIRECCIONES",
+     "nombre": "Localidad Direccion 3",
+     "origen": "UBICA.LOCALIDAD"
+    },
+    {
+     "celda": "AT",
+     "grupo": "DIRECCIONES",
+     "nombre": "Barrio Direccion 3",
+     "origen": "UBICA.BARRIO"
+    },
+    {
+     "celda": "AU",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 3",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AV",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 3",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AW",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AX",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AY",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 3",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AZ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 3",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BA",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fuente Direccion 3",
+     "origen": "UBIAG.FUENTE"
+    },
+    {
+     "celda": "BB",
+     "grupo": "Contactabilidad direccion",
+     "nombre": "Mejor hora para la gestion 1",
+     "origen": "CONTA.MEJOR_HORA_GESTION"
+    },
+    {
+     "celda": "BC",
+     "grupo": "Contactabilidad direccion",
+     "nombre": "Mejor resultado ultimos 3 meses 1",
+     "origen": "CONTA.MEJOR_RESULTADO_3MESES"
+    },
+    {
+     "celda": "BD",
+     "grupo": "Contactabilidad direccion",
+     "nombre": "Mejor resultado ultimos 6 meses 1",
+     "origen": "CONTA.MEJOR_RESULTADO_6MESES"
+    },
+    {
+     "celda": "BE",
+     "grupo": "Contactabilidad direccion",
+     "nombre": "Fuente gestion DF 1",
+     "origen": "CONTA.SECTOR"
+    },
+    {
+     "celda": "BF",
+     "grupo": "Contactabilidad direccion",
+     "nombre": "Mejor hora para la gestion 2",
+     "origen": "CONTA.MEJOR_HORA_GESTION"
+    },
+    {
+     "celda": "BG",
+     "grupo": "Contactabilidad direccion",
+     "nombre": "Mejor resultado ultimos 3 meses 2",
+     "origen": "CONTA.MEJOR_RESULTADO_3MESES"
+    },
+    {
+     "celda": "BH",
+     "grupo": "Contactabilidad direccion",
+     "nombre": "Mejor resultado ultimos 6 meses 2",
+     "origen": "CONTA.MEJOR_RESULTADO_6MESES"
+    },
+    {
+     "celda": "BI",
+     "grupo": "Contactabilidad direccion",
+     "nombre": "Fuente gestion DF 2",
+     "origen": "CONTA.SECTOR"
+    },
+    {
+     "celda": "BJ",
+     "grupo": "Contactabilidad direccion",
+     "nombre": "Mejor hora para la gestion 3",
+     "origen": "CONTA.MEJOR_HORA_GESTION"
+    },
+    {
+     "celda": "BK",
+     "grupo": "Contactabilidad direccion",
+     "nombre": "Mejor resultado ultimos 3 meses 3",
+     "origen": "CONTA.MEJOR_RESULTADO_3MESES"
+    },
+    {
+     "celda": "BL",
+     "grupo": "Contactabilidad direccion",
+     "nombre": "Mejor resultado ultimos 6 meses 3",
+     "origen": "CONTA.MEJOR_RESULTADO_6MESES"
+    },
+    {
+     "celda": "BM",
+     "grupo": "Contactabilidad direccion",
+     "nombre": "Fuente gestion DF 3",
+     "origen": "CONTA.SECTOR"
+    },
+    {
+     "celda": "BN",
+     "grupo": "Analisis de cercania",
+     "nombre": "Distancia sucursal 1_Direccion1",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "BO",
+     "grupo": "Analisis de cercania",
+     "nombre": "Distancia competidor 1_Direccion1",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "BP",
+     "grupo": "Analisis de cercania",
+     "nombre": "Distancia sucursal 1_Direccion2",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "BQ",
+     "grupo": "Analisis de cercania",
+     "nombre": "Distancia competidor 1_Direccion2",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "BR",
+     "grupo": "Analisis de cercania",
+     "nombre": "Distancia sucursal 1_Direccion3",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "BS",
+     "grupo": "Analisis de cercania",
+     "nombre": "Distancia competidor 1_Direccion3",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "BT",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Punto interes 1_Direccion1",
+     "origen": "PTOIN.NOMBRE"
+    },
+    {
+     "celda": "BU",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Tipo punto interes 1_Direccion1",
+     "origen": "PTOIN.Descripcion_Tipo_Punto_Interes"
+    },
+    {
+     "celda": "BV",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Distancia punto interes 1_Direccion1",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "BW",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Punto interes 1_Direccion2",
+     "origen": "PTOIN.NOMBRE"
+    },
+    {
+     "celda": "BX",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Tipo punto interes 1_Direccion2",
+     "origen": "PTOIN.Descripcion_Tipo_Punto_Interes"
+    },
+    {
+     "celda": "BY",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Distancia punto interes 1_Direccion2",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "BZ",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Punto interes 1_Direccion3",
+     "origen": "PTOIN.NOMBRE"
+    },
+    {
+     "celda": "CA",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Tipo punto interes 1_Direccion3",
+     "origen": "PTOIN.Descripcion_Tipo_Punto_Interes"
+    },
+    {
+     "celda": "CB",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Distancia punto interes 1_Direccion3",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "CC",
+     "grupo": "Indicadores de movilidad",
+     "nombre": "Fecha 1",
+     "origen": "MOVIL.FECHA"
+    },
+    {
+     "celda": "CD",
+     "grupo": "Indicadores de movilidad",
+     "nombre": "Descripcion 1",
+     "origen": "MOVIL.DESCRIPCION"
+    },
+    {
+     "celda": "CE",
+     "grupo": "TELEFONOS",
+     "nombre": "Indicativo telefono Telefono 1",
+     "origen": "UBICA.INDICATIVO"
+    },
+    {
+     "celda": "CF",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "CG",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 1",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "CH",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 1",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "CI",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 1",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "CJ",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "CK",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "CL",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 1",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "CM",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "CN",
+     "grupo": "TELEFONOS",
+     "nombre": "Fuente Telefono 1",
+     "origen": "UBIAG.FUENTE"
+    },
+    {
+     "celda": "CO",
+     "grupo": "TELEFONOS",
+     "nombre": "Indicativo telefono Telefono 2",
+     "origen": "UBICA.INDICATIVO"
+    },
+    {
+     "celda": "CP",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "CQ",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 2",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "CR",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 2",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "CS",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 2",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "CT",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "CU",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "CV",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 2",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "CW",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "CX",
+     "grupo": "TELEFONOS",
+     "nombre": "Fuente Telefono 2",
+     "origen": "UBIAG.FUENTE"
+    },
+    {
+     "celda": "CY",
+     "grupo": "TELEFONOS",
+     "nombre": "Indicativo telefono Telefono 3",
+     "origen": "UBICA.INDICATIVO"
+    },
+    {
+     "celda": "CZ",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 3",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "DA",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 3",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "DB",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 3",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "DC",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 3",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "DD",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "DE",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "DF",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 3",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "DG",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 3",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "DH",
+     "grupo": "TELEFONOS",
+     "nombre": "Fuente Telefono 3",
+     "origen": "UBIAG.FUENTE"
+    },
+    {
+     "celda": "DI",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Mejor dia para la gestion telefono 1",
+     "origen": "CONTA.MEJOR_DIA_GESTION"
+    },
+    {
+     "celda": "DJ",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Mejor hora para la gestion telefono 1",
+     "origen": "CONTA.MEJOR_HORA_GESTION"
+    },
+    {
+     "celda": "DK",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Mejor resultado ultimos 3 meses telefono 1",
+     "origen": "CONTA.MEJOR_RESULTADO_3MESES"
+    },
+    {
+     "celda": "DL",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Mejor resultado ultimos 6 meses telefono 1",
+     "origen": "CONTA.MEJOR_RESULTADO_6MESES"
+    },
+    {
+     "celda": "DM",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Fuente gestion DF telefono 1",
+     "origen": "CONTA.SECTOR"
+    },
+    {
+     "celda": "DN",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Mejor dia para la gestion telefono 2",
+     "origen": "CONTA.MEJOR_DIA_GESTION"
+    },
+    {
+     "celda": "DO",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Mejor hora para la gestion telefono 2",
+     "origen": "CONTA.MEJOR_HORA_GESTION"
+    },
+    {
+     "celda": "DP",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Mejor resultado ultimos 3 meses telefono 2",
+     "origen": "CONTA.MEJOR_RESULTADO_3MESES"
+    },
+    {
+     "celda": "DQ",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Mejor resultado ultimos 6 meses telefono 2",
+     "origen": "CONTA.MEJOR_RESULTADO_6MESES"
+    },
+    {
+     "celda": "DR",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Fuente gestion DF telefono 2",
+     "origen": "CONTA.SECTOR"
+    },
+    {
+     "celda": "DS",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Mejor dia para la gestion telefono 3",
+     "origen": "CONTA.MEJOR_DIA_GESTION"
+    },
+    {
+     "celda": "DT",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Mejor hora para la gestion telefono 3",
+     "origen": "CONTA.MEJOR_HORA_GESTION"
+    },
+    {
+     "celda": "DU",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Mejor resultado ultimos 3 meses telefono 3",
+     "origen": "CONTA.MEJOR_RESULTADO_3MESES"
+    },
+    {
+     "celda": "DV",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Mejor resultado ultimos 6 meses telefono 3",
+     "origen": "CONTA.MEJOR_RESULTADO_6MESES"
+    },
+    {
+     "celda": "DW",
+     "grupo": "Contactabilidad telefono",
+     "nombre": "Fuente gestion DF telefono 3",
+     "origen": "CONTA.SECTOR"
+    },
+    {
+     "celda": "DX",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Numero 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "DY",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha ultima actualizacion 1",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "DZ",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Numero de entidades reporta 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "EA",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fuente 1",
+     "origen": "UBIAG.FUENTE"
+    },
+    {
+     "celda": "EB",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "EC",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha ultima actualizacion 1",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "ED",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Numero de entidades reporta 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "EE",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fuente 1",
+     "origen": "UBIAG.FUENTE"
+    },
+    {
+     "celda": "EF",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Numero 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "EG",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha ultima actualizacion 2",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "EH",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Numero de entidades reporta 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "EI",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fuente 2",
+     "origen": "UBIAG.FUENTE"
+    },
+    {
+     "celda": "EJ",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "EK",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fecha ultima actualizacion 2",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "EL",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Numero de entidades reporta 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "EM",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Fuente 2",
+     "origen": "UBIAG.FUENTE"
+    },
+    {
+     "celda": "EN",
+     "grupo": "Contactabilidad celular",
+     "nombre": "Mejor dia para la gestion celular 1",
+     "origen": "CONTA.MEJOR_DIA_GESTION"
+    },
+    {
+     "celda": "EO",
+     "grupo": "Contactabilidad celular",
+     "nombre": "Mejor hora para la gestion celular 1",
+     "origen": "CONTA.MEJOR_HORA_GESTION"
+    },
+    {
+     "celda": "EP",
+     "grupo": "Contactabilidad celular",
+     "nombre": "Mejor resultado ultimos 3 meses celular 1",
+     "origen": "CONTA.MEJOR_RESULTADO_3MESES"
+    },
+    {
+     "celda": "EQ",
+     "grupo": "Contactabilidad celular",
+     "nombre": "Mejor resultado ultimos 6 meses celular 1",
+     "origen": "CONTA.MEJOR_RESULTADO_6MESES"
+    },
+    {
+     "celda": "ER",
+     "grupo": "Contactabilidad celular",
+     "nombre": "Fuente gestion DF telefono celular 1",
+     "origen": "CONTA.SECTOR"
+    },
+    {
+     "celda": "ES",
+     "grupo": "Contactabilidad celular",
+     "nombre": "Mejor dia para la gestion celular 2",
+     "origen": "CONTA.MEJOR_DIA_GESTION"
+    },
+    {
+     "celda": "ET",
+     "grupo": "Contactabilidad celular",
+     "nombre": "Mejor hora para la gestion celular 2",
+     "origen": "CONTA.MEJOR_HORA_GESTION"
+    },
+    {
+     "celda": "EU",
+     "grupo": "Contactabilidad celular",
+     "nombre": "Mejor resultado ultimos 3 meses celular 2",
+     "origen": "CONTA.MEJOR_RESULTADO_3MESES"
+    },
+    {
+     "celda": "EV",
+     "grupo": "Contactabilidad celular",
+     "nombre": "Mejor resultado ultimos 6 meses celular 2",
+     "origen": "CONTA.MEJOR_RESULTADO_6MESES"
+    },
+    {
+     "celda": "EW",
+     "grupo": "Contactabilidad celular",
+     "nombre": "Fuente gestion DF telefono celular 2",
+     "origen": "CONTA.SECTOR"
+    },
+    {
+     "celda": "EX",
+     "grupo": "Contactabilidad correo",
+     "nombre": "Mejor dia para la gestion correo 1",
+     "origen": "CONTA.MEJOR_DIA_GESTION"
+    },
+    {
+     "celda": "EY",
+     "grupo": "Contactabilidad correo",
+     "nombre": "Mejor hora para la gestion correo 1",
+     "origen": "CONTA.MEJOR_HORA_GESTION"
+    },
+    {
+     "celda": "EZ",
+     "grupo": "Contactabilidad correo",
+     "nombre": "Mejor resultado ultimos 3 meses correo 1",
+     "origen": "CONTA.MEJOR_RESULTADO_3MESES"
+    },
+    {
+     "celda": "FA",
+     "grupo": "Contactabilidad correo",
+     "nombre": "Mejor resultado ultimos 6 meses correo 1",
+     "origen": "CONTA.MEJOR_RESULTADO_6MESES"
+    },
+    {
+     "celda": "FB",
+     "grupo": "Contactabilidad correo",
+     "nombre": "Fuente gestion DF telefono correo 1",
+     "origen": "CONTA.SECTOR"
+    },
+    {
+     "celda": "FC",
+     "grupo": "Contactabilidad correo",
+     "nombre": "Mejor dia para la gestion correo 2",
+     "origen": "CONTA.MEJOR_DIA_GESTION"
+    },
+    {
+     "celda": "FD",
+     "grupo": "Contactabilidad correo",
+     "nombre": "Mejor hora para la gestion correo 2",
+     "origen": "CONTA.MEJOR_HORA_GESTION"
+    },
+    {
+     "celda": "FE",
+     "grupo": "Contactabilidad correo",
+     "nombre": "Mejor resultado ultimos 3 meses correo 2",
+     "origen": "CONTA.MEJOR_RESULTADO_3MESES"
+    },
+    {
+     "celda": "FF",
+     "grupo": "Contactabilidad correo",
+     "nombre": "Mejor resultado ultimos 6 meses correo 2",
+     "origen": "CONTA.MEJOR_RESULTADO_6MESES"
+    },
+    {
+     "celda": "FG",
+     "grupo": "Contactabilidad correo",
+     "nombre": "Fuente gestion DF telefono correo 2",
+     "origen": "CONTA.SECTOR"
+    }
+   ],
+   "sin_datos": [
+    {
+     "celda": "A",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Tipo id",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "B",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Numero id",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "C",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer apellido",
+     "origen": "BASIC.PRIMER_APELLIDO"
+    },
+    {
+     "celda": "D",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo apellido",
+     "origen": "BASIC.SEGUNDO_APELLIDO"
+    },
+    {
+     "celda": "E",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer nombre",
+     "origen": "BASIC.PRIMER_NOMBRE"
+    },
+    {
+     "celda": "F",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo nombre",
+     "origen": "BASIC.SEGUNDO_NOMBRE"
+    },
+    {
+     "celda": "G",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Nombre completo",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "H",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Fecha expedicion",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Ciudad expedicion",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Departamento expedicion",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "K",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Genero",
+     "origen": "BASIC.GENERO"
+    },
+    {
+     "celda": "L",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Rango edad",
+     "origen": "BASIC.RANGO_EDAD"
+    },
+    {
+     "celda": "M",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "CIIU",
+     "origen": "BASIC.CIIU"
+    },
+    {
+     "celda": "N",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Actividad economica",
+     "origen": "BASIC.ACTIVIDAD_ECONOMICA"
+    }
+   ],
+   "inconsistencias": [
+    {
+     "celda": "A",
+     "grupo": "",
+     "nombre": "ID_SOLICITUD",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "B",
+     "grupo": "",
+     "nombre": "ID_PLANTILLA",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "C",
+     "grupo": "",
+     "nombre": "TIPO_ID",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "D",
+     "grupo": "",
+     "nombre": "NUMERO_ID",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "E",
+     "grupo": "",
+     "nombre": "NOMBRE_COMPLETO",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "F",
+     "grupo": "",
+     "nombre": "NOMBRE_ENTIDAD",
+     "origen": "??"
+    },
+    {
+     "celda": "G",
+     "grupo": "",
+     "nombre": "FECHA_EXPEDICION",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "H",
+     "grupo": "",
+     "nombre": "CIUDAD_EXPEDICION",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "",
+     "nombre": "DEPARTAMENTO_EXPEDICION",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "",
+     "nombre": "ESTADO",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "K",
+     "grupo": "",
+     "nombre": "CAUSAL",
+     "origen": "\"Por definir\""
+    }
+   ]
+  }
+ },
+ "conocimiento_cliente": {
+  "codigo": "PP500004",
+  "excel": "Reconocer_Conocimiento del cliente.xlsx",
+  "hojas": {
+   "con_datos": [
+    {
+     "celda": "A",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Tipo id",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "B",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Numero id",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "C",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer apellido",
+     "origen": "BASIC.PRIMER_APELLIDO"
+    },
+    {
+     "celda": "D",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo apellido",
+     "origen": "BASIC.SEGUNDO_APELLIDO"
+    },
+    {
+     "celda": "E",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer nombre",
+     "origen": "BASIC.PRIMER_NOMBRE"
+    },
+    {
+     "celda": "F",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo nombre",
+     "origen": "BASIC.SEGUNDO_NOMBRE"
+    },
+    {
+     "celda": "G",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Nombre completo",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "H",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Fecha expedicion",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Ciudad expedicion",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Departamento expedicion",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "K",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Genero",
+     "origen": "BASIC.GENERO"
+    },
+    {
+     "celda": "L",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Rango edad",
+     "origen": "BASIC.RANGO_EDAD"
+    },
+    {
+     "celda": "M",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "CIIU",
+     "origen": "BASIC.CIIU"
+    },
+    {
+     "celda": "N",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Actividad economica",
+     "origen": "BASIC.ACTIVIDAD_ECONOMICA"
+    },
+    {
+     "celda": "O",
+     "grupo": "Sarlaft Ingresos",
+     "nombre": "Valor ingreso minimo estimado - Quanto 1",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "P",
+     "grupo": "Sarlaft Ingresos",
+     "nombre": "Valor ingreso medio estimado - Quanto 1",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "Q",
+     "grupo": "Sarlaft Ingresos",
+     "nombre": "Valor ingreso maximo estimado - Quanto 1",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "R",
+     "grupo": "Sarlaft Ingresos",
+     "nombre": "Categoria de ingresos 1",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "S",
+     "grupo": "Sarlaft Ingresos",
+     "nombre": "Exclusiones 1",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "T",
+     "grupo": "Sarlaft egresos",
+     "nombre": "Sumatoria egresos financieros mensuales 1",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "U",
+     "grupo": "Sarlaft egresos",
+     "nombre": "Categoria de egresos 1",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "V",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 1",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "W",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 1",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "X",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "Y",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "Z",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AA",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 1",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AB",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 1",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AC",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AD",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 2",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AE",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 2",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AF",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AG",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AH",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AI",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 2",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AJ",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 2",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AK",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AL",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 3",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AM",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 3",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AN",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AO",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AP",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 3",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AQ",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 3",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AR",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 3",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AS",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 3",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AT",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 1",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AU",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 1",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AV",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AW",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AX",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AY",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 1",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AZ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 1",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "BA",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 1",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "BB",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 1",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BC",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BD",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 2",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "BE",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 2",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "BF",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BG",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BH",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BI",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 2",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "BJ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 2",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "BK",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 2",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "BL",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 2",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BM",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BN",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 3",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "BO",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 3",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "BP",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BQ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BR",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 3",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BS",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 3",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "BT",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 3",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "BU",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 3",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "BV",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 3",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BW",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 3",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BX",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BY",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Numero 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BZ",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "CA",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Numero 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    }
+   ],
+   "sin_datos": [
+    {
+     "celda": "A",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Tipo id",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "B",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Numero id",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "C",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer apellido",
+     "origen": "BASIC.PRIMER_APELLIDO"
+    },
+    {
+     "celda": "D",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo apellido",
+     "origen": "BASIC.SEGUNDO_APELLIDO"
+    },
+    {
+     "celda": "E",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer nombre",
+     "origen": "BASIC.PRIMER_NOMBRE"
+    },
+    {
+     "celda": "F",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo nombre",
+     "origen": "BASIC.SEGUNDO_NOMBRE"
+    },
+    {
+     "celda": "G",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Nombre completo",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "H",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Fecha expedicion",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Ciudad expedicion",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Departamento expedicion",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "K",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Genero",
+     "origen": "BASIC.GENERO"
+    },
+    {
+     "celda": "L",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Rango edad",
+     "origen": "BASIC.RANGO_EDAD"
+    }
+   ],
+   "inconsistencias": [
+    {
+     "celda": "A",
+     "grupo": "",
+     "nombre": "ID_SOLICITUD",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "B",
+     "grupo": "",
+     "nombre": "ID_PLANTILLA",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "C",
+     "grupo": "",
+     "nombre": "TIPO_ID",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "D",
+     "grupo": "",
+     "nombre": "NUMERO_ID",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "E",
+     "grupo": "",
+     "nombre": "NOMBRE_COMPLETO",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "F",
+     "grupo": "",
+     "nombre": "NOMBRE_ENTIDAD",
+     "origen": "??"
+    },
+    {
+     "celda": "G",
+     "grupo": "",
+     "nombre": "FECHA_EXPEDICION",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "H",
+     "grupo": "",
+     "nombre": "CIUDAD_EXPEDICION",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "",
+     "nombre": "DEPARTAMENTO_EXPEDICION",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "",
+     "nombre": "ESTADO",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "K",
+     "grupo": "",
+     "nombre": "CAUSAL",
+     "origen": "\"Por definir\""
+    }
+   ]
+  }
+ },
+ "digital": {
+  "codigo": "PP500005",
+  "excel": "Reconocer_Digital.xlsx",
+  "hojas": {
+   "con_datos": [
+    {
+     "celda": "A",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Tipo id",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "B",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Numero id",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "C",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer apellido",
+     "origen": "BASIC.PRIMER_APELLIDO"
+    },
+    {
+     "celda": "D",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo apellido",
+     "origen": "BASIC.SEGUNDO_APELLIDO"
+    },
+    {
+     "celda": "E",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer nombre",
+     "origen": "BASIC.PRIMER_NOMBRE"
+    },
+    {
+     "celda": "F",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo nombre",
+     "origen": "BASIC.SEGUNDO_NOMBRE"
+    },
+    {
+     "celda": "G",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Nombre completo",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "H",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Fecha expedicion",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Ciudad expedicion",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Departamento expedicion",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "K",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Genero",
+     "origen": "BASIC.GENERO"
+    },
+    {
+     "celda": "L",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Rango edad",
+     "origen": "BASIC.RANGO_EDAD"
+    },
+    {
+     "celda": "M",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "CIIU",
+     "origen": "BASIC.CIIU"
+    },
+    {
+     "celda": "N",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Actividad economica",
+     "origen": "BASIC.ACTIVIDAD_ECONOMICA"
+    },
+    {
+     "celda": "O",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 1",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "P",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 1",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "Q",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "R",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "S",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "T",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 1",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "U",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 1",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "V",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "W",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 2",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "X",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 2",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "Y",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "Z",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AA",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AB",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 2",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AC",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 2",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AD",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AE",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 3",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AF",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 3",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AG",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AH",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AI",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 3",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AJ",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 3",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AK",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 3",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AL",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 3",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AM",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 1",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AN",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 1",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AO",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AP",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AQ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AR",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 1",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AS",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 1",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "AT",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 1",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "AU",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 1",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AV",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AW",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 2",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AX",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 2",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AY",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AZ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BA",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BB",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 2",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "BC",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 2",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "BD",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 2",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "BE",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 2",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BF",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BG",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 3",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "BH",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 3",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "BI",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BJ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BK",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 3",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BL",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 3",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "BM",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 3",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "BN",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 3",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "BO",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 3",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BP",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 3",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BQ",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BR",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Numero 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BS",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BT",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Numero 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    }
+   ],
+   "sin_datos": [
+    {
+     "celda": "A",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Tipo id",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "B",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Numero id",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "C",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer apellido",
+     "origen": "BASIC.PRIMER_APELLIDO"
+    },
+    {
+     "celda": "D",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo apellido",
+     "origen": "BASIC.SEGUNDO_APELLIDO"
+    },
+    {
+     "celda": "E",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer nombre",
+     "origen": "BASIC.PRIMER_NOMBRE"
+    },
+    {
+     "celda": "F",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo nombre",
+     "origen": "BASIC.SEGUNDO_NOMBRE"
+    },
+    {
+     "celda": "G",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Nombre completo",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "H",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Fecha expedicion",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Ciudad expedicion",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Departamento expedicion",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "K",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Genero",
+     "origen": "BASIC.GENERO"
+    },
+    {
+     "celda": "L",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Rango edad",
+     "origen": "BASIC.RANGO_EDAD"
+    },
+    {
+     "celda": "M",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "CIIU",
+     "origen": "BASIC.CIIU"
+    },
+    {
+     "celda": "N",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Actividad economica",
+     "origen": "BASIC.ACTIVIDAD_ECONOMICA"
+    }
+   ],
+   "inconsistencias": [
+    {
+     "celda": "A",
+     "grupo": "",
+     "nombre": "ID_SOLICITUD",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "B",
+     "grupo": "",
+     "nombre": "ID_PLANTILLA",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "C",
+     "grupo": "",
+     "nombre": "TIPO_ID",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "D",
+     "grupo": "",
+     "nombre": "NUMERO_ID",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "E",
+     "grupo": "",
+     "nombre": "NOMBRE_COMPLETO",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "F",
+     "grupo": "",
+     "nombre": "NOMBRE_ENTIDAD",
+     "origen": "??"
+    },
+    {
+     "celda": "G",
+     "grupo": "",
+     "nombre": "FECHA_EXPEDICION",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "H",
+     "grupo": "",
+     "nombre": "CIUDAD_EXPEDICION",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "",
+     "nombre": "DEPARTAMENTO_EXPEDICION",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "",
+     "nombre": "ESTADO",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "K",
+     "grupo": "",
+     "nombre": "CAUSAL",
+     "origen": "\"Por definir\""
+    }
+   ]
+  }
+ },
+ "entorno": {
+  "codigo": "PP500006",
+  "excel": "Reconocer_Entorno.xlsx",
+  "hojas": {
+   "con_datos": [
+    {
+     "celda": "A",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Tipo id",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "B",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Numero id",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "C",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer apellido",
+     "origen": "BASIC.PRIMER_APELLIDO"
+    },
+    {
+     "celda": "D",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo apellido",
+     "origen": "BASIC.SEGUNDO_APELLIDO"
+    },
+    {
+     "celda": "E",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer nombre",
+     "origen": "BASIC.PRIMER_NOMBRE"
+    },
+    {
+     "celda": "F",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo nombre",
+     "origen": "BASIC.SEGUNDO_NOMBRE"
+    },
+    {
+     "celda": "G",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Nombre completo",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "H",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Fecha expedicion",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Ciudad expedicion",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Departamento expedicion",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "K",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Genero",
+     "origen": "BASIC.GENERO"
+    },
+    {
+     "celda": "L",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Rango edad",
+     "origen": "BASIC.RANGO_EDAD"
+    },
+    {
+     "celda": "M",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "CIIU",
+     "origen": "BASIC.CIIU"
+    },
+    {
+     "celda": "N",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Actividad economica",
+     "origen": "BASIC.ACTIVIDAD_ECONOMICA"
+    },
+    {
+     "celda": "O",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 1",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "P",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 1",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "Q",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "R",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "S",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "T",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 1",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "U",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 1",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "V",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "W",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 2",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "X",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 2",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "Y",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "Z",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AA",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AB",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 2",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AC",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 2",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AD",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AE",
+     "grupo": "TELEFONOS",
+     "nombre": "Ciudad Telefono 3",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AF",
+     "grupo": "TELEFONOS",
+     "nombre": "Departamento Telefono 3",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AG",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE ciudad Telefono 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AH",
+     "grupo": "TELEFONOS",
+     "nombre": "Codigo DANE departamento Telefono 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AI",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero Telefono 3",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AJ",
+     "grupo": "TELEFONOS",
+     "nombre": "Tipo Telefono 3",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AK",
+     "grupo": "TELEFONOS",
+     "nombre": "Fecha ultima actualizacion Telefono 3",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AL",
+     "grupo": "TELEFONOS",
+     "nombre": "Numero de entidades reporta Telefono 3",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AM",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 1",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AN",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 1",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "AO",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AP",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 1",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "AQ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "AR",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 1",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "AS",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 1",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "AT",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 1",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "AU",
+     "grupo": "DIRECCIONES",
+     "nombre": "Localidad Direccion 1",
+     "origen": "UBICA.LOCALIDAD"
+    },
+    {
+     "celda": "AV",
+     "grupo": "DIRECCIONES",
+     "nombre": "Barrio Direccion 1",
+     "origen": "UBICA.BARRIO"
+    },
+    {
+     "celda": "AW",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 1",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "AX",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "AY",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 2",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "AZ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 2",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "BA",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BB",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 2",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BC",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BD",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 2",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "BE",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 2",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "BF",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 2",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "BG",
+     "grupo": "DIRECCIONES",
+     "nombre": "Localidad Direccion 2",
+     "origen": "UBICA.LOCALIDAD"
+    },
+    {
+     "celda": "BH",
+     "grupo": "DIRECCIONES",
+     "nombre": "Barrio Direccion 2",
+     "origen": "UBICA.BARRIO"
+    },
+    {
+     "celda": "BI",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 2",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BJ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BK",
+     "grupo": "DIRECCIONES",
+     "nombre": "Ciudad Direccion 3",
+     "origen": "UBICA.CIUDAD"
+    },
+    {
+     "celda": "BL",
+     "grupo": "DIRECCIONES",
+     "nombre": "Departamento Direccion 3",
+     "origen": "UBICA.DEPARTAMENTO"
+    },
+    {
+     "celda": "BM",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE ciudad Direccion 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BN",
+     "grupo": "DIRECCIONES",
+     "nombre": "Codigo DANE departamento Direccion 3",
+     "origen": "UBICA.CODIGO_DANE"
+    },
+    {
+     "celda": "BO",
+     "grupo": "DIRECCIONES",
+     "nombre": "Direccion 3",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BP",
+     "grupo": "DIRECCIONES",
+     "nombre": "Tipo Direccion 3",
+     "origen": "UBICA.TIPO"
+    },
+    {
+     "celda": "BQ",
+     "grupo": "DIRECCIONES",
+     "nombre": "Zona 3",
+     "origen": "UBICA.ZONA"
+    },
+    {
+     "celda": "BR",
+     "grupo": "DIRECCIONES",
+     "nombre": "Estrato Direccion 3",
+     "origen": "UBICA.ESTRATO"
+    },
+    {
+     "celda": "BS",
+     "grupo": "DIRECCIONES",
+     "nombre": "Localidad Direccion 3",
+     "origen": "UBICA.LOCALIDAD"
+    },
+    {
+     "celda": "BT",
+     "grupo": "DIRECCIONES",
+     "nombre": "Barrio Direccion 3",
+     "origen": "UBICA.BARRIO"
+    },
+    {
+     "celda": "BU",
+     "grupo": "DIRECCIONES",
+     "nombre": "Fecha ultima actualizacion Direccion 3",
+     "origen": "UBIAG.UBICACION_ULTREPORTE"
+    },
+    {
+     "celda": "BV",
+     "grupo": "DIRECCIONES",
+     "nombre": "Numero de entidades reporta Direccion 3",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BW",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 1",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BX",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Numero 1",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "BY",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Correo 2",
+     "origen": "UBICA.DATO"
+    },
+    {
+     "celda": "BZ",
+     "grupo": "DATOS ADICIONALES",
+     "nombre": "Numero 2",
+     "origen": "UBIAG.UBICACION_NUMENTIDADES"
+    },
+    {
+     "celda": "CA",
+     "grupo": "Analisis de cercania",
+     "nombre": "Distancia sucursal 1_Direccion1",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "CB",
+     "grupo": "Analisis de cercania",
+     "nombre": "Distancia competidor 1_Direccion1",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "CC",
+     "grupo": "Analisis de cercania",
+     "nombre": "Distancia sucursal 1_Direccion2",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "CD",
+     "grupo": "Analisis de cercania",
+     "nombre": "Distancia competidor 1_Direccion2",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "CE",
+     "grupo": "Analisis de cercania",
+     "nombre": "Distancia sucursal 1_Direccion3",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "CF",
+     "grupo": "Analisis de cercania",
+     "nombre": "Distancia competidor 1_Direccion3",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "CG",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Punto interes 1_Direccion1",
+     "origen": "PTOIN.NOMBRE"
+    },
+    {
+     "celda": "CH",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Tipo punto interes 1_Direccion1",
+     "origen": "PTOIN.Descripcion_Tipo_Punto_Interes"
+    },
+    {
+     "celda": "CI",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Distancia punto interes 1_Direccion1",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "CJ",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Punto interes 1_Direccion2",
+     "origen": "PTOIN.NOMBRE"
+    },
+    {
+     "celda": "CK",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Tipo punto interes 1_Direccion2",
+     "origen": "PTOIN.Descripcion_Tipo_Punto_Interes"
+    },
+    {
+     "celda": "CL",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Distancia punto interes 1_Direccion2",
+     "origen": "PTOIN.DISTANCIA"
+    },
+    {
+     "celda": "CM",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Punto interes 1_Direccion3",
+     "origen": "PTOIN.NOMBRE"
+    },
+    {
+     "celda": "CN",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Tipo punto interes 1_Direccion3",
+     "origen": "PTOIN.Descripcion_Tipo_Punto_Interes"
+    },
+    {
+     "celda": "CO",
+     "grupo": "Entorno socioeconomico",
+     "nombre": "Distancia punto interes 1_Direccion3",
+     "origen": "PTOIN.DISTANCIA"
+    }
+   ],
+   "sin_datos": [
+    {
+     "celda": "A",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Tipo id",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "B",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Numero id",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "C",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer apellido",
+     "origen": "BASIC.PRIMER_APELLIDO"
+    },
+    {
+     "celda": "D",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo apellido",
+     "origen": "BASIC.SEGUNDO_APELLIDO"
+    },
+    {
+     "celda": "E",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Primer nombre",
+     "origen": "BASIC.PRIMER_NOMBRE"
+    },
+    {
+     "celda": "F",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Segundo nombre",
+     "origen": "BASIC.SEGUNDO_NOMBRE"
+    },
+    {
+     "celda": "G",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Nombre completo",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "H",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Fecha expedicion",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Ciudad expedicion",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Departamento expedicion",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "K",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Genero",
+     "origen": "BASIC.GENERO"
+    },
+    {
+     "celda": "L",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Rango edad",
+     "origen": "BASIC.RANGO_EDAD"
+    },
+    {
+     "celda": "M",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "CIIU",
+     "origen": "BASIC.CIIU"
+    },
+    {
+     "celda": "N",
+     "grupo": "DATOS DE IDENTIFICACION",
+     "nombre": "Actividad economica",
+     "origen": "BASIC.ACTIVIDAD_ECONOMICA"
+    }
+   ],
+   "inconsistencias": [
+    {
+     "celda": "A",
+     "grupo": "",
+     "nombre": "ID_SOLICITUD",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "B",
+     "grupo": "",
+     "nombre": "ID_PLANTILLA",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "C",
+     "grupo": "",
+     "nombre": "TIPO_ID",
+     "origen": "UBICA.TIPO_IDENTIFICACION"
+    },
+    {
+     "celda": "D",
+     "grupo": "",
+     "nombre": "NUMERO_ID",
+     "origen": "UBICA.NUMERO_IDENTIFICACION"
+    },
+    {
+     "celda": "E",
+     "grupo": "",
+     "nombre": "NOMBRE_COMPLETO",
+     "origen": "BASIC.NOMBRE_COMPLETO"
+    },
+    {
+     "celda": "F",
+     "grupo": "",
+     "nombre": "NOMBRE_ENTIDAD",
+     "origen": "??"
+    },
+    {
+     "celda": "G",
+     "grupo": "",
+     "nombre": "FECHA_EXPEDICION",
+     "origen": "BASIC.FECHA_EXPEDICION"
+    },
+    {
+     "celda": "H",
+     "grupo": "",
+     "nombre": "CIUDAD_EXPEDICION",
+     "origen": "BASIC.LUGAR_EXPEDICION"
+    },
+    {
+     "celda": "I",
+     "grupo": "",
+     "nombre": "DEPARTAMENTO_EXPEDICION",
+     "origen": "BASIC.DEPARTAMENTO_EXPEDICION"
+    },
+    {
+     "celda": "J",
+     "grupo": "",
+     "nombre": "ESTADO",
+     "origen": "\"Por definir\""
+    },
+    {
+     "celda": "K",
+     "grupo": "",
+     "nombre": "CAUSAL",
+     "origen": "\"Por definir\""
+    }
+   ]
+  }
+ }
+}
