@@ -1,0 +1,7 @@
+version: 1.0.0
+global:
+  application: null
+  type: null
+  tech: database
+  language: redshift
+  jdk: 8
