@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 version: 1.0.0
 global:
   application: null
@@ -5,3 +6,14 @@ global:
   tech: database
   language: redshift
   jdk: 8
+=======
+# DATABASE-REDSHIFT - Unificacion+Ordenamiento STRCT (tablas / catalogo / vistas)
+version: 1.0.0
+global:
+  application: dba_batch
+  type: program
+  tech: database
+  language: redshift
+  jdk: 8
+  order: 2
+>>>>>>> 4271c8e (Corrección carpetas PGM)

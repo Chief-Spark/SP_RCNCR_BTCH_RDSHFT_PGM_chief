@@ -1,0 +1,1 @@
+DROP PROCEDURE bdm_tempo.sp_digital_con_datos(VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR);

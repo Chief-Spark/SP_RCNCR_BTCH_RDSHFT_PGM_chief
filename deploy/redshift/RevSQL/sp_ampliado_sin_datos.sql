@@ -1,0 +1,1 @@
+DROP PROCEDURE bdm_tempo.sp_ampliado_sin_datos(VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR);

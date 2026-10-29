@@ -1,0 +1,1 @@
+DROP PROCEDURE bdm_tempo.sp_entorno_inconsistencias(VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR);
