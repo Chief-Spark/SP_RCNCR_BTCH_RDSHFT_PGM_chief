@@ -16,3 +16,6 @@ sp_digital_inconsistencias.sql
 sp_entorno_con_datos.sql
 sp_entorno_sin_datos.sql
 sp_entorno_inconsistencias.sql
+sp_validacion_con_datos.sql
+sp_validacion_sin_datos.sql
+sp_validacion_inconsistencias.sql
