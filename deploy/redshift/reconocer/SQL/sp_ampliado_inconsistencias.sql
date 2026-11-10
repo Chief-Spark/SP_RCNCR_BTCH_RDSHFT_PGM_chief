@@ -14,6 +14,11 @@ DECLARE
     v_lote_txt VARCHAR(18);
     v_lote_num BIGINT;
     v_filas INTEGER;
+    v_unl_prefijo VARCHAR(1024);
+    v_unl_destino VARCHAR(2048);
+    v_unl_consulta VARCHAR(65535);
+    v_unl_sentencia VARCHAR(65535);
+    v_unl_error VARCHAR(2048);
     v_producto VARCHAR(30);
     v_total INTEGER;
     v_i INTEGER;
@@ -33,6 +38,12 @@ BEGIN
     END IF;
     v_lote_txt := in_id_facturacion;
     v_lote_num := CAST(in_id_facturacion AS BIGINT);
+    -- El prefijo de la ruta S3 del UNLOAD sale de los parametros: se valida aqui,
+    -- antes de todo DML. Un parametro NULL deja el prefijo NULL.
+    v_unl_prefijo := in_nemotecnico || in_solicitud || '-' || in_id_facturacion || '-' || in_fecha_ejecucion;
+    IF v_unl_prefijo IS NULL OR v_unl_prefijo !~ '^[A-Za-z0-9._-]+$' THEN
+        RAISE EXCEPTION 'sp_ampliado_inconsistencias: parametros invalidos para la ruta de salida: %', v_unl_prefijo;
+    END IF;
 
     -- Capa 2: poblacion del lote, sin NULL ni Persona_Mock (Req 4.1, 4.2).
     DROP TABLE IF EXISTS tmp_poblacion;
@@ -201,7 +212,29 @@ BEGIN
             RAISE EXCEPTION 'sp_ampliado_inconsistencias: fallo DML lote %', v_lote_txt;
     END;
 
-    -- Capa 7: resumen de la ejecucion, solo variables (Req 9.10).
+    -- Capa 7: UNLOAD del lote a S3 (CSV con encabezado, delimitador punto y coma, PARALLEL OFF).
+    BEGIN
+        v_unl_destino := 's3://dev-651706752126-fwdynbtch-dynamic-batch-result-repository/mergeTemp/' || v_unl_prefijo || '_AMP.OUT99/';
+        v_unl_consulta := 'SELECT '
+            || 'id_solicitud, id_plantilla, tipo_id, numero_id, nombre_completo, '
+            || 'nombre_entidad, fecha_expedicion, ciudad_expedicion, departamento_expedicion, '
+            || 'estado, causal'
+            || ' FROM bdm_tempo.tbl_ampliado_inconsistencias'
+            || ' WHERE lote = ' || QUOTE_LITERAL(v_lote_txt)
+            || ' ORDER BY num_fila';
+        v_unl_sentencia := 'UNLOAD (' || QUOTE_LITERAL(v_unl_consulta) || ')'
+            || ' TO ' || QUOTE_LITERAL(v_unl_destino)
+            || ' IAM_ROLE DEFAULT'
+            || ' CSV DELIMITER ' || QUOTE_LITERAL(CHR(59))
+            || ' HEADER PARALLEL OFF ALLOWOVERWRITE';
+        EXECUTE v_unl_sentencia;
+    EXCEPTION
+        WHEN OTHERS THEN
+            v_unl_error := SQLERRM;
+            RAISE EXCEPTION 'sp_ampliado_inconsistencias: fallo UNLOAD lote %: %', v_lote_txt, v_unl_error;
+    END;
+
+    -- Capa 8: resumen de la ejecucion, solo variables (Req 9.10).
     RAISE INFO 'sp_ampliado_inconsistencias: lote % filas insertadas %', v_lote_txt, v_filas;
 END;
 $$ LANGUAGE plpgsql;

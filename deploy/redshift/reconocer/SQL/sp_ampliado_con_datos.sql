@@ -14,6 +14,11 @@ DECLARE
     v_lote_txt VARCHAR(18);
     v_lote_num BIGINT;
     v_filas INTEGER;
+    v_unl_prefijo VARCHAR(1024);
+    v_unl_destino VARCHAR(2048);
+    v_unl_consulta VARCHAR(65535);
+    v_unl_sentencia VARCHAR(65535);
+    v_unl_error VARCHAR(2048);
 BEGIN
     -- Capa 1: validacion de entrada, antes de todo DML (Req 2.6, 2.7).
     IF in_id_facturacion IS NULL
@@ -27,6 +32,12 @@ BEGIN
     END IF;
     v_lote_txt := in_id_facturacion;
     v_lote_num := CAST(in_id_facturacion AS BIGINT);
+    -- El prefijo de la ruta S3 del UNLOAD sale de los parametros: se valida aqui,
+    -- antes de todo DML. Un parametro NULL deja el prefijo NULL.
+    v_unl_prefijo := in_nemotecnico || in_solicitud || '-' || in_id_facturacion || '-' || in_fecha_ejecucion;
+    IF v_unl_prefijo IS NULL OR v_unl_prefijo !~ '^[A-Za-z0-9._-]+$' THEN
+        RAISE EXCEPTION 'sp_ampliado_con_datos: parametros invalidos para la ruta de salida: %', v_unl_prefijo;
+    END IF;
 
     -- Capa 2: poblacion del lote, sin NULL ni Persona_Mock (Req 4.1, 4.2).
     DROP TABLE IF EXISTS tmp_poblacion;
@@ -871,7 +882,100 @@ BEGIN
             RAISE EXCEPTION 'sp_ampliado_con_datos: fallo DML lote %', v_lote_txt;
     END;
 
-    -- Capa 7: resumen de la ejecucion, solo variables (Req 9.10).
+    -- Capa 7: UNLOAD del lote a S3 (CSV con encabezado, delimitador punto y coma, PARALLEL OFF).
+    BEGIN
+        v_unl_destino := 's3://dev-651706752126-fwdynbtch-dynamic-batch-result-repository/mergeTemp/' || v_unl_prefijo || '_AMP.OUT1/';
+        v_unl_consulta := 'SELECT '
+            || 'tipo_id, numero_id, primer_apellido, segundo_apellido, primer_nombre, '
+            || 'segundo_nombre, nombre_completo, fecha_expedicion, ciudad_expedicion, '
+            || 'departamento_expedicion, genero, rango_edad, ciiu, actividad_economica, '
+            || 'ciudad_telefono_1, departamento_telefono_1, codigo_dane_ciudad_telefono_1, '
+            || 'codigo_dane_departamento_telefono_1, numero_telefono_1, tipo_telefono_1, '
+            || 'fecha_ultima_actualizacion_telefono_1, numero_de_entidades_reporta_telefono_1, '
+            || 'ciudad_telefono_2, departamento_telefono_2, codigo_dane_ciudad_telefono_2, '
+            || 'codigo_dane_departamento_telefono_2, numero_telefono_2, tipo_telefono_2, '
+            || 'fecha_ultima_actualizacion_telefono_2, numero_de_entidades_reporta_telefono_2, '
+            || 'ciudad_telefono_3, departamento_telefono_3, codigo_dane_ciudad_telefono_3, '
+            || 'codigo_dane_departamento_telefono_3, numero_telefono_3, tipo_telefono_3, '
+            || 'fecha_ultima_actualizacion_telefono_3, numero_de_entidades_reporta_telefono_3, '
+            || 'ciudad_telefono_4, departamento_telefono_4, codigo_dane_ciudad_telefono_4, '
+            || 'codigo_dane_departamento_telefono_4, numero_telefono_4, tipo_telefono_4, '
+            || 'fecha_ultima_actualizacion_telefono_4, numero_de_entidades_reporta_telefono_4, '
+            || 'ciudad_telefono_5, departamento_telefono_5, codigo_dane_ciudad_telefono_5, '
+            || 'codigo_dane_departamento_telefono_5, numero_telefono_5, tipo_telefono_5, '
+            || 'fecha_ultima_actualizacion_telefono_5, numero_de_entidades_reporta_telefono_5, '
+            || 'ciudad_telefono_6, departamento_telefono_6, codigo_dane_ciudad_telefono_6, '
+            || 'codigo_dane_departamento_telefono_6, numero_telefono_6, tipo_telefono_6, '
+            || 'fecha_ultima_actualizacion_telefono_6, numero_de_entidades_reporta_telefono_6, '
+            || 'ciudad_telefono_7, departamento_telefono_7, codigo_dane_ciudad_telefono_7, '
+            || 'codigo_dane_departamento_telefono_7, numero_telefono_7, tipo_telefono_7, '
+            || 'fecha_ultima_actualizacion_telefono_7, numero_de_entidades_reporta_telefono_7, '
+            || 'ciudad_telefono_8, departamento_telefono_8, codigo_dane_ciudad_telefono_8, '
+            || 'codigo_dane_departamento_telefono_8, numero_telefono_8, tipo_telefono_8, '
+            || 'fecha_ultima_actualizacion_telefono_8, numero_de_entidades_reporta_telefono_8, '
+            || 'ciudad_telefono_9, departamento_telefono_9, codigo_dane_ciudad_telefono_9, '
+            || 'codigo_dane_departamento_telefono_9, numero_telefono_9, tipo_telefono_9, '
+            || 'fecha_ultima_actualizacion_telefono_9, numero_de_entidades_reporta_telefono_9, '
+            || 'ciudad_telefono10, departamento_telefono10, codigo_dane_ciudad_telefono10, '
+            || 'codigo_dane_departamento_telefono10, numero_telefono10, tipo_telefono10, '
+            || 'fecha_ultima_actualizacion_telefono10, numero_de_entidades_reporta_telefono10, '
+            || 'ciudad_direccion_1, departamento_direccion_1, codigo_dane_ciudad_direccion_1, '
+            || 'codigo_dane_departamento_direccion_1, direccion_1, tipo_direccion_1, zona_1, '
+            || 'estrato_direccion_1, fecha_ultima_actualizacion_direccion_1, '
+            || 'numero_de_entidades_reporta_direccion_1, ciudad_direccion_2, '
+            || 'departamento_direccion_2, codigo_dane_ciudad_direccion_2, '
+            || 'codigo_dane_departamento_direccion_2, direccion_2, tipo_direccion_2, zona_2, '
+            || 'estrato_direccion_2, fecha_ultima_actualizacion_direccion_2, '
+            || 'numero_de_entidades_reporta_direccion_2, ciudad_direccion_3, '
+            || 'departamento_direccion_3, codigo_dane_ciudad_direccion_3, '
+            || 'codigo_dane_departamento_direccion_3, direccion_3, tipo_direccion_3, zona_3, '
+            || 'estrato_direccion_3, fecha_ultima_actualizacion_direccion_3, '
+            || 'numero_de_entidades_reporta_direccion_3, ciudad_direccion_4, '
+            || 'departamento_direccion_4, codigo_dane_ciudad_direccion_4, '
+            || 'codigo_dane_departamento_direccion_4, direccion_4, tipo_direccion_4, zona_4, '
+            || 'estrato_direccion_4, fecha_ultima_actualizacion_direccion_4, '
+            || 'numero_de_entidades_reporta_direccion_4, ciudad_direccion_5, '
+            || 'departamento_direccion_5, codigo_dane_ciudad_direccion_5, '
+            || 'codigo_dane_departamento_direccion_5, direccion_5, tipo_direccion_5, zona_5, '
+            || 'estrato_direccion_5, fecha_ultima_actualizacion_direccion_5, '
+            || 'numero_de_entidades_reporta_direccion_5, ciudad_direccion_6, '
+            || 'departamento_direccion_6, codigo_dane_ciudad_direccion_6, '
+            || 'codigo_dane_departamento_direccion_6, direccion_6, tipo_direccion_6, zona_6, '
+            || 'estrato_direccion_6, fecha_ultima_actualizacion_direccion_6, '
+            || 'numero_de_entidades_reporta_direccion_6, ciudad_direccion_7, '
+            || 'departamento_direccion_7, codigo_dane_ciudad_direccion_7, '
+            || 'codigo_dane_departamento_direccion_7, direccion_7, tipo_direccion_7, zona_7, '
+            || 'estrato_direccion_7, fecha_ultima_actualizacion_direccion_7, '
+            || 'numero_de_entidades_reporta_direccion_7, ciudad_direccion_8, '
+            || 'departamento_direccion_8, codigo_dane_ciudad_direccion_8, '
+            || 'codigo_dane_departamento_direccion_8, direccion_8, tipo_direccion_8, zona_8, '
+            || 'estrato_direccion_8, fecha_ultima_actualizacion_direccion_8, '
+            || 'numero_de_entidades_reporta_direccion_8, ciudad_direccion_9, '
+            || 'departamento_direccion_9, codigo_dane_ciudad_direccion_9, '
+            || 'codigo_dane_departamento_direccion_9, direccion_9, tipo_direccion_9, zona_9, '
+            || 'estrato_direccion_9, fecha_ultima_actualizacion_direccion_9, '
+            || 'numero_de_entidades_reporta_direccion_9, ciudad_direccion10, '
+            || 'departamento_direccion10, codigo_dane_ciudad_direccion10, '
+            || 'codigo_dane_departamento_direccion10, direccion_10, tipo_direccion10, zona_10, '
+            || 'estrato_direccion10, fecha_ultima_actualizacion_direccion10, '
+            || 'numero_de_entidades_reporta_direccion10, correo_1, numero_1, correo_2, '
+            || 'numero_2'
+            || ' FROM bdm_tempo.tbl_ampliado_con_datos'
+            || ' WHERE lote = ' || QUOTE_LITERAL(v_lote_txt)
+            || ' ORDER BY num_fila';
+        v_unl_sentencia := 'UNLOAD (' || QUOTE_LITERAL(v_unl_consulta) || ')'
+            || ' TO ' || QUOTE_LITERAL(v_unl_destino)
+            || ' IAM_ROLE DEFAULT'
+            || ' CSV DELIMITER ' || QUOTE_LITERAL(CHR(59))
+            || ' HEADER PARALLEL OFF ALLOWOVERWRITE';
+        EXECUTE v_unl_sentencia;
+    EXCEPTION
+        WHEN OTHERS THEN
+            v_unl_error := SQLERRM;
+            RAISE EXCEPTION 'sp_ampliado_con_datos: fallo UNLOAD lote %: %', v_lote_txt, v_unl_error;
+    END;
+
+    -- Capa 8: resumen de la ejecucion, solo variables (Req 9.10).
     RAISE INFO 'sp_ampliado_con_datos: lote % filas insertadas %', v_lote_txt, v_filas;
 END;
 $$ LANGUAGE plpgsql;

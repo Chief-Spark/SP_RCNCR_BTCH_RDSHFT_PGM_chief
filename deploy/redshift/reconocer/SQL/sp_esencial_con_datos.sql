@@ -14,6 +14,11 @@ DECLARE
     v_lote_txt VARCHAR(18);
     v_lote_num BIGINT;
     v_filas INTEGER;
+    v_unl_prefijo VARCHAR(1024);
+    v_unl_destino VARCHAR(2048);
+    v_unl_consulta VARCHAR(65535);
+    v_unl_sentencia VARCHAR(65535);
+    v_unl_error VARCHAR(2048);
 BEGIN
     -- Capa 1: validacion de entrada, antes de todo DML (Req 2.6, 2.7).
     IF in_id_facturacion IS NULL
@@ -27,6 +32,12 @@ BEGIN
     END IF;
     v_lote_txt := in_id_facturacion;
     v_lote_num := CAST(in_id_facturacion AS BIGINT);
+    -- El prefijo de la ruta S3 del UNLOAD sale de los parametros: se valida aqui,
+    -- antes de todo DML. Un parametro NULL deja el prefijo NULL.
+    v_unl_prefijo := in_nemotecnico || in_solicitud || '-' || in_id_facturacion || '-' || in_fecha_ejecucion;
+    IF v_unl_prefijo IS NULL OR v_unl_prefijo !~ '^[A-Za-z0-9._-]+$' THEN
+        RAISE EXCEPTION 'sp_esencial_con_datos: parametros invalidos para la ruta de salida: %', v_unl_prefijo;
+    END IF;
 
     -- Capa 2: poblacion del lote, sin NULL ni Persona_Mock (Req 4.1, 4.2).
     DROP TABLE IF EXISTS tmp_poblacion;
@@ -590,7 +601,70 @@ BEGIN
             RAISE EXCEPTION 'sp_esencial_con_datos: fallo DML lote %', v_lote_txt;
     END;
 
-    -- Capa 7: resumen de la ejecucion, solo variables (Req 9.10).
+    -- Capa 7: UNLOAD del lote a S3 (CSV con encabezado, delimitador punto y coma, PARALLEL OFF).
+    BEGIN
+        v_unl_destino := 's3://dev-651706752126-fwdynbtch-dynamic-batch-result-repository/mergeTemp/' || v_unl_prefijo || '_ESC.OUT1/';
+        v_unl_consulta := 'SELECT '
+            || 'tipo_id, numero_id, primer_apellido, segundo_apellido, primer_nombre, '
+            || 'segundo_nombre, nombre_completo, fecha_expedicion, ciudad_expedicion, '
+            || 'departamento_expedicion, genero, rango_edad, ciiu, actividad_economica, '
+            || 'ciudad_telefono_1, departamento_telefono_1, codigo_dane_ciudad_telefono_1, '
+            || 'codigo_dane_departamento_telefono_1, numero_telefono_1, tipo_telefono_1, '
+            || 'fecha_ultima_actualizacion_telefono_1, numero_de_entidades_reporta_telefono_1, '
+            || 'ciudad_telefono_2, departamento_telefono_2, codigo_dane_ciudad_telefono_2, '
+            || 'codigo_dane_departamento_telefono_2, numero_telefono_2, tipo_telefono_2, '
+            || 'fecha_ultima_actualizacion_telefono_2, numero_de_entidades_reporta_telefono_2, '
+            || 'ciudad_telefono_3, departamento_telefono_3, codigo_dane_ciudad_telefono_3, '
+            || 'codigo_dane_departamento_telefono_3, numero_telefono_3, tipo_telefono_3, '
+            || 'fecha_ultima_actualizacion_telefono_3, numero_de_entidades_reporta_telefono_3, '
+            || 'ciudad_direccion_1, departamento_direccion_1, codigo_dane_ciudad_direccion_1, '
+            || 'codigo_dane_departamento_direccion_1, direccion_1, tipo_direccion_1, zona_1, '
+            || 'estrato_direccion_1, fecha_ultima_actualizacion_direccion_1, '
+            || 'numero_de_entidades_reporta_direccion_1, ciudad_direccion_2, '
+            || 'departamento_direccion_2, codigo_dane_ciudad_direccion_2, '
+            || 'codigo_dane_departamento_direccion_2, direccion_2, tipo_direccion_2, zona_2, '
+            || 'estrato_direccion_2, fecha_ultima_actualizacion_direccion_2, '
+            || 'numero_de_entidades_reporta_direccion_2, ciudad_direccion_3, '
+            || 'departamento_direccion_3, codigo_dane_ciudad_direccion_3, '
+            || 'codigo_dane_departamento_direccion_3, direccion_3, tipo_direccion_3, zona_3, '
+            || 'estrato_direccion_3, fecha_ultima_actualizacion_direccion_3, '
+            || 'numero_de_entidades_reporta_direccion_3, correo_1, '
+            || 'fecha_repordato_desde_correo_1, fecha_ultimo_reporte_correo_1, '
+            || 'nro_de_suscriptores_correo_1, cantidad_de_veces_reportado_correo_1, correo_2, '
+            || 'fecha_repordato_desde_correo_2, fecha_ultimo_reporte_correo_2, '
+            || 'nro_de_suscriptores_correo_2, cantidad_de_veces_reportado_correo_2, correo_3, '
+            || 'fecha_repordato_desde_correo_3, fecha_ultimo_reporte_correo_3, '
+            || 'nro_de_suscriptores_correo_3, cantidad_de_veces_reportado_correo_3, correo_4, '
+            || 'fecha_repordato_desde_correo_4, fecha_ultimo_reporte_correo_4, '
+            || 'nro_de_suscriptores_correo_4, cantidad_de_veces_reportado_correo_4, correo_5, '
+            || 'fecha_repordato_desde_correo_5, fecha_ultimo_reporte_correo_5, '
+            || 'nro_de_suscriptores_correo_5, cantidad_de_veces_reportado_correo_5, celular_1, '
+            || 'fecha_repordato_desde_celular_1, fecha_ultimo_reporte_celular_1, '
+            || 'nro_de_suscriptores_celular_1, cantidad_de_veces_reportado_celular_1, '
+            || 'celular_2, fecha_repordato_desde_celular_2, fecha_ultimo_reporte_celular_2, '
+            || 'nro_de_suscriptores_celular_2, cantidad_de_veces_reportado_celular_2, '
+            || 'celular_3, fecha_repordato_desde_celular_3, fecha_ultimo_reporte_celular_3, '
+            || 'nro_de_suscriptores_celular_3, cantidad_de_veces_reportado_celular_3, '
+            || 'celular_4, fecha_repordato_desde_celular_4, fecha_ultimo_reporte_celular_4, '
+            || 'nro_de_suscriptores_celular_4, cantidad_de_veces_reportado_celular_4, '
+            || 'celular_5, fecha_repordato_desde_celular_5, fecha_ultimo_reporte_celular_5, '
+            || 'nro_de_suscriptores_celular_5, cantidad_de_veces_reportado_celular_5'
+            || ' FROM bdm_tempo.tbl_esencial_con_datos'
+            || ' WHERE lote = ' || QUOTE_LITERAL(v_lote_txt)
+            || ' ORDER BY num_fila';
+        v_unl_sentencia := 'UNLOAD (' || QUOTE_LITERAL(v_unl_consulta) || ')'
+            || ' TO ' || QUOTE_LITERAL(v_unl_destino)
+            || ' IAM_ROLE DEFAULT'
+            || ' CSV DELIMITER ' || QUOTE_LITERAL(CHR(59))
+            || ' HEADER PARALLEL OFF ALLOWOVERWRITE';
+        EXECUTE v_unl_sentencia;
+    EXCEPTION
+        WHEN OTHERS THEN
+            v_unl_error := SQLERRM;
+            RAISE EXCEPTION 'sp_esencial_con_datos: fallo UNLOAD lote %: %', v_lote_txt, v_unl_error;
+    END;
+
+    -- Capa 8: resumen de la ejecucion, solo variables (Req 9.10).
     RAISE INFO 'sp_esencial_con_datos: lote % filas insertadas %', v_lote_txt, v_filas;
 END;
 $$ LANGUAGE plpgsql;
