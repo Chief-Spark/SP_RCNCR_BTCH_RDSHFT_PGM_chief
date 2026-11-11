@@ -132,7 +132,7 @@ BEGIN
 
     -- Capa 7: UNLOAD del lote a S3 (CSV con encabezado, delimitador punto y coma, PARALLEL OFF).
     BEGIN
-        v_unl_destino := 's3://dev-651706752126-fwdynbtch-dynamic-batch-result-repository/mergeTemp/' || v_unl_prefijo || '_ESC.OUT2/';
+        v_unl_destino := 's3://dev-651706752126-fwdynbtch-dynamic-batch-result-repository/mergeTemp/' || v_unl_prefijo || '_PP1001000006.OUT2/';
         v_unl_consulta := 'SELECT '
             || 'tipo_id, numero_id, primer_apellido, segundo_apellido, primer_nombre, '
             || 'segundo_nombre, nombre_completo, fecha_expedicion, ciudad_expedicion, '
