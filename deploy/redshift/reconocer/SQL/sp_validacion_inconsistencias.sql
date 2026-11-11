@@ -47,10 +47,10 @@ BEGIN
 
     -- Capa 2: poblacion del lote, sin NULL ni Persona_Mock (Req 4.1, 4.2).
     DROP TABLE IF EXISTS tmp_poblacion;
-    CREATE TEMP TABLE tmp_poblacion (LIKE bdm_datos.mat_info_basica);
+    CREATE TEMP TABLE tmp_poblacion (LIKE bdm_tempo.mat_info_basica);
     INSERT INTO tmp_poblacion
     SELECT BASIC.*
-    FROM bdm_datos.mat_info_basica BASIC
+    FROM bdm_tempo.mat_info_basica BASIC
     WHERE BASIC.id IS NOT NULL
       AND BASIC.lote IS NOT NULL
       AND CAST(BASIC.lote AS BIGINT) = v_lote_num

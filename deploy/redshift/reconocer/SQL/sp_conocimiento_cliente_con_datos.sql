@@ -41,10 +41,10 @@ BEGIN
 
     -- Capa 2: poblacion del lote, sin NULL ni Persona_Mock (Req 4.1, 4.2).
     DROP TABLE IF EXISTS tmp_poblacion;
-    CREATE TEMP TABLE tmp_poblacion (LIKE bdm_datos.mat_info_basica);
+    CREATE TEMP TABLE tmp_poblacion (LIKE bdm_tempo.mat_info_basica);
     INSERT INTO tmp_poblacion
     SELECT BASIC.*
-    FROM bdm_datos.mat_info_basica BASIC
+    FROM bdm_tempo.mat_info_basica BASIC
     WHERE BASIC.id IS NOT NULL
       AND BASIC.lote IS NOT NULL
       AND CAST(BASIC.lote AS BIGINT) = v_lote_num
@@ -58,7 +58,7 @@ BEGIN
     CREATE TEMP TABLE tmp_ubica_pos AS
     SELECT UBICA.*,
            CAST(ROW_NUMBER() OVER (PARTITION BY UBICA.info_basica, UBICA.clase ORDER BY UBICA.orden ASC NULLS LAST, UBICA.id ASC NULLS LAST) AS INTEGER) AS posicion_bloque
-    FROM bdm_datos.mat_info_ubicacion UBICA
+    FROM bdm_tempo.mat_info_ubicacion UBICA
     JOIN tmp_poblacion BASIC
       ON UBICA.info_basica = BASIC.id;
 
@@ -96,7 +96,7 @@ BEGIN
            UBLQ.id AS ubica_id,
            CAST(ROW_NUMBER() OVER (PARTITION BY UBLQ.id ORDER BY UBIAG.ubicacion_ultreporte DESC NULLS LAST, UBIAG.id DESC NULLS LAST) AS INTEGER) AS orden_ubiag
     FROM tmp_ubica_bloque UBLQ
-    JOIN bdm_datos.mat_ubicacion_agregada UBIAG
+    JOIN bdm_tempo.mat_ubicacion_agregada UBIAG
       ON UBIAG.info_basica = UBLQ.info_basica
      AND UBIAG.ubicacion_dato = UBLQ.dato
      AND UBIAG.ubicacion_clase = UBLQ.clase;
