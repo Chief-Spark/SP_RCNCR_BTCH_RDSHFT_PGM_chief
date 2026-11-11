@@ -68,13 +68,6 @@ BEGIN
     SELECT DISTINCT UPOS.info_basica AS persona_id
     FROM tmp_ubica_pos UPOS;
 
-    -- Positions 1..3 from the sequence table bdm_stage.mock_numeros (Req 10.7).
-    DROP TABLE IF EXISTS tmp_posiciones;
-    CREATE TEMP TABLE tmp_posiciones AS
-    SELECT DISTINCT CAST(MNUM.numero AS INTEGER) AS posicion
-    FROM bdm_stage.mock_numeros MNUM
-    WHERE MNUM.numero BETWEEN 1 AND 3;
-
     -- Block locations: canal with blocks and position within its count.
     -- Extra positions, canals without blocks and other CLASE values are
     -- dropped (Req 5.5, 5.7).
@@ -82,11 +75,11 @@ BEGIN
     CREATE TEMP TABLE tmp_ubica_bloque AS
     SELECT UPOS.*
     FROM tmp_ubica_pos UPOS
-    JOIN tmp_posiciones NUM
-      ON NUM.posicion = UPOS.posicion_bloque
-    WHERE (UPOS.clase = 'TEL' AND NUM.posicion BETWEEN 1 AND 3)
-       OR (UPOS.clase = 'DIR' AND NUM.posicion BETWEEN 1 AND 3)
-       OR (UPOS.clase = 'EMAIL' AND NUM.posicion BETWEEN 1 AND 2);
+    JOIN bdm_tempo.mock_numeros NUM
+      ON NUM.numero = UPOS.posicion_bloque
+    WHERE (UPOS.clase = 'TEL' AND NUM.numero BETWEEN 1 AND 3)
+       OR (UPOS.clase = 'DIR' AND NUM.numero BETWEEN 1 AND 3)
+       OR (UPOS.clase = 'EMAIL' AND NUM.numero BETWEEN 1 AND 2);
 
     -- UBIAG of each block location, joined by the three columns (Req 3.5);
     -- rank 1 = latest ubicacion_ultreporte, NULLS LAST (Req 5.9).
