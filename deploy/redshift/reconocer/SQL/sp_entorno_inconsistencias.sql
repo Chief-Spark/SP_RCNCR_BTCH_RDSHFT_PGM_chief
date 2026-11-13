@@ -224,7 +224,7 @@ BEGIN
             || ' ORDER BY num_fila';
         v_unl_sentencia := 'UNLOAD (' || QUOTE_LITERAL(v_unl_consulta) || ')'
             || ' TO ' || QUOTE_LITERAL(v_unl_destino)
-            || ' IAM_ROLE DEFAULT'
+            || ' IAM_ROLE ' || QUOTE_LITERAL('arn:aws:iam::651706752126:role/BURoleFor-dev-651706752126-procs-espec-batch')
             || ' CSV DELIMITER ' || QUOTE_LITERAL(CHR(59))
             || ' HEADER PARALLEL OFF ALLOWOVERWRITE';
         EXECUTE v_unl_sentencia;
