@@ -1,0 +1,3 @@
+# Fines de linea: LF en todo el repositorio. Los .sql y .par los escribe el generador
+# (Generacion_SPs/generador) con LF; esto evita que un editor en Windows los convierta a CRLF.
+* text=auto eol=lf

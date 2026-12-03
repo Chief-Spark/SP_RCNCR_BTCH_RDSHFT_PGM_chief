@@ -11,33 +11,24 @@ CREATE OR REPLACE PROCEDURE bdm_tempo.sp_conocimiento_cliente_inconsistencias(
 NONATOMIC
 AS $$
 DECLARE
-    v_lote_txt VARCHAR(18);
-    v_lote_num BIGINT;
+    v_codigo_proceso VARCHAR(6);
+    v_tabla_inc VARCHAR(256);
+    v_existe INTEGER;
+    v_sentencia_resultado VARCHAR(65535);
     v_filas INTEGER;
     v_unl_prefijo VARCHAR(1024);
     v_unl_destino VARCHAR(2048);
     v_unl_consulta VARCHAR(65535);
     v_unl_sentencia VARCHAR(65535);
     v_unl_error VARCHAR(2048);
-    v_producto VARCHAR(30);
-    v_total INTEGER;
-    v_i INTEGER;
-    v_codigo VARCHAR(50);
-    v_condicion VARCHAR(4000);
-    v_sentencia VARCHAR(5000);
+    v_ambiente VARCHAR(25);
+    v_bucket_resultado VARCHAR(512);
+    v_rol_unload VARCHAR(512);
 BEGIN
     -- Capa 1: validacion de entrada, antes de todo DML (Req 2.6, 2.7).
-    IF in_id_facturacion IS NULL
-       OR in_id_facturacion = ''
-       OR in_id_facturacion ~ '[^0-9]'
-       OR LEN(in_id_facturacion) > 18 THEN
-        RAISE EXCEPTION 'sp_conocimiento_cliente_inconsistencias: in_id_facturacion invalido: %', in_id_facturacion;
-    END IF;
     IF in_fecha_ejecucion IS NULL OR in_fecha_ejecucion = '' THEN
         RAISE EXCEPTION 'sp_conocimiento_cliente_inconsistencias: falta in_fecha_ejecucion';
     END IF;
-    v_lote_txt := in_id_facturacion;
-    v_lote_num := CAST(in_id_facturacion AS BIGINT);
     -- El prefijo de la ruta S3 del UNLOAD sale de los parametros: se valida aqui,
     -- antes de todo DML. Un parametro NULL deja el prefijo NULL.
     v_unl_prefijo := in_nemotecnico || in_solicitud || '-' || in_id_facturacion || '-' || in_fecha_ejecucion;
@@ -45,80 +36,55 @@ BEGIN
         RAISE EXCEPTION 'sp_conocimiento_cliente_inconsistencias: parametros invalidos para la ruta de salida: %', v_unl_prefijo;
     END IF;
 
-    -- Capa 2: poblacion del lote, sin NULL ni Persona_Mock (Req 4.1, 4.2).
-    DROP TABLE IF EXISTS tmp_poblacion;
-    CREATE TEMP TABLE tmp_poblacion (LIKE bdm_tempo.mat_info_basica);
-    INSERT INTO tmp_poblacion
-    SELECT BASIC.*
-    FROM bdm_tempo.mat_info_basica BASIC
-    WHERE BASIC.id IS NOT NULL
-      AND BASIC.lote IS NOT NULL
-      AND CAST(BASIC.lote AS BIGINT) = v_lote_num
-      AND BASIC.id NOT BETWEEN 9000000 AND 9999999
-      AND CAST(BASIC.lote AS BIGINT) NOT BETWEEN 1356600 AND 1356699;
+    -- Ambiente actual: de este salen el bucket de resultados y el rol del UNLOAD.
+    -- Se resuelve antes de todo DML (misma tabla de parametros que bdm_datos.sp_cargar_validos).
+    EXECUTE 'SELECT UPPER(TRIM(valor_parametro)) FROM bdm_datos.parametros_proceso WHERE parametro = ''AMBIENTE'''
+    INTO v_ambiente;
+    IF v_ambiente = 'DESARROLLO' THEN
+        v_bucket_resultado := 's3://dev-651706752126-fwdynbtch-dynamic-batch-result-repository/';
+        v_rol_unload := 'arn:aws:iam::651706752126:role/BURoleFor-dev-651706752126-procs-espec-batch';
+    ELSIF v_ambiente = 'QA' THEN
+        v_bucket_resultado := 's3://qa-124355679563-fwdynbtch-dynamic-batch-result-repository/';
+        v_rol_unload := 'arn:aws:iam::124355679563:role/BURoleFor-qa-124355679563-procs-espec-batch';
+    ELSIF v_ambiente = 'DEMO' THEN
+        v_bucket_resultado := 's3://stg-311141534073-fwdynbtch-dynamic-batch-result-repository/';
+        v_rol_unload := 'arn:aws:iam::311141534073:role/BURoleFor-stg-311141534073-procs-espec-batch';
+    ELSIF v_ambiente = 'PRODUCCION' THEN
+        v_bucket_resultado := 's3://prd-324037294240-fwdynbtch-dynamic-batch-result-repository/';
+        v_rol_unload := 'arn:aws:iam::324037294240:role/BURoleFor-pro-324037294240-procs-espec-batch';
+    ELSE
+        RAISE EXCEPTION 'sp_conocimiento_cliente_inconsistencias: ambiente no reconocido: %', v_ambiente;
+    END IF;
 
-    -- Capas 3 y 4: seleccion y mapeo de la variante.
-    -- Capa 3: causales del producto desde el catalogo (Req 7.3).
-    v_producto := '4';
-    DROP TABLE IF EXISTS tmp_cat;
-    CREATE TEMP TABLE tmp_cat (
-        num_causal INTEGER,
-        codigo_causal VARCHAR(50),
-        estado VARCHAR(50),
-        condicion VARCHAR(4000)
-    );
-    INSERT INTO tmp_cat
-    SELECT
-        CAST(ROW_NUMBER() OVER (ORDER BY CAT.codigo_causal ASC NULLS LAST) AS INTEGER),
-        CAT.codigo_causal,
-        CAT.estado,
-        CAT.condicion
-    FROM bdm_tempo.cat_causal_inconsistencia CAT
-    WHERE TRIM(CAT.producto) = v_producto;
+    -- Nombre de la tabla con el contenido del .inc, reconstruido igual que en
+    -- bdm_datos.sp_cargar_inc: bdm_tempo.<primeros 6 caracteres de in_path_archivo>_<in_solicitud>_inc
+    -- (sp_cargar_inc la crea con sufijo '_INC'; Redshift no distingue mayusculas).
+    v_codigo_proceso := SUBSTRING(in_path_archivo, 1, 6);
+    IF v_codigo_proceso IS NULL OR v_codigo_proceso !~ '^[A-Za-z0-9]{6}$'
+       OR in_solicitud IS NULL OR in_solicitud !~ '^[A-Za-z0-9]+$' THEN
+        RAISE EXCEPTION 'sp_conocimiento_cliente_inconsistencias: no se puede reconstruir la tabla del .inc (in_path_archivo=%, in_solicitud=%)', in_path_archivo, in_solicitud;
+    END IF;
+    v_tabla_inc := 'bdm_tempo.' || LOWER(v_codigo_proceso) || '_' || LOWER(in_solicitud) || '_inc';
 
-    DROP TABLE IF EXISTS tmp_causal;
-    CREATE TEMP TABLE tmp_causal (
-        persona_id BIGINT,
-        codigo_causal VARCHAR(50)
-    );
+    SELECT COUNT(*) INTO v_existe
+    FROM information_schema.tables
+    WHERE table_schema = 'bdm_tempo'
+      AND LOWER(table_name) = LOWER(SUBSTRING(v_tabla_inc, 11));
+    IF v_existe = 0 THEN
+        RAISE EXCEPTION 'sp_conocimiento_cliente_inconsistencias: no existe la tabla del .inc %', v_tabla_inc;
+    END IF;
 
-    SELECT COUNT(*) INTO v_total FROM tmp_cat;
-    v_i := 1;
-    -- Indexed loop instead of FOR ... IN SELECT: NONATOMIC commits close
-    -- open cursors in Redshift.
-    WHILE v_i <= v_total LOOP
-        SELECT codigo_causal, condicion INTO v_codigo, v_condicion
-        FROM tmp_cat
-        WHERE num_causal = v_i;
-
-        -- Rechazo de separador de sentencias y marcas de comentario (Req 7.7).
-        IF v_condicion IS NULL
-           OR TRIM(v_condicion) = ''
-           OR STRPOS(v_condicion, CHR(59)) > 0
-           OR STRPOS(v_condicion, CHR(45) || CHR(45)) > 0
-           OR STRPOS(v_condicion, CHR(47) || CHR(42)) > 0 THEN
-            RAISE EXCEPTION 'sp_conocimiento_cliente_inconsistencias: producto % causal % condicion rechazada', v_producto, v_codigo;
-        END IF;
-
-        v_sentencia := 'INSERT INTO tmp_causal SELECT BASIC.id, '
-            || QUOTE_LITERAL(v_codigo)
-            || ' FROM tmp_poblacion BASIC WHERE '
-            || v_condicion;
-        BEGIN
-            EXECUTE v_sentencia;
-        EXCEPTION
-            WHEN OTHERS THEN
-                RAISE EXCEPTION 'sp_conocimiento_cliente_inconsistencias: producto % causal % condicion no evaluable', v_producto, v_codigo;
-        END;
-
-        v_i := v_i + 1;
-    END LOOP;
-
-    -- Capa 4: una fila por par (Persona, causal cumplida) (Req 7.4, 7.5).
+    -- Capa 2: resultado = una fila por cada registro de la tabla del .inc. PESVNO ya calculo
+    -- la causal (CODERR) y el estado de vigencia: se exportan tal como vienen en el .inc.
+    -- mat_info_basica solo enriquece (LEFT JOIN): una persona del .inc que no este en
+    -- mat_info_basica sale igual, con los datos del .inc.
+    -- mat_info_basica se filtra antes del cruce (sin NULL ni Persona_Mock, Req 4.1, 4.2) y se
+    -- deja una sola fila por persona (la de menor id) para no multiplicar filas del .inc.
+    -- Se cruza por codigo de tipo (INC.tipo_id = BASIC.cod_tipo_ident_fte, VARCHAR(20)) y numero
+    -- de identificacion; en ambos casos se recortan espacios y ceros a la izquierda en los dos lados.
     DROP TABLE IF EXISTS tmp_resultado;
     CREATE TEMP TABLE tmp_resultado (
-        persona_id BIGINT,
-        orden_causal VARCHAR(50),
+        orden_inc BIGINT,
         id_solicitud VARCHAR(100),
         id_plantilla VARCHAR(256),
         tipo_id VARCHAR(30),
@@ -131,110 +97,65 @@ BEGIN
         estado VARCHAR(100),
         causal VARCHAR(100)
     );
-    INSERT INTO tmp_resultado (
-        persona_id,
-        orden_causal,
-        id_solicitud,
-        id_plantilla,
-        tipo_id,
-        numero_id,
-        nombre_completo,
-        nombre_entidad,
-        fecha_expedicion,
-        ciudad_expedicion,
-        departamento_expedicion,
-        estado,
-        causal
-    )
-    SELECT
-        CAUS.persona_id,
-        CAUS.codigo_causal,
-        CAST(in_solicitud AS VARCHAR(100)),
-        CAST(NULL AS VARCHAR(256)),
-        CAST(BASIC.tipo_identificacion AS VARCHAR(30)),
-        CAST(BASIC.numero_identificacion AS VARCHAR(20)),
-        CAST(BASIC.nombre_completo AS VARCHAR(200)),
-        CAST(NULL AS VARCHAR(256)),
-        CAST(TO_CHAR(BASIC.fecha_expedicion, 'DD/MM/YYYY') AS VARCHAR(10)),
-        CAST(BASIC.lugar_expedicion AS VARCHAR(100)),
-        CAST(BASIC.departamento_expedicion AS VARCHAR(100)),
-        CAST(CATC.estado AS VARCHAR(100)),
-        CAST(CATC.codigo_causal AS VARCHAR(100))
-    FROM tmp_causal CAUS
-    JOIN tmp_poblacion BASIC
-        ON BASIC.id = CAUS.persona_id
-    JOIN tmp_cat CATC
-        ON CATC.codigo_causal = CAUS.codigo_causal;
+    v_sentencia_resultado :=
+        'INSERT INTO tmp_resultado ('
+        || 'orden_inc, id_solicitud, id_plantilla, tipo_id, numero_id, nombre_completo, nombre_entidad, '
+        || 'fecha_expedicion, ciudad_expedicion, departamento_expedicion, estado, causal) '
+        || 'SELECT CAST(INC.cod_dw_idx AS BIGINT), '
+        || 'CAST(' || QUOTE_LITERAL(in_solicitud) || ' AS VARCHAR(100)), '
+        || 'CAST(NULL AS VARCHAR(256)), '
+        || 'CAST(COALESCE(CAST(BASIC.cod_tipo_ident_fte AS VARCHAR), INC.tipo_id) AS VARCHAR(30)), '
+        || 'CAST(COALESCE(CAST(BASIC.numero_identificacion AS VARCHAR), INC.numero_id) AS VARCHAR(20)), '
+        || 'CAST(COALESCE(CAST(BASIC.nombre_completo AS VARCHAR), INC.nom_validar) AS VARCHAR(200)), '
+        || 'CAST(NULL AS VARCHAR(256)), '
+        || 'CAST(COALESCE(TO_CHAR(BASIC.fecha_expedicion, ''DD/MM/YYYY''), '
+        || 'CASE WHEN INC.fec_exp ~ ''^[0-9]{8}$'' '
+        || 'THEN SUBSTRING(INC.fec_exp, 7, 2) || ''/'' || SUBSTRING(INC.fec_exp, 5, 2) || ''/'' || SUBSTRING(INC.fec_exp, 1, 4) '
+        || 'ELSE INC.fec_exp END) AS VARCHAR(10)), '
+        || 'CAST(COALESCE(CAST(BASIC.lugar_expedicion AS VARCHAR), INC.mun_exp) AS VARCHAR(100)), '
+        || 'CAST(COALESCE(CAST(BASIC.departamento_expedicion AS VARCHAR), INC.dep_exp) AS VARCHAR(100)), '
+        || 'CAST(INC.estado AS VARCHAR(100)), '
+        || 'CAST(INC.causal AS VARCHAR(100)) '
+        || 'FROM ' || v_tabla_inc || ' INC '
+        || 'LEFT JOIN (SELECT M.id, M.cod_tipo_ident_fte, M.numero_identificacion, M.nombre_completo, '
+        || '                  M.fecha_expedicion, M.lugar_expedicion, M.departamento_expedicion, '
+        || '                  COALESCE(NULLIF(LTRIM(TRIM(CAST(M.cod_tipo_ident_fte AS VARCHAR)), ''0''), ''''), ''0'') AS llave_tipo, '
+        || '                  COALESCE(NULLIF(LTRIM(TRIM(CAST(M.numero_identificacion AS VARCHAR)), ''0''), ''''), ''0'') AS llave_numero, '
+        || '                  ROW_NUMBER() OVER (PARTITION BY '
+        || '                      COALESCE(NULLIF(LTRIM(TRIM(CAST(M.cod_tipo_ident_fte AS VARCHAR)), ''0''), ''''), ''0''), '
+        || '                      COALESCE(NULLIF(LTRIM(TRIM(CAST(M.numero_identificacion AS VARCHAR)), ''0''), ''''), ''0'') '
+        || '                      ORDER BY M.id) AS rn '
+        || '           FROM bdm_tempo.mat_info_basica M '
+        || '           WHERE M.id IS NOT NULL '
+        || '             AND M.id NOT BETWEEN 9000000 AND 9999999) BASIC '
+        || '  ON BASIC.rn = 1 '
+        || ' AND BASIC.llave_tipo = COALESCE(NULLIF(LTRIM(TRIM(CAST(INC.tipo_id AS VARCHAR)), ''0''), ''''), ''0'') '
+        || ' AND BASIC.llave_numero = COALESCE(NULLIF(LTRIM(TRIM(CAST(INC.numero_id AS VARCHAR)), ''0''), ''''), ''0'')';
+    EXECUTE v_sentencia_resultado;
 
-    -- Capas 5 y 6: DELETE del lote e INSERT desde tmp_resultado (Req 9.4, 9.8, 9.9).
+    SELECT COUNT(*) INTO v_filas FROM tmp_resultado;
+    -- Capa 7: UNLOAD a S3 desde tmp_resultado, temporal de la sesion (CSV con encabezado, delimitador punto y coma, PARALLEL OFF).
     BEGIN
-        DELETE FROM bdm_tempo.tbl_conocimiento_cliente_inconsistencias
-        WHERE lote = v_lote_txt;
-
-        INSERT INTO bdm_tempo.tbl_conocimiento_cliente_inconsistencias (
-            lote,
-            fecha_ejecucion,
-            nemotecnico,
-            num_fila,
-            id_solicitud,
-            id_plantilla,
-            tipo_id,
-            numero_id,
-            nombre_completo,
-            nombre_entidad,
-            fecha_expedicion,
-            ciudad_expedicion,
-            departamento_expedicion,
-            estado,
-            causal
-        )
-        SELECT
-            CAST(v_lote_txt AS VARCHAR(18)),
-            CAST(in_fecha_ejecucion AS VARCHAR(256)),
-            CAST(in_nemotecnico AS VARCHAR(256)),
-            CAST(ROW_NUMBER() OVER (ORDER BY RES.persona_id ASC NULLS LAST, RES.orden_causal ASC NULLS LAST) AS INTEGER),
-            CAST(RES.id_solicitud AS VARCHAR(100)),
-            CAST(RES.id_plantilla AS VARCHAR(256)),
-            CAST(RES.tipo_id AS VARCHAR(30)),
-            CAST(RES.numero_id AS VARCHAR(20)),
-            CAST(RES.nombre_completo AS VARCHAR(200)),
-            CAST(RES.nombre_entidad AS VARCHAR(256)),
-            CAST(RES.fecha_expedicion AS VARCHAR(10)),
-            CAST(RES.ciudad_expedicion AS VARCHAR(100)),
-            CAST(RES.departamento_expedicion AS VARCHAR(100)),
-            CAST(RES.estado AS VARCHAR(100)),
-            CAST(RES.causal AS VARCHAR(100))
-        FROM tmp_resultado RES;
-
-        GET DIAGNOSTICS v_filas := ROW_COUNT;
-    EXCEPTION
-        WHEN OTHERS THEN
-            RAISE EXCEPTION 'sp_conocimiento_cliente_inconsistencias: fallo DML lote %', v_lote_txt;
-    END;
-
-    -- Capa 7: UNLOAD del lote a S3 (CSV con encabezado, delimitador punto y coma, PARALLEL OFF).
-    BEGIN
-        v_unl_destino := 's3://dev-651706752126-fwdynbtch-dynamic-batch-result-repository/mergeTemp/' || v_unl_prefijo || '_PP1001000003.OUT99/';
+        v_unl_destino := v_bucket_resultado || 'mergeTemp/' || v_unl_prefijo || '_PP1001000003.OUT99/';
         v_unl_consulta := 'SELECT '
             || 'id_solicitud, id_plantilla, tipo_id, numero_id, nombre_completo, '
             || 'nombre_entidad, fecha_expedicion, ciudad_expedicion, departamento_expedicion, '
             || 'estado, causal'
-            || ' FROM bdm_tempo.tbl_conocimiento_cliente_inconsistencias'
-            || ' WHERE lote = ' || QUOTE_LITERAL(v_lote_txt)
-            || ' ORDER BY num_fila';
+            || ' FROM tmp_resultado'
+            || ' ORDER BY orden_inc';
         v_unl_sentencia := 'UNLOAD (' || QUOTE_LITERAL(v_unl_consulta) || ')'
             || ' TO ' || QUOTE_LITERAL(v_unl_destino)
-            || ' IAM_ROLE ' || QUOTE_LITERAL('arn:aws:iam::651706752126:role/BURoleFor-dev-651706752126-procs-espec-batch')
+            || ' IAM_ROLE ' || QUOTE_LITERAL(v_rol_unload)
             || ' CSV DELIMITER ' || QUOTE_LITERAL(CHR(59))
             || ' HEADER PARALLEL OFF ALLOWOVERWRITE';
         EXECUTE v_unl_sentencia;
     EXCEPTION
         WHEN OTHERS THEN
             v_unl_error := SQLERRM;
-            RAISE EXCEPTION 'sp_conocimiento_cliente_inconsistencias: fallo UNLOAD lote %: %', v_lote_txt, v_unl_error;
+            RAISE EXCEPTION 'sp_conocimiento_cliente_inconsistencias: fallo UNLOAD de % : %', v_unl_prefijo, v_unl_error;
     END;
 
     -- Capa 8: resumen de la ejecucion, solo variables (Req 9.10).
-    RAISE INFO 'sp_conocimiento_cliente_inconsistencias: lote % filas insertadas %', v_lote_txt, v_filas;
+    RAISE INFO 'sp_conocimiento_cliente_inconsistencias: ambiente % tabla % filas exportadas %', v_ambiente, v_tabla_inc, v_filas;
 END;
 $$ LANGUAGE plpgsql;

@@ -11,27 +11,24 @@ CREATE OR REPLACE PROCEDURE bdm_tempo.sp_validacion_con_datos(
 NONATOMIC
 AS $$
 DECLARE
-    v_lote_txt VARCHAR(18);
-    v_lote_num BIGINT;
+    v_codigo_proceso VARCHAR(6);
+    v_tabla_val VARCHAR(256);
+    v_existe INTEGER;
+    v_sentencia_poblacion VARCHAR(65535);
     v_filas INTEGER;
     v_unl_prefijo VARCHAR(1024);
     v_unl_destino VARCHAR(2048);
     v_unl_consulta VARCHAR(65535);
     v_unl_sentencia VARCHAR(65535);
     v_unl_error VARCHAR(2048);
+    v_ambiente VARCHAR(25);
+    v_bucket_resultado VARCHAR(512);
+    v_rol_unload VARCHAR(512);
 BEGIN
     -- Capa 1: validacion de entrada, antes de todo DML (Req 2.6, 2.7).
-    IF in_id_facturacion IS NULL
-       OR in_id_facturacion = ''
-       OR in_id_facturacion ~ '[^0-9]'
-       OR LEN(in_id_facturacion) > 18 THEN
-        RAISE EXCEPTION 'sp_validacion_con_datos: in_id_facturacion invalido: %', in_id_facturacion;
-    END IF;
     IF in_fecha_ejecucion IS NULL OR in_fecha_ejecucion = '' THEN
         RAISE EXCEPTION 'sp_validacion_con_datos: falta in_fecha_ejecucion';
     END IF;
-    v_lote_txt := in_id_facturacion;
-    v_lote_num := CAST(in_id_facturacion AS BIGINT);
     -- El prefijo de la ruta S3 del UNLOAD sale de los parametros: se valida aqui,
     -- antes de todo DML. Un parametro NULL deja el prefijo NULL.
     v_unl_prefijo := in_nemotecnico || in_solicitud || '-' || in_id_facturacion || '-' || in_fecha_ejecucion;
@@ -39,20 +36,65 @@ BEGIN
         RAISE EXCEPTION 'sp_validacion_con_datos: parametros invalidos para la ruta de salida: %', v_unl_prefijo;
     END IF;
 
-    -- Capa 2: poblacion del lote, sin NULL ni Persona_Mock (Req 4.1, 4.2).
+    -- Ambiente actual: de este salen el bucket de resultados y el rol del UNLOAD.
+    -- Se resuelve antes de todo DML (misma tabla de parametros que bdm_datos.sp_cargar_validos).
+    EXECUTE 'SELECT UPPER(TRIM(valor_parametro)) FROM bdm_datos.parametros_proceso WHERE parametro = ''AMBIENTE'''
+    INTO v_ambiente;
+    IF v_ambiente = 'DESARROLLO' THEN
+        v_bucket_resultado := 's3://dev-651706752126-fwdynbtch-dynamic-batch-result-repository/';
+        v_rol_unload := 'arn:aws:iam::651706752126:role/BURoleFor-dev-651706752126-procs-espec-batch';
+    ELSIF v_ambiente = 'QA' THEN
+        v_bucket_resultado := 's3://qa-124355679563-fwdynbtch-dynamic-batch-result-repository/';
+        v_rol_unload := 'arn:aws:iam::124355679563:role/BURoleFor-qa-124355679563-procs-espec-batch';
+    ELSIF v_ambiente = 'DEMO' THEN
+        v_bucket_resultado := 's3://stg-311141534073-fwdynbtch-dynamic-batch-result-repository/';
+        v_rol_unload := 'arn:aws:iam::311141534073:role/BURoleFor-stg-311141534073-procs-espec-batch';
+    ELSIF v_ambiente = 'PRODUCCION' THEN
+        v_bucket_resultado := 's3://prd-324037294240-fwdynbtch-dynamic-batch-result-repository/';
+        v_rol_unload := 'arn:aws:iam::324037294240:role/BURoleFor-pro-324037294240-procs-espec-batch';
+    ELSE
+        RAISE EXCEPTION 'sp_validacion_con_datos: ambiente no reconocido: %', v_ambiente;
+    END IF;
+
+    -- Nombre de la tabla con el contenido del .val, reconstruido igual que en
+    -- bdm_datos.sp_cargar_validos: bdm_tempo.<primeros 6 caracteres de in_path_archivo>_<in_solicitud>_val
+    -- (sp_cargar_validos usa '_VAL' o '_val' segun la rama; Redshift no distingue mayusculas).
+    v_codigo_proceso := SUBSTRING(in_path_archivo, 1, 6);
+    IF v_codigo_proceso IS NULL OR v_codigo_proceso !~ '^[A-Za-z0-9]{6}$'
+       OR in_solicitud IS NULL OR in_solicitud !~ '^[A-Za-z0-9]+$' THEN
+        RAISE EXCEPTION 'sp_validacion_con_datos: no se puede reconstruir la tabla del .val (in_path_archivo=%, in_solicitud=%)', in_path_archivo, in_solicitud;
+    END IF;
+    v_tabla_val := 'bdm_tempo.' || LOWER(v_codigo_proceso) || '_' || LOWER(in_solicitud) || '_val';
+
+    SELECT COUNT(*) INTO v_existe
+    FROM information_schema.tables
+    WHERE table_schema = 'bdm_tempo'
+      AND LOWER(table_name) = LOWER(SUBSTRING(v_tabla_val, 11));
+    IF v_existe = 0 THEN
+        RAISE EXCEPTION 'sp_validacion_con_datos: no existe la tabla del .val %', v_tabla_val;
+    END IF;
+
+    -- Capa 2: poblacion = personas listadas en la tabla del .val, sin NULL ni Persona_Mock (Req 4.1, 4.2).
+    -- Se cruza por codigo de tipo (VT.tipo_id = BASIC.cod_tipo_ident_fte, VARCHAR(20)) y numero de
+    -- identificacion; en ambos casos se recortan espacios y ceros a la izquierda en los dos lados;
+    -- EXISTS evita duplicar filas si el .val repite una persona.
     DROP TABLE IF EXISTS tmp_poblacion;
     CREATE TEMP TABLE tmp_poblacion (LIKE bdm_tempo.mat_info_basica);
-    INSERT INTO tmp_poblacion
-    SELECT BASIC.*
-    FROM bdm_tempo.mat_info_basica BASIC
-    WHERE BASIC.id IS NOT NULL
-      AND BASIC.lote IS NOT NULL
-      AND CAST(BASIC.lote AS BIGINT) = v_lote_num
-      AND BASIC.id NOT BETWEEN 9000000 AND 9999999
-      AND CAST(BASIC.lote AS BIGINT) NOT BETWEEN 1356600 AND 1356699;
+    v_sentencia_poblacion :=
+        'INSERT INTO tmp_poblacion '
+        || 'SELECT BASIC.* '
+        || 'FROM bdm_tempo.mat_info_basica BASIC '
+        || 'WHERE BASIC.id IS NOT NULL '
+        || '  AND BASIC.id NOT BETWEEN 9000000 AND 9999999 '
+        || '  AND EXISTS (SELECT 1 FROM ' || v_tabla_val || ' VT '
+        || '              WHERE COALESCE(NULLIF(LTRIM(TRIM(CAST(VT.tipo_id AS VARCHAR)), ''0''), ''''), ''0'') '
+        || '                  = COALESCE(NULLIF(LTRIM(TRIM(CAST(BASIC.cod_tipo_ident_fte AS VARCHAR)), ''0''), ''''), ''0'') '
+        || '                AND COALESCE(NULLIF(LTRIM(TRIM(CAST(VT.numero_id AS VARCHAR)), ''0''), ''''), ''0'') '
+        || '                  = COALESCE(NULLIF(LTRIM(TRIM(CAST(BASIC.numero_identificacion AS VARCHAR)), ''0''), ''''), ''0''))';
+    EXECUTE v_sentencia_poblacion;
 
     -- Capas 3 y 4: seleccion y mapeo de la variante.
-    -- Capa 3: UBICA rows of the lote population, any CLASE (Req 3.4, 5.1),
+    -- Capa 3: UBICA rows of the .val population, any CLASE (Req 3.4, 5.1),
     -- numbered per (Persona, canal) by orden then id (Req 5.4).
     DROP TABLE IF EXISTS tmp_ubica_pos;
     CREATE TEMP TABLE tmp_ubica_pos AS
@@ -247,209 +289,11 @@ BEGIN
            ON UBIAG_EMAIL_2.ubica_id = UBICA_EMAIL_2.id
           AND UBIAG_EMAIL_2.orden_ubiag = 1;
 
-    -- Capas 5 y 6: DELETE del lote e INSERT desde tmp_resultado (Req 9.4, 9.8, 9.9).
+    SELECT COUNT(*) INTO v_filas FROM tmp_resultado;
+
+    -- Capa 7: UNLOAD a S3 desde tmp_resultado, temporal de la sesion (CSV con encabezado, delimitador punto y coma, PARALLEL OFF).
     BEGIN
-        DELETE FROM bdm_tempo.tbl_validacion_con_datos
-        WHERE lote = v_lote_txt;
-
-        INSERT INTO bdm_tempo.tbl_validacion_con_datos (
-            lote,
-            fecha_ejecucion,
-            nemotecnico,
-            num_fila,
-            tipo_id,
-            numero_id,
-            primer_apellido,
-            segundo_apellido,
-            primer_nombre,
-            segundo_nombre,
-            nombre_completo,
-            fecha_expedicion,
-            ciudad_expedicion,
-            departamento_expedicion,
-            genero,
-            rango_edad,
-            ciiu,
-            actividad_economica,
-            ciudad_telefono_1,
-            departamento_telefono_1,
-            codigo_dane_ciudad_telefono_1,
-            codigo_dane_departamento_telefono_1,
-            numero_telefono_1,
-            tipo_telefono_1,
-            fecha_ultima_actualizacion_telefono_1,
-            numero_de_entidades_reporta_telefono_1,
-            ciudad_telefono_2,
-            departamento_telefono_2,
-            codigo_dane_ciudad_telefono_2,
-            codigo_dane_departamento_telefono_2,
-            numero_telefono_2,
-            tipo_telefono_2,
-            fecha_ultima_actualizacion_telefono_2,
-            numero_de_entidades_reporta_telefono_2,
-            ciudad_telefono_3,
-            departamento_telefono_3,
-            codigo_dane_ciudad_telefono_3,
-            codigo_dane_departamento_telefono_3,
-            numero_telefono_3,
-            tipo_telefono_3,
-            fecha_ultima_actualizacion_telefono_3,
-            numero_de_entidades_reporta_telefono_3,
-            ciudad_direccion_1,
-            departamento_direccion_1,
-            codigo_dane_ciudad_direccion_1,
-            codigo_dane_departamento_direccion_1,
-            direccion_1,
-            tipo_direccion_1,
-            zona_1,
-            estrato_direccion_1,
-            fecha_ultima_actualizacion_direccion_1,
-            numero_de_entidades_reporta_direccion_1,
-            ciudad_direccion_2,
-            departamento_direccion_2,
-            codigo_dane_ciudad_direccion_2,
-            codigo_dane_departamento_direccion_2,
-            direccion_2,
-            tipo_direccion_2,
-            zona_2,
-            estrato_direccion_2,
-            fecha_ultima_actualizacion_direccion_2,
-            numero_de_entidades_reporta_direccion_2,
-            ciudad_direccion_3,
-            departamento_direccion_3,
-            codigo_dane_ciudad_direccion_3,
-            codigo_dane_departamento_direccion_3,
-            direccion_3,
-            tipo_direccion_3,
-            zona_3,
-            estrato_direccion_3,
-            fecha_ultima_actualizacion_direccion_3,
-            numero_de_entidades_reporta_direccion_3,
-            correo_1,
-            numero_1,
-            correo_2,
-            numero_2,
-            direccion_a_validar,
-            ciudad_de_la_direccion,
-            departamento_de_la_direccion,
-            telefono,
-            departamento_del_telefono,
-            ciudad_del_telefono,
-            celular,
-            email,
-            coincidencia_direccion,
-            posicion_de_direccion_en_reconocer,
-            coincidencia_telefono,
-            posicion_de_telefono_en_reconocer,
-            coincidencia_celular,
-            posicion_de_celular_en_reconocer,
-            coincidencia_email,
-            posicion_de_email_en_reconocer
-        )
-        SELECT
-            CAST(v_lote_txt AS VARCHAR(18)),
-            CAST(in_fecha_ejecucion AS VARCHAR(256)),
-            CAST(in_nemotecnico AS VARCHAR(256)),
-            CAST(ROW_NUMBER() OVER (ORDER BY RES.persona_id ASC NULLS LAST) AS INTEGER),
-            CAST(RES.tipo_id AS VARCHAR(30)),
-            CAST(RES.numero_id AS VARCHAR(20)),
-            CAST(RES.primer_apellido AS VARCHAR(100)),
-            CAST(RES.segundo_apellido AS VARCHAR(100)),
-            CAST(RES.primer_nombre AS VARCHAR(100)),
-            CAST(RES.segundo_nombre AS VARCHAR(100)),
-            CAST(RES.nombre_completo AS VARCHAR(200)),
-            CAST(RES.fecha_expedicion AS VARCHAR(10)),
-            CAST(RES.ciudad_expedicion AS VARCHAR(100)),
-            CAST(RES.departamento_expedicion AS VARCHAR(100)),
-            CAST(RES.genero AS VARCHAR(508)),
-            CAST(RES.rango_edad AS VARCHAR(25)),
-            CAST(RES.ciiu AS VARCHAR(20)),
-            CAST(RES.actividad_economica AS VARCHAR(500)),
-            CAST(RES.ciudad_telefono_1 AS VARCHAR(30)),
-            CAST(RES.departamento_telefono_1 AS VARCHAR(30)),
-            CAST(RES.codigo_dane_ciudad_telefono_1 AS VARCHAR(20)),
-            CAST(RES.codigo_dane_departamento_telefono_1 AS VARCHAR(2)),
-            CAST(RES.numero_telefono_1 AS VARCHAR(201)),
-            CAST(RES.tipo_telefono_1 AS VARCHAR(30)),
-            CAST(RES.fecha_ultima_actualizacion_telefono_1 AS VARCHAR(10)),
-            CAST(RES.numero_de_entidades_reporta_telefono_1 AS VARCHAR(11)),
-            CAST(RES.ciudad_telefono_2 AS VARCHAR(30)),
-            CAST(RES.departamento_telefono_2 AS VARCHAR(30)),
-            CAST(RES.codigo_dane_ciudad_telefono_2 AS VARCHAR(20)),
-            CAST(RES.codigo_dane_departamento_telefono_2 AS VARCHAR(2)),
-            CAST(RES.numero_telefono_2 AS VARCHAR(201)),
-            CAST(RES.tipo_telefono_2 AS VARCHAR(30)),
-            CAST(RES.fecha_ultima_actualizacion_telefono_2 AS VARCHAR(10)),
-            CAST(RES.numero_de_entidades_reporta_telefono_2 AS VARCHAR(11)),
-            CAST(RES.ciudad_telefono_3 AS VARCHAR(30)),
-            CAST(RES.departamento_telefono_3 AS VARCHAR(30)),
-            CAST(RES.codigo_dane_ciudad_telefono_3 AS VARCHAR(20)),
-            CAST(RES.codigo_dane_departamento_telefono_3 AS VARCHAR(2)),
-            CAST(RES.numero_telefono_3 AS VARCHAR(201)),
-            CAST(RES.tipo_telefono_3 AS VARCHAR(30)),
-            CAST(RES.fecha_ultima_actualizacion_telefono_3 AS VARCHAR(10)),
-            CAST(RES.numero_de_entidades_reporta_telefono_3 AS VARCHAR(11)),
-            CAST(RES.ciudad_direccion_1 AS VARCHAR(30)),
-            CAST(RES.departamento_direccion_1 AS VARCHAR(30)),
-            CAST(RES.codigo_dane_ciudad_direccion_1 AS VARCHAR(20)),
-            CAST(RES.codigo_dane_departamento_direccion_1 AS VARCHAR(2)),
-            CAST(RES.direccion_1 AS VARCHAR(201)),
-            CAST(RES.tipo_direccion_1 AS VARCHAR(30)),
-            CAST(RES.zona_1 AS VARCHAR(30)),
-            CAST(RES.estrato_direccion_1 AS VARCHAR(10)),
-            CAST(RES.fecha_ultima_actualizacion_direccion_1 AS VARCHAR(10)),
-            CAST(RES.numero_de_entidades_reporta_direccion_1 AS VARCHAR(11)),
-            CAST(RES.ciudad_direccion_2 AS VARCHAR(30)),
-            CAST(RES.departamento_direccion_2 AS VARCHAR(30)),
-            CAST(RES.codigo_dane_ciudad_direccion_2 AS VARCHAR(20)),
-            CAST(RES.codigo_dane_departamento_direccion_2 AS VARCHAR(2)),
-            CAST(RES.direccion_2 AS VARCHAR(201)),
-            CAST(RES.tipo_direccion_2 AS VARCHAR(30)),
-            CAST(RES.zona_2 AS VARCHAR(30)),
-            CAST(RES.estrato_direccion_2 AS VARCHAR(10)),
-            CAST(RES.fecha_ultima_actualizacion_direccion_2 AS VARCHAR(10)),
-            CAST(RES.numero_de_entidades_reporta_direccion_2 AS VARCHAR(11)),
-            CAST(RES.ciudad_direccion_3 AS VARCHAR(30)),
-            CAST(RES.departamento_direccion_3 AS VARCHAR(30)),
-            CAST(RES.codigo_dane_ciudad_direccion_3 AS VARCHAR(20)),
-            CAST(RES.codigo_dane_departamento_direccion_3 AS VARCHAR(2)),
-            CAST(RES.direccion_3 AS VARCHAR(201)),
-            CAST(RES.tipo_direccion_3 AS VARCHAR(30)),
-            CAST(RES.zona_3 AS VARCHAR(30)),
-            CAST(RES.estrato_direccion_3 AS VARCHAR(10)),
-            CAST(RES.fecha_ultima_actualizacion_direccion_3 AS VARCHAR(10)),
-            CAST(RES.numero_de_entidades_reporta_direccion_3 AS VARCHAR(11)),
-            CAST(RES.correo_1 AS VARCHAR(201)),
-            CAST(RES.numero_1 AS VARCHAR(11)),
-            CAST(RES.correo_2 AS VARCHAR(201)),
-            CAST(RES.numero_2 AS VARCHAR(11)),
-            CAST(RES.direccion_a_validar AS VARCHAR(256)),
-            CAST(RES.ciudad_de_la_direccion AS VARCHAR(256)),
-            CAST(RES.departamento_de_la_direccion AS VARCHAR(256)),
-            CAST(RES.telefono AS VARCHAR(256)),
-            CAST(RES.departamento_del_telefono AS VARCHAR(256)),
-            CAST(RES.ciudad_del_telefono AS VARCHAR(256)),
-            CAST(RES.celular AS VARCHAR(256)),
-            CAST(RES.email AS VARCHAR(256)),
-            CAST(RES.coincidencia_direccion AS VARCHAR(256)),
-            CAST(RES.posicion_de_direccion_en_reconocer AS VARCHAR(256)),
-            CAST(RES.coincidencia_telefono AS VARCHAR(256)),
-            CAST(RES.posicion_de_telefono_en_reconocer AS VARCHAR(256)),
-            CAST(RES.coincidencia_celular AS VARCHAR(256)),
-            CAST(RES.posicion_de_celular_en_reconocer AS VARCHAR(256)),
-            CAST(RES.coincidencia_email AS VARCHAR(256)),
-            CAST(RES.posicion_de_email_en_reconocer AS VARCHAR(256))
-        FROM tmp_resultado RES;
-
-        GET DIAGNOSTICS v_filas := ROW_COUNT;
-    EXCEPTION
-        WHEN OTHERS THEN
-            RAISE EXCEPTION 'sp_validacion_con_datos: fallo DML lote %', v_lote_txt;
-    END;
-
-    -- Capa 7: UNLOAD del lote a S3 (CSV con encabezado, delimitador punto y coma, PARALLEL OFF).
-    BEGIN
-        v_unl_destino := 's3://dev-651706752126-fwdynbtch-dynamic-batch-result-repository/mergeTemp/' || v_unl_prefijo || '_PP1001000007.OUT1/';
+        v_unl_destino := v_bucket_resultado || 'mergeTemp/' || v_unl_prefijo || '_PP1001000007.OUT1/';
         v_unl_consulta := 'SELECT '
             || 'tipo_id, numero_id, primer_apellido, segundo_apellido, primer_nombre, '
             || 'segundo_nombre, nombre_completo, fecha_expedicion, ciudad_expedicion, '
@@ -482,22 +326,21 @@ BEGIN
             || 'posicion_de_telefono_en_reconocer, coincidencia_celular, '
             || 'posicion_de_celular_en_reconocer, coincidencia_email, '
             || 'posicion_de_email_en_reconocer'
-            || ' FROM bdm_tempo.tbl_validacion_con_datos'
-            || ' WHERE lote = ' || QUOTE_LITERAL(v_lote_txt)
-            || ' ORDER BY num_fila';
+            || ' FROM tmp_resultado'
+            || ' ORDER BY persona_id';
         v_unl_sentencia := 'UNLOAD (' || QUOTE_LITERAL(v_unl_consulta) || ')'
             || ' TO ' || QUOTE_LITERAL(v_unl_destino)
-            || ' IAM_ROLE ' || QUOTE_LITERAL('arn:aws:iam::651706752126:role/BURoleFor-dev-651706752126-procs-espec-batch')
+            || ' IAM_ROLE ' || QUOTE_LITERAL(v_rol_unload)
             || ' CSV DELIMITER ' || QUOTE_LITERAL(CHR(59))
             || ' HEADER PARALLEL OFF ALLOWOVERWRITE';
         EXECUTE v_unl_sentencia;
     EXCEPTION
         WHEN OTHERS THEN
             v_unl_error := SQLERRM;
-            RAISE EXCEPTION 'sp_validacion_con_datos: fallo UNLOAD lote %: %', v_lote_txt, v_unl_error;
+            RAISE EXCEPTION 'sp_validacion_con_datos: fallo UNLOAD de % : %', v_unl_prefijo, v_unl_error;
     END;
 
     -- Capa 8: resumen de la ejecucion, solo variables (Req 9.10).
-    RAISE INFO 'sp_validacion_con_datos: lote % filas insertadas %', v_lote_txt, v_filas;
+    RAISE INFO 'sp_validacion_con_datos: ambiente % tabla % filas exportadas %', v_ambiente, v_tabla_val, v_filas;
 END;
 $$ LANGUAGE plpgsql;

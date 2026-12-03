@@ -1,0 +1,1 @@
+DROP PROCEDURE bdm_tempo.sp_ampliado_estadisticas(VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR);

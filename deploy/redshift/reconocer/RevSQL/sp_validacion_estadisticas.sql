@@ -1,0 +1,1 @@
+DROP PROCEDURE bdm_tempo.sp_validacion_estadisticas(VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR);
