@@ -137,7 +137,9 @@ BEGIN
       ON NUM.numero = UPOS.posicion_bloque
     WHERE (UPOS.clase = 'TEL' AND NUM.numero BETWEEN 1 AND 3)
        OR (UPOS.clase = 'DIR' AND NUM.numero BETWEEN 1 AND 3)
-       OR (UPOS.clase = 'EMAIL' AND NUM.numero BETWEEN 1 AND 2);
+       OR (UPOS.clase = 'EMAIL' AND NUM.numero BETWEEN 1 AND 2)
+       -- CEL no sale en la hoja: solo se usa para el % Coincidencia celular.
+       OR (UPOS.clase = 'CEL' AND NUM.numero BETWEEN 1 AND 3);
 
     -- UBIAG of each block location, joined by the three columns (Req 3.5);
     -- rank 1 = latest ubicacion_ultreporte, NULLS LAST (Req 5.9).
@@ -309,7 +311,8 @@ BEGIN
 
     -- Capa 6: % Coincidencia y Posicion en Reconocer.
     -- Direccion: similitud calculada en el EMR (0 a 1) contra direccion_1..3.
-    -- Telefono y celular: igualdad de digitos contra numero_telefono_1..3. Email: igualdad en minusculas contra correo_1..2.
+    -- Telefono: igualdad de digitos contra numero_telefono_1..3 (clase TEL). Celular: igualdad de digitos contra
+    -- los celulares 1..3 de la persona (clase CEL). Email: igualdad en minusculas contra correo_1..2.
     -- Si el cliente no trae el dato, el % y la posicion quedan vacios. Direccion: siempre la posicion mas cercana
     -- (vacia solo si la persona no tiene direcciones). Telefono, celular y email: si no coincide, 0,00% y posicion vacia.
     DROP TABLE IF EXISTS tmp_comparacion;
@@ -332,9 +335,20 @@ BEGIN
            NULLIF(REGEXP_REPLACE(RES.numero_telefono_1, '[^0-9]', ''), '') AS rec_telefono_1,
            NULLIF(REGEXP_REPLACE(RES.numero_telefono_2, '[^0-9]', ''), '') AS rec_telefono_2,
            NULLIF(REGEXP_REPLACE(RES.numero_telefono_3, '[^0-9]', ''), '') AS rec_telefono_3,
+           NULLIF(REGEXP_REPLACE(CEL.celular_1, '[^0-9]', ''), '') AS rec_celular_1,
+           NULLIF(REGEXP_REPLACE(CEL.celular_2, '[^0-9]', ''), '') AS rec_celular_2,
+           NULLIF(REGEXP_REPLACE(CEL.celular_3, '[^0-9]', ''), '') AS rec_celular_3,
            NULLIF(LOWER(TRIM(RES.correo_1)), '') AS rec_email_1,
            NULLIF(LOWER(TRIM(RES.correo_2)), '') AS rec_email_2
     FROM tmp_resultado RES
+    LEFT JOIN (SELECT UBLQ.info_basica,
+                      MAX(CASE WHEN UBLQ.posicion_bloque = 1 THEN UBLQ.dato END) AS celular_1,
+                      MAX(CASE WHEN UBLQ.posicion_bloque = 2 THEN UBLQ.dato END) AS celular_2,
+                      MAX(CASE WHEN UBLQ.posicion_bloque = 3 THEN UBLQ.dato END) AS celular_3
+               FROM tmp_ubica_bloque UBLQ
+               WHERE UBLQ.clase = 'CEL'
+               GROUP BY UBLQ.info_basica) CEL
+           ON CEL.info_basica = RES.persona_id
     LEFT JOIN tmp_lineas LIN
            ON LIN.llave_tipo = RES.llave_tipo
           AND LIN.llave_numero = RES.llave_numero
@@ -352,9 +366,9 @@ BEGIN
                 WHEN CMP.cli_telefono = CMP.rec_telefono_2 THEN 2
                 WHEN CMP.cli_telefono = CMP.rec_telefono_3 THEN 3 END AS pos_telefono,
            CASE WHEN CMP.cli_celular IS NULL THEN NULL
-                WHEN CMP.cli_celular = CMP.rec_telefono_1 THEN 1
-                WHEN CMP.cli_celular = CMP.rec_telefono_2 THEN 2
-                WHEN CMP.cli_celular = CMP.rec_telefono_3 THEN 3 END AS pos_celular,
+                WHEN CMP.cli_celular = CMP.rec_celular_1 THEN 1
+                WHEN CMP.cli_celular = CMP.rec_celular_2 THEN 2
+                WHEN CMP.cli_celular = CMP.rec_celular_3 THEN 3 END AS pos_celular,
            CASE WHEN CMP.cli_email IS NULL THEN NULL
                 WHEN CMP.cli_email = CMP.rec_email_1 THEN 1
                 WHEN CMP.cli_email = CMP.rec_email_2 THEN 2 END AS pos_email
