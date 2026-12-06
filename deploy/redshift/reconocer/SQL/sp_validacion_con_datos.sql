@@ -310,7 +310,8 @@ BEGIN
     -- Capa 6: % Coincidencia y Posicion en Reconocer.
     -- Direccion: similitud calculada en el EMR (0 a 1) contra direccion_1..3.
     -- Telefono y celular: igualdad de digitos contra numero_telefono_1..3. Email: igualdad en minusculas contra correo_1..2.
-    -- Si el cliente no trae el dato, el % y la posicion quedan vacios; si lo trae y no coincide, 0,00% y posicion vacia.
+    -- Si el cliente no trae el dato, el % y la posicion quedan vacios. Direccion: siempre la posicion mas cercana
+    -- (vacia solo si la persona no tiene direcciones). Telefono, celular y email: si no coincide, 0,00% y posicion vacia.
     DROP TABLE IF EXISTS tmp_comparacion;
     CREATE TEMP TABLE tmp_comparacion AS
     SELECT RES.*,
@@ -365,7 +366,7 @@ BEGIN
     SELECT POS.*,
            CAST(CASE WHEN POS.pct_direccion IS NULL THEN NULL
                      ELSE REPLACE(TO_CHAR(POS.pct_direccion * 100, 'FM990.00'), '.', ',') || '%' END AS VARCHAR(256)) AS coincidencia_direccion,
-           CAST(CASE WHEN POS.pct_direccion > 0 THEN CAST(POS.pos_direccion AS VARCHAR(1)) END AS VARCHAR(256)) AS posicion_de_direccion_en_reconocer,
+           CAST(CASE WHEN POS.pct_direccion IS NOT NULL THEN CAST(POS.pos_direccion AS VARCHAR(1)) END AS VARCHAR(256)) AS posicion_de_direccion_en_reconocer,
            CAST(CASE WHEN POS.cli_telefono IS NULL THEN NULL
                      WHEN POS.pos_telefono IS NULL THEN '0,00%' ELSE '100,00%' END AS VARCHAR(256)) AS coincidencia_telefono,
            CAST(POS.pos_telefono AS VARCHAR(256)) AS posicion_de_telefono_en_reconocer,
