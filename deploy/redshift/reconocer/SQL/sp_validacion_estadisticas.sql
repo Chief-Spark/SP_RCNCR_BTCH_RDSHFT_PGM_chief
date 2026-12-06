@@ -16,6 +16,7 @@ DECLARE
     v_codigo_proceso VARCHAR(6);
     v_tabla_val VARCHAR(256);
     v_tabla_inc VARCHAR(256);
+    v_tabla_carga VARCHAR(256);
     v_existe INTEGER;
     v_sentencia_poblacion VARCHAR(65535);
     v_sentencia VARCHAR(65535);
@@ -23,6 +24,7 @@ DECLARE
     v_inc BIGINT;
     v_poblacion BIGINT;
     v_con BIGINT;
+    v_personas_con BIGINT;
     v_sin BIGINT;
     v_filas INTEGER;
     v_unl_prefijo VARCHAR(1024);
@@ -94,6 +96,16 @@ BEGIN
         RAISE EXCEPTION 'sp_validacion_estadisticas: no existe la tabla del .inc %', v_tabla_inc;
     END IF;
 
+    -- Tabla de la base de entrada (nivel 2 del YAML): la hoja 'Con datos' sale una fila por linea.
+    v_tabla_carga := 'bdm_tempo.' || LOWER(v_codigo_proceso) || '_' || LOWER(in_solicitud) || '_baseentrada';
+    SELECT COUNT(*) INTO v_existe
+    FROM information_schema.tables
+    WHERE table_schema = 'bdm_tempo'
+      AND LOWER(table_name) = LOWER(SUBSTRING(v_tabla_carga, 11));
+    IF v_existe = 0 THEN
+        RAISE EXCEPTION 'sp_validacion_estadisticas: no existe la tabla de la base de entrada %', v_tabla_carga;
+    END IF;
+
     -- Capa 2: poblacion = personas listadas en la tabla del .val, sin NULL ni Persona_Mock (Req 4.1, 4.2).
     -- Se cruza por codigo de tipo (VT.tipo_id = BASIC.cod_tipo_ident_fte, VARCHAR(20)) y numero de
     -- identificacion; en ambos casos se recortan espacios y ceros a la izquierda en los dos lados;
@@ -132,13 +144,26 @@ BEGIN
     FROM tmp_ubica_pos
     GROUP BY info_basica, clase;
 
-    -- Capa 4: totales. Con datos = personas con alguna fila en UBICA (cualquier clase), igual que la hoja
-    -- 'Con datos'; sin datos = el resto de la poblacion, igual que la hoja 'Sin datos'.
+    -- Capa 4: totales. Con datos = filas de la hoja 'Con datos': por cada persona con alguna fila en UBICA,
+    -- una por linea de la base de entrada (en_val = 1) que cruza por tipo y numero, o una si no tiene lineas
+    -- (mismo cruce que sp_validacion_con_datos). Sin datos = el resto de la poblacion, igual que la hoja 'Sin datos'.
     EXECUTE 'SELECT COUNT(*) FROM ' || v_tabla_val INTO v_validos;
     EXECUTE 'SELECT COUNT(*) FROM ' || v_tabla_inc INTO v_inc;
     SELECT COUNT(*) INTO v_poblacion FROM tmp_poblacion;
-    SELECT COUNT(DISTINCT info_basica) INTO v_con FROM tmp_ubica_pos;
-    v_sin := v_poblacion - v_con;
+    SELECT COUNT(DISTINCT info_basica) INTO v_personas_con FROM tmp_ubica_pos;
+    v_sin := v_poblacion - v_personas_con;
+    EXECUTE 'SELECT COALESCE(SUM(GREATEST(1, COALESCE(LIN.n, 0))), 0) '
+        || 'FROM tmp_poblacion BASIC '
+        || 'JOIN (SELECT DISTINCT info_basica FROM tmp_ubica_pos) PUB ON PUB.info_basica = BASIC.id '
+        || 'LEFT JOIN (SELECT COALESCE(NULLIF(LTRIM(TRIM(CAST(BE.tipo_id AS VARCHAR)), ''0''), ''''), ''0'') AS llave_tipo, '
+        || '                  COALESCE(NULLIF(LTRIM(TRIM(CAST(BE.numero_id AS VARCHAR)), ''0''), ''''), ''0'') AS llave_numero, '
+        || '                  COUNT(*) AS n '
+        || '           FROM ' || v_tabla_carga || ' BE '
+        || '           WHERE BE.en_val = 1 '
+        || '           GROUP BY 1, 2) LIN '
+        || '  ON LIN.llave_tipo = COALESCE(NULLIF(LTRIM(TRIM(CAST(BASIC.cod_tipo_ident_fte AS VARCHAR)), ''0''), ''''), ''0'') '
+        || ' AND LIN.llave_numero = COALESCE(NULLIF(LTRIM(TRIM(CAST(BASIC.numero_identificacion AS VARCHAR)), ''0''), ''''), ''0'')'
+    INTO v_con;
 
     -- Tipo de documento de todos los registros procesados (.val y .inc).
     DROP TABLE IF EXISTS tmp_tipos;
