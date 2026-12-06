@@ -59,7 +59,8 @@ SELECT id_registro, n_campos, tipo_id, numero_id, direccion
 FROM bdm_tempo.pp1001_9990001_baseentrada_inc
 ORDER BY id_registro;
 
--- 4.c Lo que debe quedar en el Parquet: 3 filas.
+-- 4.c Lineas que deben quedar en el Parquet: 3 (mas una por cada persona adicional si un documento tiene
+--     varias personas en mat_info_basica).
 SELECT id_registro, direccion, ciudad_direccion, departamento_direccion
 FROM bdm_tempo.pp1001_9990001_baseentrada
 WHERE en_val = 1 AND direccion IS NOT NULL
@@ -67,7 +68,9 @@ ORDER BY id_registro;
 
 -- 4.d Parquet en S3 (consola o CLI):
 --   s3://dev-651706752126-fwdynbtch-dynamic-batch-result-repository/emrTemp/PP1001000007/tstval9990001-1001000007-2612/entrada/
---   Debe haber uno o mas archivos *.parquet con las 3 filas de 4.c.
+--   Columnas: id_registro, persona_id, direccion, ciudad_direccion, departamento_direccion,
+--   direccion_reconocer_1, direccion_reconocer_2, direccion_reconocer_3. Personas ficticias: persona_id y
+--   direccion_reconocer_N nulos.
 
 -- 4.e Idempotencia: repetir el paso 3. Los id_registro de 4.a deben ser los mismos y en entrada/ no deben
 --     quedar archivos de la corrida anterior (CLEANPATH).

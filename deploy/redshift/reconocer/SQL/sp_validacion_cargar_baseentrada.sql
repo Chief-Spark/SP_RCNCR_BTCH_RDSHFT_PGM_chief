@@ -8,8 +8,10 @@
 --   bdm_tempo.<PP>_<solicitud>_baseentrada     valid rows, one row per input line (no dedup), stable id_registro,
 --                                              en_val = 1 when the persona is in the .val table (universe).
 --   bdm_tempo.<PP>_<solicitud>_baseentrada_inc rows with an invalid document or a column count other than 10.
---   UNLOAD Parquet of id_registro, direccion, ciudad_direccion, departamento_direccion (en_val = 1 only) to
---   <result-repository>/emrTemp/PP1001000007/<paquete>/entrada/, input of the EMR Serverless standardization step.
+--   UNLOAD Parquet of id_registro, persona_id, direccion, ciudad_direccion, departamento_direccion and
+--   direccion_reconocer_1..3 (en_val = 1 only) to <result-repository>/emrTemp/PP1001000007/<paquete>/entrada/,
+--   input of the EMR Serverless standardization and address similarity step. persona_id and the positions of
+--   direccion_reconocer_N are the same as BASIC.id and direccion_N in bdm_tempo.sp_validacion_con_datos.
 -- Document rules (BTEQ steps 1 to 5 and step 8 transform) are the same as bdm_datos.sp_cargar_baseentrada and PESVNO.
 -- Must run after bdm_datos.sp_cargar_validos (it reads the .val table).
 CREATE OR REPLACE PROCEDURE bdm_tempo.sp_validacion_cargar_baseentrada(
@@ -249,15 +251,63 @@ BEGIN
 
     EXECUTE 'SELECT COUNT(*) FROM ' || v_tabla_carga INTO v_filas_validas;
     EXECUTE 'SELECT COUNT(*) FROM ' || v_tabla_inc INTO v_filas_inc;
-    EXECUTE 'SELECT COUNT(*) FROM ' || v_tabla_carga || ' WHERE en_val = 1 AND direccion IS NOT NULL' INTO v_filas_emr;
+    -- Capa 6: direcciones de Reconocer de cada linea, para que el EMR calcule la similitud.
+    -- Persona = BASIC.id con los mismos filtros y la misma llave normalizada que sp_validacion_con_datos; si un
+    -- documento tiene varias personas, la linea sale una vez por persona (con_datos tambien saca una fila por persona).
+    DROP TABLE IF EXISTS tmp_be_personas;
+    v_sentencia :=
+        'CREATE TEMP TABLE tmp_be_personas AS '
+        || 'SELECT BE.id_registro, CAST(BASIC.id AS BIGINT) AS persona_id, '
+        || '       BE.direccion, BE.ciudad_direccion, BE.departamento_direccion '
+        || 'FROM ' || v_tabla_carga || ' BE '
+        || 'LEFT JOIN bdm_tempo.mat_info_basica BASIC '
+        || '  ON BASIC.id IS NOT NULL '
+        || ' AND BASIC.id NOT BETWEEN 9000000 AND 9999999 '
+        || ' AND COALESCE(NULLIF(LTRIM(TRIM(CAST(BASIC.cod_tipo_ident_fte AS VARCHAR)), ''0''), ''''), ''0'') '
+        || '   = COALESCE(NULLIF(LTRIM(TRIM(CAST(BE.tipo_id AS VARCHAR)), ''0''), ''''), ''0'') '
+        || ' AND COALESCE(NULLIF(LTRIM(TRIM(CAST(BASIC.numero_identificacion AS VARCHAR)), ''0''), ''''), ''0'') '
+        || '   = COALESCE(NULLIF(LTRIM(TRIM(CAST(BE.numero_id AS VARCHAR)), ''0''), ''''), ''0'') '
+        || 'WHERE BE.en_val = 1 AND BE.direccion IS NOT NULL';
+    EXECUTE v_sentencia;
 
-    -- Capa 6: UNLOAD Parquet de las direcciones del universo a la entrada del paso EMR.
+    -- Numeracion de sp_validacion_con_datos (PARTITION BY info_basica, clase): la posicion N es direccion_N del Excel.
+    DROP TABLE IF EXISTS tmp_be_dir_reconocer;
+    CREATE TEMP TABLE tmp_be_dir_reconocer AS
+    SELECT POS.info_basica, POS.posicion_bloque, POS.dato
+    FROM (
+        SELECT UBICA.info_basica,
+               CAST(UBICA.dato AS VARCHAR(201)) AS dato,
+               CAST(ROW_NUMBER() OVER (PARTITION BY UBICA.info_basica, UBICA.clase ORDER BY UBICA.orden ASC NULLS LAST, UBICA.id ASC NULLS LAST) AS INTEGER) AS posicion_bloque
+        FROM bdm_tempo.mat_info_ubicacion UBICA
+        WHERE UBICA.clase = 'DIR'
+          AND UBICA.info_basica IN (SELECT persona_id FROM tmp_be_personas WHERE persona_id IS NOT NULL)
+    ) POS
+    WHERE POS.posicion_bloque BETWEEN 1 AND 3;
+
+    DROP TABLE IF EXISTS tmp_be_emr;
+    CREATE TEMP TABLE tmp_be_emr AS
+    SELECT PER.id_registro,
+           PER.persona_id,
+           PER.direccion,
+           PER.ciudad_direccion,
+           PER.departamento_direccion,
+           CAST(MAX(CASE WHEN DIR.posicion_bloque = 1 THEN DIR.dato END) AS VARCHAR(201)) AS direccion_reconocer_1,
+           CAST(MAX(CASE WHEN DIR.posicion_bloque = 2 THEN DIR.dato END) AS VARCHAR(201)) AS direccion_reconocer_2,
+           CAST(MAX(CASE WHEN DIR.posicion_bloque = 3 THEN DIR.dato END) AS VARCHAR(201)) AS direccion_reconocer_3
+    FROM tmp_be_personas PER
+    LEFT JOIN tmp_be_dir_reconocer DIR
+      ON DIR.info_basica = PER.persona_id
+    GROUP BY PER.id_registro, PER.persona_id, PER.direccion, PER.ciudad_direccion, PER.departamento_direccion;
+
+    SELECT COUNT(*) INTO v_filas_emr FROM tmp_be_emr;
+
+    -- Capa 7: UNLOAD Parquet de las direcciones del universo a la entrada del paso EMR.
     -- CLEANPATH borra lo que haya en el prefijo: un reproceso no mezcla archivos de una corrida anterior.
     BEGIN
         v_unl_destino := v_bucket_resultado || 'emrTemp/PP1001000007/' || v_paquete || '/entrada/';
-        v_unl_consulta := 'SELECT id_registro, direccion, ciudad_direccion, departamento_direccion'
-            || ' FROM ' || v_tabla_carga
-            || ' WHERE en_val = 1 AND direccion IS NOT NULL';
+        v_unl_consulta := 'SELECT id_registro, persona_id, direccion, ciudad_direccion, departamento_direccion, '
+            || 'direccion_reconocer_1, direccion_reconocer_2, direccion_reconocer_3'
+            || ' FROM tmp_be_emr';
         v_unl_sentencia := 'UNLOAD (' || QUOTE_LITERAL(v_unl_consulta) || ')'
             || ' TO ' || QUOTE_LITERAL(v_unl_destino)
             || ' IAM_ROLE ' || QUOTE_LITERAL(v_rol)
@@ -269,7 +319,7 @@ BEGIN
             RAISE EXCEPTION 'sp_validacion_cargar_baseentrada: fallo UNLOAD de % : %', v_paquete, v_error;
     END;
 
-    -- Capa 7: resumen de la ejecucion.
+    -- Capa 8: resumen de la ejecucion.
     RAISE INFO 'sp_validacion_cargar_baseentrada: ambiente % lineas % validas % inconsistentes % direcciones al EMR %',
         v_ambiente, v_filas_raw, v_filas_validas, v_filas_inc, v_filas_emr;
 END;
