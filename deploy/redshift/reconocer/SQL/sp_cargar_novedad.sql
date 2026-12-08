@@ -59,6 +59,7 @@ DECLARE
   v_descripcion    VARCHAR(100)   := 'Carga novedades';
   v_paso           VARCHAR(10)    := '0';
   v_msjerr         VARCHAR(4000);
+  v_det_exec       VARCHAR(200);    -- detalle para sp_execstring_des (copia propia)
   v_sql            VARCHAR(65535);
   v_msg            VARCHAR(4000);
   v_err            VARCHAR(4000);
@@ -308,9 +309,17 @@ BEGIN
           || 'FORMAT AS CSV IGNOREHEADER 1 GZIP EMPTYASNULL '
           || 'DATEFORMAT ''auto'' TIMEFORMAT ''auto'' '
           || 'COMPUPDATE OFF STATUPDATE OFF';
+    -- El 7o argumento va en una variable propia: con 'Copy ' || v_tabla
+    -- directo, la llamada dejaba v_tabla vacia y el paso 8 armaba
+    -- "SELECT COUNT(*) FROM bdm_datos." (syntax error at end of input).
+    v_det_exec := 'Copy ' || v_tabla;
     v_msjerr := NULL;
     CALL bdm_datos.sp_execstring_des(v_paso, v_codigo_proceso, v_run_id, v_descripcion, GETDATE(),
-                                     v_sql, 'Copy ' || v_tabla, v_msjerr);
+                                     v_sql, v_det_exec, v_msjerr);
+    -- Por si la llamada devuelve valores en otros argumentos: se reponen.
+    v_run_id := LEFT(TRIM(COALESCE(in_run_id, '')), 64);
+    v_tabla  := LEFT(LOWER(TRIM(COALESCE(in_tabla, ''))), 64);
+    v_paso   := '5';
     IF v_msjerr IS NOT NULL AND TRIM(v_msjerr) <> '' THEN
       v_msg := 'COPY de ' || v_tabla || ': ' || v_msjerr;
       RAISE EXCEPTION '%', v_msg;
@@ -345,6 +354,10 @@ BEGIN
   -- 8) Carga de la tabla final en UNA transaccion.
   -- ----------------------------------------------------------
   v_paso := '8';
+  IF v_tabla IS NULL OR v_tabla !~ '^mat_[a-z_]+$' THEN
+    v_msg := 'Nombre de tabla invalido antes de la carga: ' || COALESCE(v_tabla, 'NULL');
+    RAISE EXCEPTION '%', v_msg;
+  END IF;
   EXECUTE 'SELECT COUNT(*) FROM bdm_datos.' || v_tabla INTO v_antes;
 
   START TRANSACTION;
