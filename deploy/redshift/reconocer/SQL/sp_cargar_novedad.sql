@@ -68,6 +68,10 @@ DECLARE
   v_tipo_carga     VARCHAR(10);
   v_esperados      BIGINT;
   v_s3_path        VARCHAR(1024);
+  v_dom_txt        VARCHAR(65535);  -- dominios de ctl_novedad como texto JSON
+  v_elem           VARCHAR(4000);
+  v_reg_txt        VARCHAR(40);
+  v_n_dom          INTEGER;
   v_llave          VARCHAR(512);
   v_llave_norm     VARCHAR(600);
   v_trae_persona   BOOLEAN;
@@ -134,20 +138,34 @@ BEGIN
     RAISE EXCEPTION '%', v_msg;
   END IF;
 
-  SELECT tipo_carga INTO v_tipo_carga
-  FROM bdm_datos.ctl_novedad
-  WHERE run_id = v_run_id;
+  -- SQL dinamico: ctl_novedad tiene una columna SUPER (ver mas abajo).
+  EXECUTE 'SELECT tipo_carga FROM bdm_datos.ctl_novedad WHERE run_id = '''
+       || v_run_id || '''' INTO v_tipo_carga;
   IF v_tipo_carga IS NULL THEN
     v_msg := 'El run_id ' || v_run_id || ' no esta en bdm_datos.ctl_novedad: '
           || 'ejecute primero sp_registrar_ctl_novedad';
     RAISE EXCEPTION '%', v_msg;
   END IF;
 
-  SELECT d.registros_esperados::BIGINT, d.s3_path::VARCHAR(1024)
-  INTO v_esperados, v_s3_path
-  FROM bdm_datos.ctl_novedad c, c.dominios d
-  WHERE c.run_id = v_run_id
-    AND d.nombre::VARCHAR(200) = v_tabla;
+  -- Sin PartiQL (c.dominios d) ni SQL estatico sobre SUPER: dentro de un SP
+  -- fallan ("array value must start with {"). El run_id ya se valido.
+  EXECUTE 'SELECT JSON_SERIALIZE(dominios) FROM bdm_datos.ctl_novedad WHERE run_id = '''
+       || v_run_id || '''' INTO v_dom_txt;
+  IF v_dom_txt IS NOT NULL AND IS_VALID_JSON_ARRAY(v_dom_txt) THEN
+    v_n_dom := JSON_ARRAY_LENGTH(v_dom_txt);
+    FOR v_i IN 0 .. v_n_dom - 1 LOOP
+      v_elem := JSON_EXTRACT_ARRAY_ELEMENT_TEXT(v_dom_txt, v_i);
+      IF JSON_EXTRACT_PATH_TEXT(v_elem, 'nombre') = v_tabla THEN
+        v_s3_path := NULLIF(JSON_EXTRACT_PATH_TEXT(v_elem, 's3_path'), '');
+        v_reg_txt := NULLIF(JSON_EXTRACT_PATH_TEXT(v_elem, 'registros_esperados'), '');
+        -- Guarda de longitud y formato antes del cast.
+        IF v_reg_txt ~ '^[0-9]{1,18}$' THEN
+          v_esperados := v_reg_txt::BIGINT;
+        END IF;
+        EXIT;
+      END IF;
+    END LOOP;
+  END IF;
   -- La ruta va dentro del texto del COPY: solo letras, digitos y . _ - /
   IF v_esperados IS NULL OR v_s3_path IS NULL
      OR v_s3_path !~ '^s3://[a-z0-9.-]+/[A-Za-z0-9_./-]+/$' THEN

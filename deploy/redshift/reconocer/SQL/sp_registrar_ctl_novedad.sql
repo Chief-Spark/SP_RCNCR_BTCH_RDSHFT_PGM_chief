@@ -71,6 +71,10 @@ DECLARE
   v_repetidas      BIGINT;
   v_malas          BIGINT;
   v_total          BIGINT;
+  v_dom_txt        VARCHAR(65535);  -- dominios como texto JSON
+  v_elem           VARCHAR(4000);   -- un elemento de dominios
+  v_reg_txt        VARCHAR(40);
+  v_n_dom          INTEGER;
 
   v_intento        INTEGER;
   v_inicio         TIMESTAMP;
@@ -190,7 +194,9 @@ BEGIN
     RAISE EXCEPTION '%', v_msg;
   END IF;
 
-  SELECT run_id, tipo_carga INTO v_run_archivo, v_tipo_carga FROM tmp_ctl_novedad;
+  -- Lecturas de la temporal con columna SUPER por SQL dinamico: el SQL
+  -- estatico de PL/pgSQL falla con SUPER ("array value must start with {").
+  EXECUTE 'SELECT run_id, tipo_carga FROM tmp_ctl_novedad' INTO v_run_archivo, v_tipo_carga;
   IF COALESCE(v_run_archivo, '') <> v_run_id THEN
     v_msg := 'El run_id del archivo (' || COALESCE(v_run_archivo, 'NULL')
           || ') no es el recibido (' || v_run_id || ')';
@@ -201,13 +207,35 @@ BEGIN
     RAISE EXCEPTION '%', v_msg;
   END IF;
 
-  -- dominios -> filas (nombre, s3_path, registros_esperados)
+  -- dominios -> filas (nombre, s3_path, registros_esperados).
+  -- Sin PartiQL (c.dominios d): dentro de un SP falla. Se pasa el SUPER a
+  -- texto JSON y se recorre con las funciones JSON de texto.
+  EXECUTE 'SELECT JSON_SERIALIZE(dominios) FROM tmp_ctl_novedad' INTO v_dom_txt;
+  IF v_dom_txt IS NULL OR NOT IS_VALID_JSON_ARRAY(v_dom_txt) THEN
+    v_msg := 'dominios no es un arreglo JSON en el archivo final';
+    RAISE EXCEPTION '%', v_msg;
+  END IF;
+  v_n_dom := JSON_ARRAY_LENGTH(v_dom_txt);
+
   DROP TABLE IF EXISTS tmp_ctl_dominio;
-  CREATE TEMP TABLE tmp_ctl_dominio AS
-  SELECT d.nombre::VARCHAR(200)             AS nombre,
-         d.s3_path::VARCHAR(1024)           AS s3_path,
-         d.registros_esperados::BIGINT      AS registros_esperados
-  FROM tmp_ctl_novedad c, c.dominios d;
+  CREATE TEMP TABLE tmp_ctl_dominio (
+    nombre              VARCHAR(200),
+    s3_path             VARCHAR(1024),
+    registros_esperados BIGINT
+  );
+  FOR v_i IN 0 .. v_n_dom - 1 LOOP
+    v_elem    := JSON_EXTRACT_ARRAY_ELEMENT_TEXT(v_dom_txt, v_i);
+    v_reg_txt := NULLIF(JSON_EXTRACT_PATH_TEXT(v_elem, 'registros_esperados'), '');
+    -- Guarda de longitud y formato antes del cast (un texto no numerico
+    -- queda NULL y cae en la validacion de conteo invalido).
+    IF v_reg_txt IS NOT NULL AND v_reg_txt !~ '^-?[0-9]{1,18}$' THEN
+      v_reg_txt := NULL;
+    END IF;
+    INSERT INTO tmp_ctl_dominio (nombre, s3_path, registros_esperados)
+    VALUES (NULLIF(JSON_EXTRACT_PATH_TEXT(v_elem, 'nombre'), ''),
+            NULLIF(JSON_EXTRACT_PATH_TEXT(v_elem, 's3_path'), ''),
+            v_reg_txt::BIGINT);
+  END LOOP;
 
   SELECT COUNT(*) INTO v_faltan
   FROM bdm_datos.ctl_novedad_llave l
@@ -244,8 +272,10 @@ BEGIN
   v_paso := '5';
   START TRANSACTION;
   DELETE FROM bdm_datos.ctl_novedad WHERE run_id = v_run_id;
-  INSERT INTO bdm_datos.ctl_novedad (run_id, tipo_carga, fecha_fin, dominios, s3_uri)
-  SELECT run_id, tipo_carga, fecha_fin, dominios, v_s3_uri FROM tmp_ctl_novedad;
+  -- SQL dinamico por la columna SUPER (ver paso 4). v_s3_uri ya se valido
+  -- (sin comillas).
+  EXECUTE 'INSERT INTO bdm_datos.ctl_novedad (run_id, tipo_carga, fecha_fin, dominios, s3_uri) '
+       || 'SELECT run_id, tipo_carga, fecha_fin, dominios, ''' || v_s3_uri || ''' FROM tmp_ctl_novedad';
   COMMIT;
 
   DROP TABLE IF EXISTS tmp_ctl_dominio;
