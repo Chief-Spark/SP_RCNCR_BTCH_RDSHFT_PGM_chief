@@ -365,13 +365,16 @@ BEGIN
   EXECUTE 'DROP TABLE IF EXISTS ' || v_src;
   EXECUTE 'DROP TABLE IF EXISTS ' || v_tmp;
 
+  -- El mensaje se arma en PL/pgSQL: variable || 'literal' dentro de una
+  -- consulta sobre tabla falla en el SP ("array value must start with {").
+  v_msg := v_tipo_carga || ' OK desde ' || v_s3_path;
   UPDATE bdm_datos.ctl_novedad_carga
   SET estado             = 'OK',
       registros_copiados = v_copiados,
       filas_antes        = v_antes,
       filas_despues      = v_despues,
       duplicados_llave   = v_dup,
-      mensaje            = LEFT(v_tipo_carga || ' OK desde ' || v_s3_path, 4000),
+      mensaje            = LEFT(v_msg, 4000),
       fin                = GETDATE(),
       duracion_seg       = DATEDIFF(second, v_inicio, GETDATE())
   WHERE run_id = v_run_id AND tabla = v_tabla AND intento = v_intento;

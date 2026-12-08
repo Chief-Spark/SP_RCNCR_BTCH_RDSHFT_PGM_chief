@@ -22,6 +22,9 @@
 -- funciones JSON de texto. Dentro de un SP, el SQL sobre tablas con SUPER
 -- falla ("array value must start with {"). Solo el INSERT del paso 5 toca
 -- SUPER (JSON_PARSE, por SQL dinamico).
+-- CONCATENAR: en una consulta sobre tabla, variable || 'literal' || columna
+-- falla en el SP ("array value must start with {"). Las rutas se arman y
+-- comparan en PL/pgSQL (asignaciones), no dentro del SELECT.
 -- Los pasos llevan sub-marca (4a, 4b, ...) para ubicar la sentencia que falle.
 --
 -- El archivo se copia primero a una temporal; ctl_novedad solo se toca si
@@ -83,6 +86,9 @@ DECLARE
   v_elem           VARCHAR(4000);   -- un elemento de dominios
   v_reg_txt        VARCHAR(40);
   v_n_dom          INTEGER;
+  v_nombre         VARCHAR(200);
+  v_s3_path        VARCHAR(1024);
+  v_ruta_esperada  VARCHAR(1024);
 
   v_intento        INTEGER;
   v_inicio         TIMESTAMP;
@@ -232,18 +238,23 @@ BEGIN
     s3_path             VARCHAR(1024),
     registros_esperados BIGINT
   );
+  -- Ruta y conteo se validan aqui, en PL/pgSQL (ver CONCATENAR arriba).
+  v_malas := 0;
   FOR v_i IN 0 .. v_n_dom - 1 LOOP
     v_elem    := JSON_EXTRACT_ARRAY_ELEMENT_TEXT(v_dom_txt, v_i);
+    v_nombre  := NULLIF(JSON_EXTRACT_PATH_TEXT(v_elem, 'nombre'), '');
+    v_s3_path := NULLIF(JSON_EXTRACT_PATH_TEXT(v_elem, 's3_path'), '');
     v_reg_txt := NULLIF(JSON_EXTRACT_PATH_TEXT(v_elem, 'registros_esperados'), '');
-    -- Guarda de longitud y formato antes del cast (un texto no numerico
-    -- queda NULL y cae en la validacion de conteo invalido).
-    IF v_reg_txt IS NOT NULL AND v_reg_txt !~ '^-?[0-9]{1,18}$' THEN
+    -- Guarda de longitud y formato antes del cast: solo enteros >= 0.
+    IF v_reg_txt IS NOT NULL AND v_reg_txt !~ '^[0-9]{1,18}$' THEN
       v_reg_txt := NULL;
     END IF;
+    v_ruta_esperada := v_run_root || 'data/' || COALESCE(v_nombre, '') || '/';
+    IF v_reg_txt IS NULL OR v_s3_path IS NULL OR v_s3_path <> v_ruta_esperada THEN
+      v_malas := v_malas + 1;
+    END IF;
     INSERT INTO tmp_ctl_dominio (nombre, s3_path, registros_esperados)
-    VALUES (NULLIF(JSON_EXTRACT_PATH_TEXT(v_elem, 'nombre'), ''),
-            NULLIF(JSON_EXTRACT_PATH_TEXT(v_elem, 's3_path'), ''),
-            v_reg_txt::BIGINT);
+    VALUES (v_nombre, v_s3_path, v_reg_txt::BIGINT);
   END LOOP;
 
   v_paso := '4e';
@@ -252,20 +263,15 @@ BEGIN
   LEFT JOIN tmp_ctl_dominio d ON d.nombre = l.tabla
   WHERE d.nombre IS NULL;
 
+  v_paso := '4f';
   SELECT COUNT(*) INTO v_sobran
   FROM tmp_ctl_dominio d
   LEFT JOIN bdm_datos.ctl_novedad_llave l ON l.tabla = d.nombre
   WHERE l.tabla IS NULL;
 
+  v_paso := '4g';
   SELECT COUNT(*) INTO v_repetidas
   FROM (SELECT nombre FROM tmp_ctl_dominio GROUP BY nombre HAVING COUNT(*) > 1) x;
-
-  SELECT COUNT(*) INTO v_malas
-  FROM tmp_ctl_dominio
-  WHERE registros_esperados IS NULL
-     OR registros_esperados < 0
-     OR s3_path IS NULL
-     OR s3_path <> v_run_root || 'data/' || nombre || '/';
 
   IF v_faltan > 0 OR v_sobran > 0 OR v_repetidas > 0 OR v_malas > 0 THEN
     v_msg := 'El archivo final no trae las ' || v_n_llave::VARCHAR || ' tablas esperadas: faltan '
@@ -274,6 +280,7 @@ BEGIN
     RAISE EXCEPTION '%', v_msg;
   END IF;
 
+  v_paso := '4h';
   SELECT SUM(registros_esperados) INTO v_total FROM tmp_ctl_dominio;
 
   -- ----------------------------------------------------------
