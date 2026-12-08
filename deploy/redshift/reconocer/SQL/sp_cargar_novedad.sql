@@ -130,6 +130,7 @@ BEGIN
     RAISE EXCEPTION '%', v_msg;
   END IF;
 
+  v_paso := '1a';
   SELECT llave, trae_persona INTO v_llave, v_trae_persona
   FROM bdm_datos.ctl_novedad_llave
   WHERE tabla = v_tabla;
@@ -139,6 +140,7 @@ BEGIN
   END IF;
 
   -- SQL dinamico: ctl_novedad tiene una columna SUPER (ver mas abajo).
+  v_paso := '1b';
   EXECUTE 'SELECT tipo_carga FROM bdm_datos.ctl_novedad WHERE run_id = '''
        || v_run_id || '''' INTO v_tipo_carga;
   IF v_tipo_carga IS NULL THEN
@@ -149,6 +151,7 @@ BEGIN
 
   -- Sin PartiQL (c.dominios d) ni SQL estatico sobre SUPER: dentro de un SP
   -- fallan ("array value must start with {"). El run_id ya se valido.
+  v_paso := '1c';
   EXECUTE 'SELECT JSON_SERIALIZE(dominios) FROM bdm_datos.ctl_novedad WHERE run_id = '''
        || v_run_id || '''' INTO v_dom_txt;
   IF v_dom_txt IS NOT NULL AND IS_VALID_JSON_ARRAY(v_dom_txt) THEN
@@ -167,6 +170,7 @@ BEGIN
     END LOOP;
   END IF;
   -- La ruta va dentro del texto del COPY: solo letras, digitos y . _ - /
+  v_paso := '1d';
   IF v_esperados IS NULL OR v_s3_path IS NULL
      OR v_s3_path !~ '^s3://[a-z0-9.-]+/[A-Za-z0-9_./-]+/$' THEN
     v_msg := 'Sin ruta o conteo valido para ' || v_tabla || ' en ctl_novedad (run_id ' || v_run_id || ')';

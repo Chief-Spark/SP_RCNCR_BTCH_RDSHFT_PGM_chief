@@ -69,7 +69,10 @@ BEGIN
     v_msg := 'sp_log_novedad: ' || v_tabla || ' ya tiene su ERROR registrado';
     RAISE INFO '%', v_msg;
   ELSE
-    SELECT tipo_carga INTO v_tipo FROM bdm_datos.ctl_novedad WHERE run_id = v_run_id;
+    -- SQL dinamico: ctl_novedad tiene una columna SUPER y el SQL estatico
+    -- de PL/pgSQL sobre ella falla ("array value must start with {").
+    EXECUTE 'SELECT tipo_carga FROM bdm_datos.ctl_novedad WHERE run_id = '
+         || QUOTE_LITERAL(v_run_id) INTO v_tipo;
     INSERT INTO bdm_datos.ctl_novedad_carga (
       run_id, tabla, intento, tipo_carga, estado, origen, mensaje, inicio, fin, duracion_seg, usuario_bd)
     VALUES (

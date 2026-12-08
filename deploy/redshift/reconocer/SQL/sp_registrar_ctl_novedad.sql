@@ -17,6 +17,13 @@
 --   - vienen las 7 tablas de ctl_novedad_llave, ni una mas ni repetidas;
 --   - cada tabla trae registros_esperados >= 0 y su s3_path es
 --     <carpeta del run_id>/data/<tabla>/ (sp_cargar_novedad copia de ahi).
+-- SUPER: la temporal NO tiene columnas SUPER. COPY FORMAT JSON 'auto' carga
+-- el arreglo dominios como texto JSON en un VARCHAR y se recorre con las
+-- funciones JSON de texto. Dentro de un SP, el SQL sobre tablas con SUPER
+-- falla ("array value must start with {"). Solo el INSERT del paso 5 toca
+-- SUPER (JSON_PARSE, por SQL dinamico).
+-- Los pasos llevan sub-marca (4a, 4b, ...) para ubicar la sentencia que falle.
+--
 -- El archivo se copia primero a una temporal; ctl_novedad solo se toca si
 -- todo cuadra, y en una transaccion (DELETE del run_id + INSERT): reejecutar
 -- el mismo run_id es seguro.
@@ -72,6 +79,7 @@ DECLARE
   v_malas          BIGINT;
   v_total          BIGINT;
   v_dom_txt        VARCHAR(65535);  -- dominios como texto JSON
+  v_dom_ini        VARCHAR(200);    -- inicio de dominios, para el mensaje de error
   v_elem           VARCHAR(4000);   -- un elemento de dominios
   v_reg_txt        VARCHAR(40);
   v_n_dom          INTEGER;
@@ -169,7 +177,7 @@ BEGIN
     run_id      VARCHAR(200),
     tipo_carga  VARCHAR(30),
     fecha_fin   VARCHAR(30),
-    dominios    SUPER
+    dominios    VARCHAR(65535)   -- el arreglo llega como texto JSON (sin SUPER)
   );
 
   v_sql := 'COPY tmp_ctl_novedad (run_id, tipo_carga, fecha_fin, dominios) '
@@ -187,16 +195,16 @@ BEGIN
   -- ----------------------------------------------------------
   -- 4) Validaciones del contenido.
   -- ----------------------------------------------------------
-  v_paso := '4';
+  v_paso := '4a';
   SELECT COUNT(*) INTO v_filas FROM tmp_ctl_novedad;
   IF v_filas <> 1 THEN
     v_msg := 'El archivo final debe traer 1 registro y trae ' || v_filas::VARCHAR;
     RAISE EXCEPTION '%', v_msg;
   END IF;
 
-  -- Lecturas de la temporal con columna SUPER por SQL dinamico: el SQL
-  -- estatico de PL/pgSQL falla con SUPER ("array value must start with {").
-  EXECUTE 'SELECT run_id, tipo_carga FROM tmp_ctl_novedad' INTO v_run_archivo, v_tipo_carga;
+  v_paso := '4b';
+  SELECT run_id, tipo_carga, dominios INTO v_run_archivo, v_tipo_carga, v_dom_txt
+  FROM tmp_ctl_novedad;
   IF COALESCE(v_run_archivo, '') <> v_run_id THEN
     v_msg := 'El run_id del archivo (' || COALESCE(v_run_archivo, 'NULL')
           || ') no es el recibido (' || v_run_id || ')';
@@ -207,16 +215,17 @@ BEGIN
     RAISE EXCEPTION '%', v_msg;
   END IF;
 
-  -- dominios -> filas (nombre, s3_path, registros_esperados).
-  -- Sin PartiQL (c.dominios d): dentro de un SP falla. Se pasa el SUPER a
-  -- texto JSON y se recorre con las funciones JSON de texto.
-  EXECUTE 'SELECT JSON_SERIALIZE(dominios) FROM tmp_ctl_novedad' INTO v_dom_txt;
+  -- dominios (texto JSON) -> filas (nombre, s3_path, registros_esperados).
+  v_paso := '4c';
   IF v_dom_txt IS NULL OR NOT IS_VALID_JSON_ARRAY(v_dom_txt) THEN
-    v_msg := 'dominios no es un arreglo JSON en el archivo final';
+    -- Solo letras, digitos y signos comunes en el mensaje.
+    v_dom_ini := REGEXP_REPLACE(LEFT(COALESCE(v_dom_txt, 'NULL'), 120), '[^A-Za-z0-9_.:/ ,{}-]', '?');
+    v_msg := 'dominios no es un arreglo JSON en el archivo final. Inicio: ' || v_dom_ini;
     RAISE EXCEPTION '%', v_msg;
   END IF;
   v_n_dom := JSON_ARRAY_LENGTH(v_dom_txt);
 
+  v_paso := '4d';
   DROP TABLE IF EXISTS tmp_ctl_dominio;
   CREATE TEMP TABLE tmp_ctl_dominio (
     nombre              VARCHAR(200),
@@ -237,6 +246,7 @@ BEGIN
             v_reg_txt::BIGINT);
   END LOOP;
 
+  v_paso := '4e';
   SELECT COUNT(*) INTO v_faltan
   FROM bdm_datos.ctl_novedad_llave l
   LEFT JOIN tmp_ctl_dominio d ON d.nombre = l.tabla
@@ -271,13 +281,15 @@ BEGIN
   -- ----------------------------------------------------------
   v_paso := '5';
   START TRANSACTION;
-  DELETE FROM bdm_datos.ctl_novedad WHERE run_id = v_run_id;
-  -- SQL dinamico por la columna SUPER (ver paso 4). v_s3_uri ya se valido
-  -- (sin comillas).
+  -- ctl_novedad tiene la columna SUPER: todo por SQL dinamico. run_id y
+  -- s3_uri ya se validaron (sin comillas).
+  EXECUTE 'DELETE FROM bdm_datos.ctl_novedad WHERE run_id = ''' || v_run_id || '''';
+  v_paso := '5a';
   EXECUTE 'INSERT INTO bdm_datos.ctl_novedad (run_id, tipo_carga, fecha_fin, dominios, s3_uri) '
-       || 'SELECT run_id, tipo_carga, fecha_fin, dominios, ''' || v_s3_uri || ''' FROM tmp_ctl_novedad';
+       || 'SELECT run_id, tipo_carga, fecha_fin, JSON_PARSE(dominios), ''' || v_s3_uri || ''' FROM tmp_ctl_novedad';
   COMMIT;
 
+  v_paso := '5b';
   DROP TABLE IF EXISTS tmp_ctl_dominio;
   DROP TABLE IF EXISTS tmp_ctl_novedad;
 
