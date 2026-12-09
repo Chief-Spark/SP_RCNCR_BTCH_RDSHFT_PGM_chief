@@ -79,11 +79,11 @@ BEGIN
     -- identificacion; en ambos casos se recortan espacios y ceros a la izquierda en los dos lados;
     -- EXISTS evita duplicar filas si el .val repite una persona.
     DROP TABLE IF EXISTS tmp_poblacion;
-    CREATE TEMP TABLE tmp_poblacion (LIKE bdm_datos.mat_info_basica);
+    CREATE TEMP TABLE tmp_poblacion (LIKE bdm_tempo.mat_info_basica);
     v_sentencia_poblacion :=
         'INSERT INTO tmp_poblacion '
         || 'SELECT BASIC.* '
-        || 'FROM bdm_datos.mat_info_basica BASIC '
+        || 'FROM bdm_tempo.mat_info_basica BASIC '
         || 'WHERE BASIC.id IS NOT NULL '
         || '  AND BASIC.id NOT BETWEEN 9000000 AND 9999999 '
         || '  AND EXISTS (SELECT 1 FROM ' || v_tabla_val || ' VT '
@@ -100,7 +100,7 @@ BEGIN
     CREATE TEMP TABLE tmp_ubica_pos AS
     SELECT UBICA.*,
            CAST(ROW_NUMBER() OVER (PARTITION BY UBICA.info_basica, UBICA.clase ORDER BY UBICA.orden ASC NULLS LAST, UBICA.id ASC NULLS LAST) AS INTEGER) AS posicion_bloque
-    FROM bdm_datos.mat_info_ubicacion UBICA
+    FROM bdm_tempo.mat_info_ubicacion UBICA
     JOIN tmp_poblacion BASIC
       ON UBICA.info_basica = BASIC.id;
 
@@ -132,7 +132,7 @@ BEGIN
            UBLQ.id AS ubica_id,
            CAST(ROW_NUMBER() OVER (PARTITION BY UBLQ.id ORDER BY UBIAG.ubicacion_ultreporte DESC NULLS LAST, UBIAG.id DESC NULLS LAST) AS INTEGER) AS orden_ubiag
     FROM tmp_ubica_bloque UBLQ
-    JOIN bdm_datos.mat_ubicacion_agregada UBIAG
+    JOIN bdm_tempo.mat_ubicacion_agregada UBIAG
       ON UBIAG.info_basica = UBLQ.info_basica
      AND UBIAG.ubicacion_dato = UBLQ.dato
      AND UBIAG.ubicacion_clase = UBLQ.clase;
@@ -145,7 +145,7 @@ BEGIN
            UBLQ.id AS ubica_id,
            CAST(ROW_NUMBER() OVER (PARTITION BY UBLQ.id ORDER BY CONTA.fecha_ultimo_contacto DESC NULLS LAST, CONTA.id DESC NULLS LAST) AS INTEGER) AS orden_conta
     FROM tmp_ubica_bloque UBLQ
-    JOIN bdm_datos.mat_info_contactabilidad CONTA
+    JOIN bdm_tempo.mat_info_contactabilidad CONTA
       ON CONTA.ubicacion_id = UBLQ.id;
 
     -- PTOIN of each block location, PTOIN.ubicacion_id = UBICA.cod_dw_ubic (Req 3.7);
@@ -156,7 +156,7 @@ BEGIN
            UBLQ.id AS ubica_id,
            CAST(ROW_NUMBER() OVER (PARTITION BY UBLQ.id ORDER BY PTOIN.distancia ASC NULLS LAST, PTOIN.id ASC NULLS LAST) AS INTEGER) AS orden_ptoin
     FROM tmp_ubica_bloque UBLQ
-    JOIN bdm_datos.mat_info_punto_interes PTOIN
+    JOIN bdm_tempo.mat_info_punto_interes PTOIN
       ON PTOIN.ubicacion_id = UBLQ.cod_dw_ubic;
 
     -- Lowest distancia per location among the PTOIN.TIPO codes of each class
@@ -168,7 +168,7 @@ BEGIN
            MIN(CASE WHEN CTPI.clase = 'sucursal' THEN PTOIN.distancia END) AS distancia_sucursal,
            MIN(CASE WHEN CTPI.clase = 'competidor' THEN PTOIN.distancia END) AS distancia_competidor
     FROM tmp_ubica_bloque UBLQ
-    JOIN bdm_datos.mat_info_punto_interes PTOIN
+    JOIN bdm_tempo.mat_info_punto_interes PTOIN
       ON PTOIN.ubicacion_id = UBLQ.cod_dw_ubic
     JOIN bdm_tempo.cat_tipo_punto_interes CTPI
       ON CTPI.codigo_tipo = PTOIN.tipo
@@ -191,7 +191,7 @@ BEGIN
     CREATE TEMP TABLE tmp_movil AS
     SELECT MOVIL.*,
            CAST(ROW_NUMBER() OVER (PARTITION BY MOVIL.info_basica_id ORDER BY MOVIL.fecha DESC NULLS LAST, MOVIL.id DESC NULLS LAST) AS INTEGER) AS orden_movil
-    FROM bdm_datos.mat_info_movilidad MOVIL
+    FROM bdm_tempo.mat_info_movilidad MOVIL
     JOIN tmp_personas_ubica PUB
       ON MOVIL.info_basica_id = PUB.persona_id;
 

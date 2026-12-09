@@ -121,7 +121,7 @@ BEGIN
         || '                      COALESCE(NULLIF(LTRIM(TRIM(CAST(M.cod_tipo_ident_fte AS VARCHAR)), ''0''), ''''), ''0''), '
         || '                      COALESCE(NULLIF(LTRIM(TRIM(CAST(M.numero_identificacion AS VARCHAR)), ''0''), ''''), ''0'') '
         || '                      ORDER BY M.id) AS rn '
-        || '           FROM bdm_datos.mat_info_basica M '
+        || '           FROM bdm_tempo.mat_info_basica M '
         || '           WHERE M.id IS NOT NULL '
         || '             AND M.id NOT BETWEEN 9000000 AND 9999999) BASIC '
         || '  ON BASIC.rn = 1 '

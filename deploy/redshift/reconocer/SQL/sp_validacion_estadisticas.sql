@@ -111,11 +111,11 @@ BEGIN
     -- identificacion; en ambos casos se recortan espacios y ceros a la izquierda en los dos lados;
     -- EXISTS evita duplicar filas si el .val repite una persona.
     DROP TABLE IF EXISTS tmp_poblacion;
-    CREATE TEMP TABLE tmp_poblacion (LIKE bdm_datos.mat_info_basica);
+    CREATE TEMP TABLE tmp_poblacion (LIKE bdm_tempo.mat_info_basica);
     v_sentencia_poblacion :=
         'INSERT INTO tmp_poblacion '
         || 'SELECT BASIC.* '
-        || 'FROM bdm_datos.mat_info_basica BASIC '
+        || 'FROM bdm_tempo.mat_info_basica BASIC '
         || 'WHERE BASIC.id IS NOT NULL '
         || '  AND BASIC.id NOT BETWEEN 9000000 AND 9999999 '
         || '  AND EXISTS (SELECT 1 FROM ' || v_tabla_val || ' VT '
@@ -133,7 +133,7 @@ BEGIN
            UBICA.clase,
            UBICA.ciudad,
            CAST(ROW_NUMBER() OVER (PARTITION BY UBICA.info_basica, UBICA.clase ORDER BY UBICA.orden ASC NULLS LAST, UBICA.id ASC NULLS LAST) AS INTEGER) AS posicion_bloque
-    FROM bdm_datos.mat_info_ubicacion UBICA
+    FROM bdm_tempo.mat_info_ubicacion UBICA
     JOIN tmp_poblacion BASIC
       ON UBICA.info_basica = BASIC.id;
 
