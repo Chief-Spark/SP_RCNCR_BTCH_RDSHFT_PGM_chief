@@ -28,6 +28,9 @@ DECLARE
     v_rol_unload VARCHAR(512);
     v_nit_llave VARCHAR(11);
     v_nombre_entidad VARCHAR(256);
+    v_sql_entidad VARCHAR(4096);
+    v_error_entidad VARCHAR(2048);
+    v_entidad_log VARCHAR(256);
 BEGIN
     -- Capa 1: validacion de entrada, antes de todo DML (Req 2.6, 2.7).
     IF in_fecha_ejecucion IS NULL OR in_fecha_ejecucion = '' THEN
@@ -88,18 +91,19 @@ BEGIN
     IF TRIM(in_nit_suscriptor) ~ '^[0-9]{1,11}$' THEN
         v_nit_llave := LPAD(TRIM(in_nit_suscriptor), 11, '0');
         BEGIN
-            EXECUTE 'SELECT nombre FROM ('
+            v_sql_entidad := 'SELECT nombre FROM ('
                 || 'SELECT TRIM(c."counterparties.val.businessname"::VARCHAR) AS nombre, COUNT(*) AS veces '
                 || 'FROM ds_dba_rncr_batch.edf_views.xpm_counterparties c '
                 || 'WHERE LPAD(TRIM(c."counterparties.val.counterpartyidnumber"::VARCHAR), 11, ''0'') = '
                 || QUOTE_LITERAL(v_nit_llave) || ' '
                 || 'AND NULLIF(TRIM(c."counterparties.val.businessname"::VARCHAR), '''') IS NOT NULL '
-                || 'GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 1) t'
-            INTO v_nombre_entidad;
+                || 'GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 1) t';
+            EXECUTE v_sql_entidad INTO v_nombre_entidad;
         EXCEPTION
             WHEN OTHERS THEN
+                v_error_entidad := SQLERRM;
                 v_nombre_entidad := NULL;
-                RAISE INFO 'sp_esencial_inconsistencias: no se pudo leer el nombre de la entidad (NIT %): %', v_nit_llave, SQLERRM;
+                RAISE INFO 'sp_esencial_inconsistencias: no se pudo leer el nombre de la entidad (NIT %): %', v_nit_llave, v_error_entidad;
         END;
     END IF;
 
@@ -180,6 +184,8 @@ BEGIN
     END;
 
     -- Capa 8: resumen de la ejecucion, solo variables (Req 9.10).
-    RAISE INFO 'sp_esencial_inconsistencias: ambiente % tabla % filas exportadas % entidad %', v_ambiente, v_tabla_inc, v_filas, COALESCE(v_nombre_entidad, '(sin nombre)');
+    -- RAISE de Redshift solo acepta variables como argumentos (no expresiones).
+    v_entidad_log := COALESCE(v_nombre_entidad, '(sin nombre)');
+    RAISE INFO 'sp_esencial_inconsistencias: ambiente % tabla % filas exportadas % entidad %', v_ambiente, v_tabla_inc, v_filas, v_entidad_log;
 END;
 $$ LANGUAGE plpgsql;
