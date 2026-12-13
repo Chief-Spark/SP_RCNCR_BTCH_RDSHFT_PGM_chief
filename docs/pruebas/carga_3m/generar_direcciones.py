@@ -493,6 +493,9 @@ def main(argv):
     p.add_argument("--municipios", default=os.path.join(AQUI, "municipios.csv"))
     p.add_argument("--etiquetas", action="store_true", help="Escribe etiquetas.csv (categoria de cada linea)")
     p.add_argument("--sin-inc", action="store_true", help="No generar lineas que el SP manda a _inc")
+    p.add_argument("--documentos", help="Archivo tipo_id;numero_id (uno por linea) con documentos que SI existen en "
+                   "mat_info_basica. Sin el, los documentos son 99xxxxxxxxx y las hojas del Excel salen vacias. "
+                   "Las direcciones se reparten entre estos documentos hasta completar --filas")
     a = p.parse_args(argv)
 
     if a.direcciones_por_documento < 1:
@@ -501,6 +504,22 @@ def main(argv):
         raise SystemExit("--nemotecnico debe terminar en 'val' y no llevar digitos (regla del Builder)")
 
     r = random.Random(a.semilla)
+    docs_reales = None
+    if a.documentos:
+        docs_reales = []
+        with open(a.documentos, encoding="utf-8-sig") as f:
+            for fila in f:
+                partes = fila.strip().replace(",", ";").replace("|", ";").split(";")
+                if len(partes) < 2 or not partes[0].strip().isdigit() or not partes[1].strip().isdigit():
+                    continue  # encabezado o linea invalida
+                tipo, num = partes[0].strip()[-1], partes[1].strip().lstrip("0") or "0"
+                if len(num) > 11:
+                    continue
+                docs_reales.append((tipo, num.zfill(11)))
+        if not docs_reales:
+            raise SystemExit(f"No hay documentos validos en {a.documentos}")
+        print(f"{len(docs_reales):,} documentos reales; {a.filas / len(docs_reales):.2f} direcciones por documento",
+              file=sys.stderr)
     paquete = f"{a.nemotecnico}{a.solicitud}-{a.facturacion}-{a.fecha}"
     os.makedirs(a.salida, exist_ok=True)
     municipio = cargar_municipios(a.municipios)
@@ -529,28 +548,37 @@ def main(argv):
         consecutivo = 0
         while linea < a.filas:
             consecutivo += 1
-            numero = f"99{consecutivo:09d}"          # 11 digitos, fuera del rango de cedulas reales
+            if docs_reales is not None:
+                if consecutivo > len(docs_reales):
+                    break
+                tipo_persona, numero = docs_reales[consecutivo - 1]
+            else:
+                tipo_persona, numero = "1", f"99{consecutivo:09d}"  # 11 digitos, fuera del rango de cedulas reales
             fuera = r.random() * 100 < a.fuera_del_val
             m_persona = municipio(r)
             if not fuera:
                 fecha_nac = f"{r.randint(1940, 2005)}{r.randint(1, 12):02d}{r.randint(1, 28):02d}"
-                f_val.write(linea_val("1", numero, nombre_persona(r), fecha_nac,
+                f_val.write(linea_val(tipo_persona, numero, nombre_persona(r), fecha_nac,
                                       m_persona["municipio"].split(",")[0], m_persona["departamento"].split(",")[0]) + "\n")
                 docs_val += 1
             else:
                 docs_fuera += 1
             # Numero de direcciones de este documento (geometrica con media direcciones_por_documento).
-            n_dir = 1
-            extra = 1 - 1 / a.direcciones_por_documento
-            while r.random() < extra:
-                n_dir += 1
+            if docs_reales is not None:
+                # Reparto parejo: las primeras (filas % documentos) personas llevan una direccion mas.
+                n_dir = a.filas // len(docs_reales) + (1 if consecutivo <= a.filas % len(docs_reales) else 0)
+            else:
+                n_dir = 1
+                extra = 1 - 1 / a.direcciones_por_documento
+                while r.random() < extra:
+                    n_dir += 1
             for _ in range(n_dir):
                 if linea >= a.filas:
                     break
                 linea += 1
                 m = m_persona if r.random() < 0.85 else municipio(r)
                 cat = categoria(r)
-                tipo_doc, num_doc = "1", numero
+                tipo_doc, num_doc = tipo_persona, numero
                 if cat == "inc_columnas":
                     direccion = gen.urbana_complemento(m).replace(" ", ";", 1)
                 elif cat == "inc_documento":
@@ -598,8 +626,10 @@ def main(argv):
             "validas": a.filas - inc,
             "inconsistentes": inc,
             "direcciones_al_emr_aprox": lineas_emr,
-            "nota": "direcciones_al_emr es exacto salvo lineas con direccion de solo espacios; "
-                    "persona_id llega NULL porque los documentos 99xxxxxxxxx no existen en mat_info_basica",
+            "nota": ("direcciones_al_emr: una fila por linea y persona de mat_info_basica"
+                     if docs_reales is not None else
+                     "persona_id llega NULL: los documentos 99xxxxxxxxx no existen en mat_info_basica y las "
+                     "hojas Con/Sin datos salen vacias (su poblacion es mat_info_basica cruzada con el .val)"),
         },
         "categorias": dict(sorted(conteo.items(), key=lambda kv: -kv[1])),
         "bytes": {os.path.basename(x): os.path.getsize(x) for x in (ruta_be, ruta_val)},
