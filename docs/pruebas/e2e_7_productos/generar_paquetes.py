@@ -43,6 +43,22 @@ NO_EN_MAT = 3          # documentos validos en el .val que no existen en mat_inf
 INC_POR_CAUSAL = 4     # 7 causales x 4 = 28
 MAX_DOCS = 200
 
+# YAML de PESVNO (pesvno.py, validar_configuracion). La carpeta de entrada no es 'pesvno', asi que la lambda
+# elige destino 'redshift' y PESVNO deja .val/.inc/.dup en la MISMA carpeta del source-repository.
+YAML_PESVNO = """version: 1.0
+opciones:
+  validar: 1
+  particulas: 0
+  derechos: 1
+salidas:
+  modo: derive
+  derive:
+    extension_val: .val
+    extension_inc: .inc
+    extension_dup: .dup
+destino: redshift
+"""
+
 # Causales de PESVNO (pesvno.py): tipo del documento y estado de vigencia con que se emiten.
 CAUSALES = {
     1: ("Nombre no coincide (no CC)", ["2", "4"], "00"),
@@ -56,6 +72,8 @@ CAUSALES = {
 
 
 def ascii(texto):
+    # La muestra trae algunos bytes invalidos (casi siempre una Ñ): se leen como U+FFFD y se cambian por N.
+    texto = (texto or "").replace("\ufffd", "N")
     texto = "".join(c for c in unicodedata.normalize("NFD", texto or "") if unicodedata.category(c) != "Mn")
     return texto.replace(";", ",").replace("\t", " ").replace("\n", " ").strip()
 
@@ -153,6 +171,8 @@ def main(argv):
     ap.add_argument("--solicitud-base", type=int, default=9994000, help="solicitud = base + numero de producto")
     ap.add_argument("--fecha", default="2612")
     ap.add_argument("--semilla", type=int, default=7)
+    ap.add_argument("--pesvno", action="store_true",
+                    help="Entrada de PESVNO (.prn + .yaml) en lugar de su salida (.val + .inc)")
     a = ap.parse_args(argv)
 
     r = random.Random(a.semilla)
@@ -179,7 +199,7 @@ def main(argv):
                   for k in range(1, NO_EN_MAT + 1)]
 
         # .inc: documentos que no van en el .val. Causales 1-4, 6, 7 con personas reales sobrantes; 5 sin numero valido.
-        inc_lineas, inc_docs = [], []
+        inc_lineas, inc_docs, prn_errores = [], [], []
         sobrantes = [p for k, b in por_grupo.items() for p in b if (p["tipo"], p["numero"]) not in usados]
         r.shuffle(sobrantes)
         for causal, (_, tipos, vig) in CAUSALES.items():
@@ -199,16 +219,35 @@ def main(argv):
                 oficial = "NOMBRE DISTINTO REGISTRADURIA" if causal in (1, 2) else nom
                 inc_lineas.append(linea_inc(tipo, num, nom, oficial, vig, causal))
                 inc_docs.append((tipo, num))
+                # En el .prn la causal se provoca: nombre cambiado (01/02), numero inexistente (03/04),
+                # tipo invalido (05). 06 y 07 dependen del estado real en la Registraduria: no se pueden forzar.
+                if causal in (1, 2):
+                    prn_errores.append((tipo, num, "ZZPRUEBA YYNOMBRE XXDISTINTO"))
+                elif causal in (3, 4):
+                    prn_errores.append((tipo, num, nom))
+                elif causal == 5:
+                    prn_errores.append(("A", f"95{int(cod):02d}{k:07d}", "DOCUMENTO TIPO INVALIDO"))
 
         total = len(personas) + len(no_mat) + len(inc_lineas)
         if total > MAX_DOCS:
             raise SystemExit(f"{producto}: {total} documentos, mas de {MAX_DOCS}")
 
         val = personas + no_mat
-        with open(os.path.join(carpeta, paquete + ".val"), "w", encoding="utf-8", newline="\n") as f:
-            f.writelines(linea_val(p) + "\n" for p in val)
-        with open(os.path.join(carpeta, paquete + ".inc"), "w", encoding="utf-8", newline="\n") as f:
-            f.writelines(x + "\n" for x in inc_lineas)
+        if a.pesvno:
+            # .prn formato 1-11-45: tipo (1) + numero (11, ceros a la izquierda) + nombre (45). Sin encabezado.
+            filas = [(p["tipo"], p["numero"], p.get("nombre") or "SIN NOMBRE") for p in personas]
+            filas += prn_errores
+            filas += [(p["tipo"], p["numero"], p.get("nombre") or "SIN NOMBRE") for p in personas[:2]]  # -> .dup
+            with open(os.path.join(carpeta, paquete + ".prn"), "w", encoding="utf-8", newline="\n") as f:
+                f.writelines(campo(t, 1) + campo(n.lstrip("0") or "0", 11, True, "0") + campo(nm, 45) + "\n"
+                             for t, n, nm in filas)
+            with open(os.path.join(carpeta, paquete + ".yaml"), "w", encoding="utf-8", newline="\n") as f:
+                f.write(YAML_PESVNO)
+        else:
+            with open(os.path.join(carpeta, paquete + ".val"), "w", encoding="utf-8", newline="\n") as f:
+                f.writelines(linea_val(p) + "\n" for p in val)
+            with open(os.path.join(carpeta, paquete + ".inc"), "w", encoding="utf-8", newline="\n") as f:
+                f.writelines(x + "\n" for x in inc_lineas)
         with open(os.path.join(carpeta, paquete + ".PAR"), "w", newline="\n") as f:
             f.write("DB_DEBUG=1\n")
         if cod == "07":
