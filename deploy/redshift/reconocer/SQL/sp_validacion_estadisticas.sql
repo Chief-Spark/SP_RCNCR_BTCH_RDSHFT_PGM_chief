@@ -22,6 +22,8 @@ DECLARE
     v_sentencia VARCHAR(65535);
     v_validos BIGINT;
     v_inc BIGINT;
+    v_tabla_dup VARCHAR(256);
+    v_dup BIGINT;
     v_poblacion BIGINT;
     v_con BIGINT;
     v_personas_con BIGINT;
@@ -94,6 +96,18 @@ BEGIN
       AND LOWER(table_name) = LOWER(SUBSTRING(v_tabla_inc, 11));
     IF v_existe = 0 THEN
         RAISE EXCEPTION 'sp_validacion_estadisticas: no existe la tabla del .inc %', v_tabla_inc;
+    END IF;
+
+    -- Tabla del .dup de PESVNO (bdm_datos.sp_cargar_dup): bdm_tempo.<6 caracteres>_<in_solicitud>_dup.
+    -- Es opcional: si el paquete no trae .dup (o el paso no corrio) los repetidos valen 0.
+    v_tabla_dup := 'bdm_tempo.' || LOWER(v_codigo_proceso) || '_' || LOWER(in_solicitud) || '_dup';
+    SELECT COUNT(*) INTO v_existe
+    FROM information_schema.tables
+    WHERE table_schema = 'bdm_tempo'
+      AND LOWER(table_name) = LOWER(SUBSTRING(v_tabla_dup, 11));
+    v_dup := 0;
+    IF v_existe > 0 THEN
+        EXECUTE 'SELECT COUNT(*) FROM ' || v_tabla_dup INTO v_dup;
     END IF;
 
     -- Tabla de la base de entrada (nivel 2 del YAML): la hoja 'Con datos' sale una fila por linea.
@@ -190,10 +204,11 @@ BEGIN
     );
 
     -- Tabla de la hoja (el orden y las etiquetas viven en reconocer_excel/resources/estadisticas.json).
-    -- DOC_REPETIDOS: el .dup de PESVNO no llega al framework, por eso vale 0 y recibidos = procesados.
+    -- DOC_REPETIDOS: lineas del .dup de PESVNO (todas las copias de cada documento repetido).
+    -- Recibidos = lineas del .prn = validos + inconsistentes + repetidos; procesados = validos + inconsistentes.
     INSERT INTO tmp_estadisticas (seccion, orden, clave, etiqueta, cantidad)
-    SELECT 'TABLA', 1, 'REG_RECIBIDOS', CAST(NULL AS VARCHAR(200)), v_validos + v_inc
-    UNION ALL SELECT 'TABLA', 2, 'DOC_REPETIDOS', CAST(NULL AS VARCHAR(200)), CAST(0 AS BIGINT)
+    SELECT 'TABLA', 1, 'REG_RECIBIDOS', CAST(NULL AS VARCHAR(200)), v_validos + v_inc + v_dup
+    UNION ALL SELECT 'TABLA', 2, 'DOC_REPETIDOS', CAST(NULL AS VARCHAR(200)), v_dup
     UNION ALL SELECT 'TABLA', 3, 'REG_PROCESADOS', CAST(NULL AS VARCHAR(200)), v_validos + v_inc
     UNION ALL SELECT 'TABLA', 4, 'TIPO_1', CAST(NULL AS VARCHAR(200)), COUNT(*) FROM tmp_tipos WHERE tipo_id = '1'
     UNION ALL SELECT 'TABLA', 5, 'TIPO_4', CAST(NULL AS VARCHAR(200)), COUNT(*) FROM tmp_tipos WHERE tipo_id = '4'
