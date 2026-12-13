@@ -95,11 +95,11 @@ BEGIN
     -- identificacion; en ambos casos se recortan espacios y ceros a la izquierda en los dos lados;
     -- EXISTS evita duplicar filas si el .val repite una persona.
     DROP TABLE IF EXISTS tmp_poblacion;
-    CREATE TEMP TABLE tmp_poblacion (LIKE bdm_tempo.mat_info_basica);
+    CREATE TEMP TABLE tmp_poblacion (LIKE bdm_datos.mat_info_basica);
     v_sentencia_poblacion :=
         'INSERT INTO tmp_poblacion '
         || 'SELECT BASIC.* '
-        || 'FROM bdm_tempo.mat_info_basica BASIC '
+        || 'FROM bdm_datos.mat_info_basica BASIC '
         || 'WHERE BASIC.id IS NOT NULL '
         || '  AND BASIC.id NOT BETWEEN 9000000 AND 9999999 '
         || '  AND EXISTS (SELECT 1 FROM ' || v_tabla_val || ' VT '
@@ -116,7 +116,7 @@ BEGIN
     CREATE TEMP TABLE tmp_ubica_pos AS
     SELECT UBICA.*,
            CAST(ROW_NUMBER() OVER (PARTITION BY UBICA.info_basica, UBICA.clase ORDER BY UBICA.orden ASC NULLS LAST, UBICA.id ASC NULLS LAST) AS INTEGER) AS posicion_bloque
-    FROM bdm_tempo.mat_info_ubicacion UBICA
+    FROM bdm_datos.mat_info_ubicacion UBICA
     JOIN tmp_poblacion BASIC
       ON UBICA.info_basica = BASIC.id;
 
@@ -149,7 +149,7 @@ BEGIN
            UBLQ.id AS ubica_id,
            CAST(ROW_NUMBER() OVER (PARTITION BY UBLQ.id ORDER BY UBIAG.ubicacion_ultreporte DESC NULLS LAST, UBIAG.id DESC NULLS LAST) AS INTEGER) AS orden_ubiag
     FROM tmp_ubica_bloque UBLQ
-    JOIN bdm_tempo.mat_ubicacion_agregada UBIAG
+    JOIN bdm_datos.mat_ubicacion_agregada UBIAG
       ON UBIAG.info_basica = UBLQ.info_basica
      AND UBIAG.ubicacion_dato = UBLQ.dato
      AND UBIAG.ubicacion_clase = UBLQ.clase;
@@ -175,32 +175,32 @@ BEGIN
            CAST(BASIC.actividad_economica AS VARCHAR(500)) AS actividad_economica,
            CAST(UBICA_TEL_1.ciudad AS VARCHAR(30)) AS ciudad_telefono_1,
            CAST(UBICA_TEL_1.departamento AS VARCHAR(30)) AS departamento_telefono_1,
-           CAST(NULLIF(UBICA_TEL_1.codigo_dane, '') AS VARCHAR(20)) AS codigo_dane_ciudad_telefono_1,
-           CAST(SUBSTRING(NULLIF(UBICA_TEL_1.codigo_dane, ''), 1, 2) AS VARCHAR(2)) AS codigo_dane_departamento_telefono_1,
+           CAST(NULLIF(NULLIF(UBICA_TEL_1.codigo_dane, ''), '-1') AS VARCHAR(20)) AS codigo_dane_ciudad_telefono_1,
+           CAST(SUBSTRING(NULLIF(NULLIF(UBICA_TEL_1.codigo_dane, ''), '-1'), 1, 2) AS VARCHAR(2)) AS codigo_dane_departamento_telefono_1,
            CAST(UBICA_TEL_1.dato AS VARCHAR(201)) AS numero_telefono_1,
            CAST(UBICA_TEL_1.tipo AS VARCHAR(30)) AS tipo_telefono_1,
            CAST(TO_CHAR(UBIAG_TEL_1.ubicacion_ultreporte, 'DD/MM/YYYY') AS VARCHAR(10)) AS fecha_ultima_actualizacion_telefono_1,
            CAST(UBIAG_TEL_1.ubicacion_numentidades AS VARCHAR(11)) AS numero_de_entidades_reporta_telefono_1,
            CAST(UBICA_TEL_2.ciudad AS VARCHAR(30)) AS ciudad_telefono_2,
            CAST(UBICA_TEL_2.departamento AS VARCHAR(30)) AS departamento_telefono_2,
-           CAST(NULLIF(UBICA_TEL_2.codigo_dane, '') AS VARCHAR(20)) AS codigo_dane_ciudad_telefono_2,
-           CAST(SUBSTRING(NULLIF(UBICA_TEL_2.codigo_dane, ''), 1, 2) AS VARCHAR(2)) AS codigo_dane_departamento_telefono_2,
+           CAST(NULLIF(NULLIF(UBICA_TEL_2.codigo_dane, ''), '-1') AS VARCHAR(20)) AS codigo_dane_ciudad_telefono_2,
+           CAST(SUBSTRING(NULLIF(NULLIF(UBICA_TEL_2.codigo_dane, ''), '-1'), 1, 2) AS VARCHAR(2)) AS codigo_dane_departamento_telefono_2,
            CAST(UBICA_TEL_2.dato AS VARCHAR(201)) AS numero_telefono_2,
            CAST(UBICA_TEL_2.tipo AS VARCHAR(30)) AS tipo_telefono_2,
            CAST(TO_CHAR(UBIAG_TEL_2.ubicacion_ultreporte, 'DD/MM/YYYY') AS VARCHAR(10)) AS fecha_ultima_actualizacion_telefono_2,
            CAST(UBIAG_TEL_2.ubicacion_numentidades AS VARCHAR(11)) AS numero_de_entidades_reporta_telefono_2,
            CAST(UBICA_TEL_3.ciudad AS VARCHAR(30)) AS ciudad_telefono_3,
            CAST(UBICA_TEL_3.departamento AS VARCHAR(30)) AS departamento_telefono_3,
-           CAST(NULLIF(UBICA_TEL_3.codigo_dane, '') AS VARCHAR(20)) AS codigo_dane_ciudad_telefono_3,
-           CAST(SUBSTRING(NULLIF(UBICA_TEL_3.codigo_dane, ''), 1, 2) AS VARCHAR(2)) AS codigo_dane_departamento_telefono_3,
+           CAST(NULLIF(NULLIF(UBICA_TEL_3.codigo_dane, ''), '-1') AS VARCHAR(20)) AS codigo_dane_ciudad_telefono_3,
+           CAST(SUBSTRING(NULLIF(NULLIF(UBICA_TEL_3.codigo_dane, ''), '-1'), 1, 2) AS VARCHAR(2)) AS codigo_dane_departamento_telefono_3,
            CAST(UBICA_TEL_3.dato AS VARCHAR(201)) AS numero_telefono_3,
            CAST(UBICA_TEL_3.tipo AS VARCHAR(30)) AS tipo_telefono_3,
            CAST(TO_CHAR(UBIAG_TEL_3.ubicacion_ultreporte, 'DD/MM/YYYY') AS VARCHAR(10)) AS fecha_ultima_actualizacion_telefono_3,
            CAST(UBIAG_TEL_3.ubicacion_numentidades AS VARCHAR(11)) AS numero_de_entidades_reporta_telefono_3,
            CAST(UBICA_DIR_1.ciudad AS VARCHAR(30)) AS ciudad_direccion_1,
            CAST(UBICA_DIR_1.departamento AS VARCHAR(30)) AS departamento_direccion_1,
-           CAST(NULLIF(UBICA_DIR_1.codigo_dane, '') AS VARCHAR(20)) AS codigo_dane_ciudad_direccion_1,
-           CAST(SUBSTRING(NULLIF(UBICA_DIR_1.codigo_dane, ''), 1, 2) AS VARCHAR(2)) AS codigo_dane_departamento_direccion_1,
+           CAST(NULLIF(NULLIF(UBICA_DIR_1.codigo_dane, ''), '-1') AS VARCHAR(20)) AS codigo_dane_ciudad_direccion_1,
+           CAST(SUBSTRING(NULLIF(NULLIF(UBICA_DIR_1.codigo_dane, ''), '-1'), 1, 2) AS VARCHAR(2)) AS codigo_dane_departamento_direccion_1,
            CAST(UBICA_DIR_1.dato AS VARCHAR(201)) AS direccion_1,
            CAST(UBICA_DIR_1.tipo AS VARCHAR(30)) AS tipo_direccion_1,
            CAST(UBICA_DIR_1.zona AS VARCHAR(30)) AS zona_1,
@@ -209,8 +209,8 @@ BEGIN
            CAST(UBIAG_DIR_1.ubicacion_numentidades AS VARCHAR(11)) AS numero_de_entidades_reporta_direccion_1,
            CAST(UBICA_DIR_2.ciudad AS VARCHAR(30)) AS ciudad_direccion_2,
            CAST(UBICA_DIR_2.departamento AS VARCHAR(30)) AS departamento_direccion_2,
-           CAST(NULLIF(UBICA_DIR_2.codigo_dane, '') AS VARCHAR(20)) AS codigo_dane_ciudad_direccion_2,
-           CAST(SUBSTRING(NULLIF(UBICA_DIR_2.codigo_dane, ''), 1, 2) AS VARCHAR(2)) AS codigo_dane_departamento_direccion_2,
+           CAST(NULLIF(NULLIF(UBICA_DIR_2.codigo_dane, ''), '-1') AS VARCHAR(20)) AS codigo_dane_ciudad_direccion_2,
+           CAST(SUBSTRING(NULLIF(NULLIF(UBICA_DIR_2.codigo_dane, ''), '-1'), 1, 2) AS VARCHAR(2)) AS codigo_dane_departamento_direccion_2,
            CAST(UBICA_DIR_2.dato AS VARCHAR(201)) AS direccion_2,
            CAST(UBICA_DIR_2.tipo AS VARCHAR(30)) AS tipo_direccion_2,
            CAST(UBICA_DIR_2.zona AS VARCHAR(30)) AS zona_2,
@@ -219,8 +219,8 @@ BEGIN
            CAST(UBIAG_DIR_2.ubicacion_numentidades AS VARCHAR(11)) AS numero_de_entidades_reporta_direccion_2,
            CAST(UBICA_DIR_3.ciudad AS VARCHAR(30)) AS ciudad_direccion_3,
            CAST(UBICA_DIR_3.departamento AS VARCHAR(30)) AS departamento_direccion_3,
-           CAST(NULLIF(UBICA_DIR_3.codigo_dane, '') AS VARCHAR(20)) AS codigo_dane_ciudad_direccion_3,
-           CAST(SUBSTRING(NULLIF(UBICA_DIR_3.codigo_dane, ''), 1, 2) AS VARCHAR(2)) AS codigo_dane_departamento_direccion_3,
+           CAST(NULLIF(NULLIF(UBICA_DIR_3.codigo_dane, ''), '-1') AS VARCHAR(20)) AS codigo_dane_ciudad_direccion_3,
+           CAST(SUBSTRING(NULLIF(NULLIF(UBICA_DIR_3.codigo_dane, ''), '-1'), 1, 2) AS VARCHAR(2)) AS codigo_dane_departamento_direccion_3,
            CAST(UBICA_DIR_3.dato AS VARCHAR(201)) AS direccion_3,
            CAST(UBICA_DIR_3.tipo AS VARCHAR(30)) AS tipo_direccion_3,
            CAST(UBICA_DIR_3.zona AS VARCHAR(30)) AS zona_3,

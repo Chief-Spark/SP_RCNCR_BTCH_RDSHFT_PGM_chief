@@ -1,3 +1,6 @@
+sp_log_novedad.sql
+sp_cargar_novedad.sql
+sp_registrar_ctl_novedad.sql
 sp_validacion_estadisticas.sql
 sp_entorno_estadisticas.sql
 sp_digital_estadisticas.sql

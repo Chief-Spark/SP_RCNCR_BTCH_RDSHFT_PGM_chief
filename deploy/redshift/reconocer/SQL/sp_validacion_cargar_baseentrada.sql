@@ -260,7 +260,7 @@ BEGIN
         || 'SELECT BE.id_registro, CAST(BASIC.id AS BIGINT) AS persona_id, '
         || '       BE.direccion, BE.ciudad_direccion, BE.departamento_direccion '
         || 'FROM ' || v_tabla_carga || ' BE '
-        || 'LEFT JOIN bdm_tempo.mat_info_basica BASIC '
+        || 'LEFT JOIN bdm_datos.mat_info_basica BASIC '
         || '  ON BASIC.id IS NOT NULL '
         || ' AND BASIC.id NOT BETWEEN 9000000 AND 9999999 '
         || ' AND COALESCE(NULLIF(LTRIM(TRIM(CAST(BASIC.cod_tipo_ident_fte AS VARCHAR)), ''0''), ''''), ''0'') '
@@ -278,7 +278,7 @@ BEGIN
         SELECT UBICA.info_basica,
                CAST(UBICA.dato AS VARCHAR(201)) AS dato,
                CAST(ROW_NUMBER() OVER (PARTITION BY UBICA.info_basica, UBICA.clase ORDER BY UBICA.orden ASC NULLS LAST, UBICA.id ASC NULLS LAST) AS INTEGER) AS posicion_bloque
-        FROM bdm_tempo.mat_info_ubicacion UBICA
+        FROM bdm_datos.mat_info_ubicacion UBICA
         WHERE UBICA.clase = 'DIR'
           AND UBICA.info_basica IN (SELECT persona_id FROM tmp_be_personas WHERE persona_id IS NOT NULL)
     ) POS

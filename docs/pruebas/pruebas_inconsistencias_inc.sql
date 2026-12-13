@@ -12,18 +12,18 @@
 -- 0.a Una persona unica en mat_info_basica (para el caso C1):
 -- SELECT id, cod_tipo_ident_fte, numero_identificacion, tipo_identificacion, nombre_completo,
 --        fecha_expedicion, lugar_expedicion, departamento_expedicion
--- FROM bdm_tempo.mat_info_basica
+-- FROM bdm_datos.mat_info_basica
 -- WHERE id IS NOT NULL AND id NOT BETWEEN 9000000 AND 9999999 AND fecha_expedicion IS NOT NULL
 -- LIMIT 5;
 --
 -- 0.b Una llave repetida en mat_info_basica (para el caso C3; si no hay, omitir C3):
 -- SELECT cod_tipo_ident_fte, numero_identificacion, COUNT(*) AS filas
--- FROM bdm_tempo.mat_info_basica
+-- FROM bdm_datos.mat_info_basica
 -- WHERE id IS NOT NULL AND id NOT BETWEEN 9000000 AND 9999999
 -- GROUP BY 1, 2 HAVING COUNT(*) > 1 LIMIT 5;
 --
 -- 0.c Confirmar que el numero del caso C2 NO existe en mat_info_basica:
--- SELECT COUNT(*) FROM bdm_tempo.mat_info_basica WHERE LTRIM(TRIM(CAST(numero_identificacion AS VARCHAR)), '0') = '99999999999';
+-- SELECT COUNT(*) FROM bdm_datos.mat_info_basica WHERE LTRIM(TRIM(CAST(numero_identificacion AS VARCHAR)), '0') = '99999999999';
 -- (debe dar 0)
 
 ------------------------------------------------------------------------------------------
