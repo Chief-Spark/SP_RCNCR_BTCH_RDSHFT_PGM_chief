@@ -216,6 +216,10 @@ def main(argv):
                     tipo, num, nom = cand["tipo"], cand["numero"], cand.get("nombre") or "SIN NOMBRE"
                     if causal in (3, 4):  # no existe en la fuente oficial: numero que no esta en ninguna base
                         num = f"96{causal}{int(cod):02d}{k:06d}"
+                        if tipo == "4":
+                            # sp_cargar_inc (regla Teradata) lee tipo 4 + 11 digitos que empiezan por 5-9
+                            # como tipo = primer digito: la CE falsa lleva 10 digitos y empieza por 3.
+                            num = f"3{causal}{int(cod):02d}{k:06d}"
                 oficial = "NOMBRE DISTINTO REGISTRADURIA" if causal in (1, 2) else nom
                 inc_lineas.append(linea_inc(tipo, num, nom, oficial, vig, causal))
                 inc_docs.append((tipo, num))
