@@ -1,1 +1,1 @@
-DROP PROCEDURE bdm_tempo.sp_avanzado_estadisticas(VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR);
+DROP PROCEDURE bdm_datos.sp_avanzado_estadisticas(VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR);

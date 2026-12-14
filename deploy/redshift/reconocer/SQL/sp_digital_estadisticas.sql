@@ -1,8 +1,8 @@
--- Procedure bdm_tempo.sp_digital_estadisticas: export of sheet 'Estadisticas' (PP1001000004.OUT3). It does not export rows of
+-- Procedure bdm_datos.sp_digital_estadisticas: export of sheet 'Estadisticas' (PP1001000004.OUT3). It does not export rows of
 -- the workbook: it counts, over the same population as the sheets, what the 'Estadisticas' sheet shows
 -- (table and chart series). Layer 1 and 2 are the same as sp_digital_sin_datos / _con_datos.
 -- Output CSV: seccion;orden;clave;etiqueta;cantidad (see reconocer_excel/estadisticas.py).
-CREATE OR REPLACE PROCEDURE bdm_tempo.sp_digital_estadisticas(
+CREATE OR REPLACE PROCEDURE bdm_datos.sp_digital_estadisticas(
     in_solicitud       VARCHAR,
     in_nit_suscriptor  VARCHAR,
     in_path_archivo    VARCHAR,
@@ -254,7 +254,7 @@ BEGIN
     -- Cantidad de direcciones y de telefonos: personas con AL MENOS N (N = 1 a 3, las que exporta el producto).
     INSERT INTO tmp_estadisticas (seccion, orden, clave, etiqueta, cantidad)
     SELECT 'CANT_DIR', NUM.numero, CAST(NUM.numero AS VARCHAR(30)), CAST(NULL AS VARCHAR(200)), COUNT(CNT.info_basica)
-    FROM bdm_tempo.mock_numeros NUM
+    FROM bdm_datos.mock_numeros NUM
     LEFT JOIN tmp_cnt_clase CNT
            ON CNT.clase = 'DIR'
           AND CNT.n >= NUM.numero
@@ -263,7 +263,7 @@ BEGIN
 
     INSERT INTO tmp_estadisticas (seccion, orden, clave, etiqueta, cantidad)
     SELECT 'CANT_TEL', NUM.numero, CAST(NUM.numero AS VARCHAR(30)), CAST(NULL AS VARCHAR(200)), COUNT(CNT.info_basica)
-    FROM bdm_tempo.mock_numeros NUM
+    FROM bdm_datos.mock_numeros NUM
     LEFT JOIN tmp_cnt_clase CNT
            ON CNT.clase = 'TEL'
           AND CNT.n >= NUM.numero

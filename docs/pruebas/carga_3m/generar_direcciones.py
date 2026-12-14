@@ -8,7 +8,7 @@ Produce, para un paquete <nemotecnico><solicitud>-<facturacion>-<fecha>:
                          ciudad 15 + departamento 15 + cola 9).
   <paquete>.inc          vacio (el producto lo pide como obligatorio; sin inconsistencias de PESVNO).
   <paquete>.BASEENTRADA  una linea por direccion, 10 columnas separadas por ';' (contrato de
-                         bdm_tempo.sp_validacion_cargar_baseentrada):
+                         bdm_datos.sp_validacion_cargar_baseentrada):
                          tipo_id;numero_id;direccion;ciudad_direccion;departamento_direccion;
                          telefono;departamento_telefono;ciudad_telefono;celular;email
   <paquete>.PAR          DB_DEBUG=1 (igual al ejemplo del Framework).

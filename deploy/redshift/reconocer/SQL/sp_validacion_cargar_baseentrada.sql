@@ -1,4 +1,4 @@
--- Procedure bdm_tempo.sp_validacion_cargar_baseentrada: load of the .BASEENTRADA of Validacion (PP1001000007).
+-- Procedure bdm_datos.sp_validacion_cargar_baseentrada: load of the .BASEENTRADA of Validacion (PP1001000007).
 -- Replaces bdm_datos.sp_cargar_baseentrada for this product only: the generic one accepts 2 to 8 columns with
 -- fixed credit meaning (mora, calificacion, ...) and deduplicates with MAX(), so the client data to validate is lost.
 -- Input layout (10 columns, ';'):
@@ -11,10 +11,10 @@
 --   UNLOAD Parquet of id_registro, persona_id, direccion, ciudad_direccion, departamento_direccion and
 --   direccion_reconocer_1..3 (en_val = 1 only) to <result-repository>/emrTemp/PP1001000007/<paquete>/entrada/,
 --   input of the EMR Serverless standardization and address similarity step. persona_id and the positions of
---   direccion_reconocer_N are the same as BASIC.id and direccion_N in bdm_tempo.sp_validacion_con_datos.
+--   direccion_reconocer_N are the same as BASIC.id and direccion_N in bdm_datos.sp_validacion_con_datos.
 -- Document rules (BTEQ steps 1 to 5 and step 8 transform) are the same as bdm_datos.sp_cargar_baseentrada and PESVNO.
 -- Must run after bdm_datos.sp_cargar_validos (it reads the .val table).
-CREATE OR REPLACE PROCEDURE bdm_tempo.sp_validacion_cargar_baseentrada(
+CREATE OR REPLACE PROCEDURE bdm_datos.sp_validacion_cargar_baseentrada(
     in_solicitud       VARCHAR,
     in_nit_suscriptor  VARCHAR,
     in_path_archivo    VARCHAR,

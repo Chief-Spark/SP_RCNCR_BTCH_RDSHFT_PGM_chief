@@ -1,10 +1,10 @@
--- Procedure bdm_tempo.sp_validacion_cargar_estandarizacion: load of the EMR Serverless output of Validacion (PP1001000007).
+-- Procedure bdm_datos.sp_validacion_cargar_estandarizacion: load of the EMR Serverless output of Validacion (PP1001000007).
 -- Reads the Parquet written by estandarizar_direcciones.py in
 --   <result-repository>/emrTemp/PP1001000007/<paquete>/salida/
 -- and creates bdm_tempo.<PP>_<solicitud>_dir_std, one row per (id_registro, persona_id), used by
--- bdm_tempo.sp_validacion_con_datos for the "% Coincidencia direccion" and "Posicion de direccion en Reconocer" columns.
--- Must run after the EMR step (nivel 3) and before bdm_tempo.sp_validacion_con_datos.
-CREATE OR REPLACE PROCEDURE bdm_tempo.sp_validacion_cargar_estandarizacion(
+-- bdm_datos.sp_validacion_con_datos for the "% Coincidencia direccion" and "Posicion de direccion en Reconocer" columns.
+-- Must run after the EMR step (nivel 3) and before bdm_datos.sp_validacion_con_datos.
+CREATE OR REPLACE PROCEDURE bdm_datos.sp_validacion_cargar_estandarizacion(
     in_solicitud       VARCHAR,
     in_nit_suscriptor  VARCHAR,
     in_path_archivo    VARCHAR,

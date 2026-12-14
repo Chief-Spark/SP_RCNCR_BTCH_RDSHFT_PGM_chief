@@ -1,4 +1,4 @@
--- Pruebas manuales (DESARROLLO) de bdm_tempo.sp_validacion_cargar_baseentrada (producto Validacion, PP1001000007).
+-- Pruebas manuales (DESARROLLO) de bdm_datos.sp_validacion_cargar_baseentrada (producto Validacion, PP1001000007).
 -- No forma parte del deploy (no esta en deploy.par).
 --
 -- Parametros de prueba: in_path_archivo PP1001000007, nemotecnico tstval, solicitud 9990001,
@@ -24,7 +24,7 @@
 -- 1. Prueba de error: sin tabla _val el SP debe fallar con "no existe la tabla del .val"
 ------------------------------------------------------------------------------------------
 DROP TABLE IF EXISTS bdm_tempo.pp1001_9990001_val;
-CALL bdm_tempo.sp_validacion_cargar_baseentrada('9990001', '900000000', 'PP1001000007', 'tstval', '1001000007', '2612');
+CALL bdm_datos.sp_validacion_cargar_baseentrada('9990001', '900000000', 'PP1001000007', 'tstval', '1001000007', '2612');
 
 ------------------------------------------------------------------------------------------
 -- 2. Tabla _val de prueba. Imita las dos columnas que el SP usa de la salida de bdm_datos.sp_cargar_validos.
@@ -42,7 +42,7 @@ INSERT INTO bdm_tempo.pp1001_9990001_val VALUES
 ------------------------------------------------------------------------------------------
 -- 3. Ejecucion
 ------------------------------------------------------------------------------------------
-CALL bdm_tempo.sp_validacion_cargar_baseentrada('9990001', '900000000', 'PP1001000007', 'tstval', '1001000007', '2612');
+CALL bdm_datos.sp_validacion_cargar_baseentrada('9990001', '900000000', 'PP1001000007', 'tstval', '1001000007', '2612');
 -- El RAISE INFO final debe decir: lineas 8 validas 5 inconsistentes 2 direcciones al EMR 3
 
 ------------------------------------------------------------------------------------------
@@ -84,7 +84,7 @@ ORDER BY id_registro;
 ------------------------------------------------------------------------------------------
 DROP TABLE IF EXISTS bdm_tempo.pp1001_9990002_val;
 CREATE TABLE bdm_tempo.pp1001_9990002_val (tipo_id VARCHAR(1), numero_id VARCHAR(11));
-CALL bdm_tempo.sp_validacion_cargar_baseentrada('9990002', '900000000', 'PP1001000007', 'tstval', '1001000007', '2612');
+CALL bdm_datos.sp_validacion_cargar_baseentrada('9990002', '900000000', 'PP1001000007', 'tstval', '1001000007', '2612');
 SELECT COUNT(*) FROM bdm_tempo.pp1001_9990002_baseentrada;
 SELECT COUNT(*) FROM bdm_tempo.pp1001_9990002_baseentrada_inc;
 

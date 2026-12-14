@@ -1,4 +1,4 @@
--- Pruebas manuales (DESARROLLO) de los SP bdm_tempo.sp_<producto>_inconsistencias que leen la tabla _INC.
+-- Pruebas manuales (DESARROLLO) de los SP bdm_datos.sp_<producto>_inconsistencias que leen la tabla _INC.
 -- No forma parte del deploy (no esta en deploy.par). Ejecutar todo en UNA sola sesion: tmp_resultado
 -- es una tabla temporal de la sesion y queda disponible despues del CALL.
 --
@@ -59,19 +59,19 @@ INSERT INTO bdm_tempo.tst001_9990001_inc VALUES
 ------------------------------------------------------------------------------------------
 -- 2. Prueba de error: sin tabla _inc el SP debe fallar con "no existe la tabla del .inc"
 ------------------------------------------------------------------------------------------
--- CALL bdm_tempo.sp_esencial_inconsistencias('9990002', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
+-- CALL bdm_datos.sp_esencial_inconsistencias('9990002', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
 -- Esperado: ERROR  sp_esencial_inconsistencias: no existe la tabla del .inc bdm_tempo.tst001_9990002_inc
 
 ------------------------------------------------------------------------------------------
 -- 3. Ejecucion (repetir con cada uno de los 7 SP)
 ------------------------------------------------------------------------------------------
-CALL bdm_tempo.sp_esencial_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
--- CALL bdm_tempo.sp_ampliado_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
--- CALL bdm_tempo.sp_avanzado_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
--- CALL bdm_tempo.sp_conocimiento_cliente_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
--- CALL bdm_tempo.sp_digital_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
--- CALL bdm_tempo.sp_entorno_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
--- CALL bdm_tempo.sp_validacion_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
+CALL bdm_datos.sp_esencial_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
+-- CALL bdm_datos.sp_ampliado_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
+-- CALL bdm_datos.sp_avanzado_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
+-- CALL bdm_datos.sp_conocimiento_cliente_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
+-- CALL bdm_datos.sp_digital_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
+-- CALL bdm_datos.sp_entorno_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
+-- CALL bdm_datos.sp_validacion_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
 -- Esperado en el mensaje INFO: filas exportadas 6 (o 5 si se omitio C3 y se quito esa fila).
 
 ------------------------------------------------------------------------------------------
@@ -110,7 +110,7 @@ WHERE fecha_expedicion IS NOT NULL AND fecha_expedicion !~ '^[0-9]{2}/[0-9]{2}/[
 -- 5. Caso .inc vacio: debe terminar sin error y exportar solo el encabezado
 ------------------------------------------------------------------------------------------
 -- DELETE FROM bdm_tempo.tst001_9990001_inc;
--- CALL bdm_tempo.sp_esencial_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
+-- CALL bdm_datos.sp_esencial_inconsistencias('9990001', '800142383', 'TST001/ruta', 'NEMO', '1', '20261202');
 -- SELECT COUNT(*) FROM tmp_resultado;  -- Esperado: 0 (y el archivo en S3 con solo la fila de encabezado)
 
 ------------------------------------------------------------------------------------------

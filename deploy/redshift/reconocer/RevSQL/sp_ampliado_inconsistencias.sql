@@ -1,1 +1,1 @@
-DROP PROCEDURE bdm_tempo.sp_ampliado_inconsistencias(VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR);
+DROP PROCEDURE bdm_datos.sp_ampliado_inconsistencias(VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR, VARCHAR);
