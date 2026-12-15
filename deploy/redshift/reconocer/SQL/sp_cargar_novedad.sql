@@ -419,4 +419,4 @@ EXCEPTION WHEN OTHERS THEN
 END;
 $$;
 
-GRANT EXECUTE ON PROCEDURE bdm_datos.sp_cargar_novedad(VARCHAR, VARCHAR) TO ROLE edf_users;
+GRANT EXECUTE ON PROCEDURE bdm_datos.sp_cargar_novedad(VARCHAR, VARCHAR) TO ROLE rol_copy;
