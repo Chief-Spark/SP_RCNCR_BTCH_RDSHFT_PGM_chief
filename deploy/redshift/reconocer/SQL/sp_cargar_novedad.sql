@@ -249,13 +249,13 @@ BEGIN
     IF POSITION(',' || rec.col || ',' IN v_llave_norm) > 0 THEN
       v_n_llave_ok := v_n_llave_ok + 1;
       IF rec.tipo LIKE 'character%' THEN
-        v_expr_t := 'COALESCE(t.' || rec.col || ', ''~'')';
+        v_expr_t := 'COALESCE(' || v_tabla || '.' || rec.col || ', ''~'')';
         v_expr_s := 'COALESCE(s.' || rec.col || ', ''~'')';
       ELSIF rec.tipo IN ('smallint', 'integer', 'bigint') THEN
-        v_expr_t := 'COALESCE(t.' || rec.col || ', -32768)';
+        v_expr_t := 'COALESCE(' || v_tabla || '.' || rec.col || ', -32768)';
         v_expr_s := 'COALESCE(s.' || rec.col || ', -32768)';
       ELSE
-        v_expr_t := 't.' || rec.col;
+        v_expr_t := v_tabla || '.' || rec.col;
         v_expr_s := 's.' || rec.col;
       END IF;
       IF v_on <> '' THEN
@@ -366,7 +366,9 @@ BEGIN
     EXECUTE 'INSERT INTO bdm_datos.' || v_tabla || ' (' || v_cols || ') '
          || 'SELECT ' || v_cols || ' FROM ' || v_src;
   ELSIF v_copiados > 0 THEN
-    EXECUTE 'MERGE INTO bdm_datos.' || v_tabla || ' t '
+    -- Redshift no admite alias en la tabla destino del MERGE (42601 near "t"):
+    -- la condicion la nombra por su nombre de tabla.
+    EXECUTE 'MERGE INTO bdm_datos.' || v_tabla || ' '
          || 'USING ' || v_src || ' s '
          || 'ON ' || v_on || ' '
          || 'WHEN MATCHED THEN UPDATE SET ' || v_set || ' '
