@@ -21,9 +21,11 @@
 --      archivos y el COPY fallaria por prefijo inexistente).
 --   5. Compara filas copiadas con registros_esperados. Si no cuadran: error y
 --      la tabla final NO cambia.
---   6. Origen = SELECT DISTINCT de las columnas finales (d7 repite el punto
---      de interes por persona). En DELTA, llaves repetidas en el origen son
---      error (el MERGE no admite dos filas de origen para una de destino).
+--   6. Llaves repetidas: se cuentan en la temporal. Solo si las hay, o en
+--      mat_info_punto_interes (d7 repite el punto por persona), el origen es
+--      SELECT DISTINCT de las columnas finales; si no, la temporal misma.
+--      En DELTA, llaves repetidas en el origen son error (el MERGE no admite
+--      dos filas de origen para una de destino).
 --   7. Carga, en UNA transaccion:
 --        FULL  DELETE de la tabla + INSERT (nunca TRUNCATE: confirma en el
 --              acto y la tabla quedaria vacia mientras los productos leen).
@@ -341,9 +343,22 @@ BEGIN
   -- 7) Origen sin duplicados exactos y control de llaves repetidas.
   -- ----------------------------------------------------------
   v_paso := '7';
-  EXECUTE 'CREATE TEMP TABLE ' || v_src || ' AS SELECT DISTINCT ' || v_cols || ' FROM ' || v_tmp;
-  EXECUTE 'SELECT COUNT(*) FROM (SELECT 1 FROM ' || v_src || ' GROUP BY ' || v_grp
+  -- EL DISTINCT SOLO CUANDO HACE FALTA (volumen PDN: 697 M filas en ubicacion).
+  -- Antes se copiaba SIEMPRE la temporal entera con DISTINCT de todas las
+  -- columnas. Ahora primero se cuentan las llaves repetidas en la propia
+  -- temporal (GROUP BY de la llave, mucho mas barato). Solo si hay repetidas,
+  -- o si es mat_info_punto_interes (el exportador lo repite por persona), se
+  -- arma el origen con DISTINCT y se vuelve a contar sobre el. Sin repetidas,
+  -- el origen ES la temporal: el resultado es el mismo y se ahorra una copia.
+  EXECUTE 'SELECT COUNT(*) FROM (SELECT 1 FROM ' || v_tmp || ' GROUP BY ' || v_grp
        || ' HAVING COUNT(*) > 1) x' INTO v_dup;
+  IF v_tabla = 'mat_info_punto_interes' OR v_dup > 0 THEN
+    EXECUTE 'CREATE TEMP TABLE ' || v_src || ' AS SELECT DISTINCT ' || v_cols || ' FROM ' || v_tmp;
+    EXECUTE 'SELECT COUNT(*) FROM (SELECT 1 FROM ' || v_src || ' GROUP BY ' || v_grp
+         || ' HAVING COUNT(*) > 1) x' INTO v_dup;
+  ELSE
+    v_src := v_tmp;
+  END IF;
   IF v_tipo_carga = 'DELTA' AND v_dup > 0 THEN
     v_msg := 'DELTA de ' || v_tabla || ': ' || v_dup::VARCHAR
           || ' llaves repetidas en el origen; el MERGE no se puede aplicar';
